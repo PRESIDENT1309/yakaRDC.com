@@ -1,13 +1,12 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  TextInput, ActivityIndicator, Modal, } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TextInput, ActivityIndicator, Modal } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import { Search, ChevronRight, X, Check } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { useAuth } from '../../lib/auth-context';
-import { colors, typography, radii, spacing, fonts, breakpoints, cible } from '../../lib/theme';
+import { colors, typography, radii, spacing, fonts, breakpoints, cible, icone } from '../../lib/theme';
 import type { Profile, UserRole } from '../../lib/types';
 import BoutonIcone from '../../components/BoutonIcone';
 
@@ -89,7 +88,7 @@ export default function UsersScreen() {
           <Text style={styles.headerSub}>{users.length} compte{users.length !== 1 ? 's' : ''}</Text>
         </View>
         <View style={styles.searchBox}>
-          <Search size={13} color={colors.faint} />
+          <Search size={13} color={colors.faint} strokeWidth={icone.trait} />
           <TextInput
             style={styles.searchInput}
             value={query}
@@ -106,7 +105,7 @@ export default function UsersScreen() {
           users.map(u => {
             const r = ROLE_CONFIG[u.role];
             return (
-              <Pressable key={u.id} style={styles.row} accessibilityRole="button" onPress={() => openDetail(u)}>
+              <Appuyable key={u.id} style={styles.row} accessibilityRole="button" onPress={() => openDetail(u)}>
                 <View style={styles.avatar}>
                   <Text style={styles.avatarText}>{(u.full_name ?? u.email ?? 'U').charAt(0).toUpperCase()}</Text>
                 </View>
@@ -117,8 +116,8 @@ export default function UsersScreen() {
                 <View style={[styles.roleBadge, { backgroundColor: r.bg }]}>
                   <Text style={[styles.roleBadgeText, { color: r.color }]}>{r.label}</Text>
                 </View>
-                <ChevronRight size={14} color={colors.borderStrong} />
-              </Pressable>
+                <ChevronRight size={14} color={colors.borderStrong} strokeWidth={icone.trait} />
+              </Appuyable>
             );
           })
         )}
@@ -131,7 +130,7 @@ export default function UsersScreen() {
               <>
                 <View style={styles.modalHeader}>
                   <Text style={styles.modalTitle} accessibilityRole="header" aria-level={2}>Fiche utilisateur</Text>
-                  <BoutonIcone label="Fermer la fiche" taille={18} onPress={() => setSelected(null)} icon={<X size={18} color={colors.muted} />} />
+                  <BoutonIcone label="Fermer la fiche" taille={18} onPress={() => setSelected(null)} icon={<X size={18} color={colors.muted} strokeWidth={icone.trait} />} />
                 </View>
 
                 <View style={styles.modalProfileRow}>
@@ -159,7 +158,7 @@ export default function UsersScreen() {
                 {/* Un choix parmi trois : annoncé comme tel, avec l'option en cours. */}
                 <View style={styles.roleOptions} accessibilityRole="radiogroup" accessibilityLabel="Changer le rôle">
                   {(['traveler', 'partner', 'admin'] as UserRole[]).map(r => (
-                    <Pressable
+                    <Appuyable
                       key={r}
                       style={styles.roleZone}
                       accessibilityRole="radio"
@@ -167,18 +166,18 @@ export default function UsersScreen() {
                       onPress={() => changeRole(r)}
                     >
                       <View style={[styles.roleOption, selected.role === r && styles.roleOptionActive]}>
-                        {selected.role === r && <Check size={12} color={colors.lave} />}
+                        {selected.role === r && <Check size={12} color={colors.lave} strokeWidth={icone.trait} />}
                         <Text style={[styles.roleOptionText, selected.role === r && styles.roleOptionTextActive]}>
                           {ROLE_CONFIG[r].label}
                         </Text>
                       </View>
-                    </Pressable>
+                    </Appuyable>
                   ))}
                 </View>
 
-                <Pressable style={styles.suspendBtn} accessibilityRole="button" onPress={confirmSuspend}>
+                <Appuyable style={styles.suspendBtn} accessibilityRole="button" onPress={confirmSuspend}>
                   <Text style={styles.suspendBtnText}>Suspendre ce compte</Text>
-                </Pressable>
+                </Appuyable>
               </>
             )}
           </View>

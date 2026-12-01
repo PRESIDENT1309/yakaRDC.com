@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Animated, Easing, AccessibilityInfo } from 'react-native';
 
 /**
@@ -47,11 +47,30 @@ export const duree = {
   entree: 380,
 } as const;
 
+/**
+ * Courbes de Bézier plutôt que `Easing.out(Easing.quad)` : les courbes
+ * intégrées démarrent trop mollement, et c'est le tout premier instant du
+ * mouvement — celui que l'œil guette après un geste — qui fait paraître une
+ * interface vive ou lente. Jamais d'accélération pure (`ease-in`) : elle
+ * retarde précisément cet instant.
+ *
+ * `courbeCss` donne les mêmes courbes pour les transitions CSS du web.
+ */
+const BEZIER = {
+  sortie: [0.23, 1, 0.32, 1],
+  symetrique: [0.77, 0, 0.175, 1],
+} as const;
+
 export const courbe = {
-  /** Ce qui arrive : rapide d'abord, puis se pose. Le défaut. */
-  sortie: Easing.out(Easing.quad),
-  /** Ce qui va et revient : symétrique. Pour les pulsations et allers-retours. */
-  symetrique: Easing.inOut(Easing.quad),
+  /** Ce qui arrive ou répond à un geste : part vite, puis se pose. Le défaut. */
+  sortie: Easing.bezier(...BEZIER.sortie),
+  /** Ce qui se déplace d'un point à un autre de l'écran (carrousel, pulsation). */
+  symetrique: Easing.bezier(...BEZIER.symetrique),
+} as const;
+
+export const courbeCss = {
+  sortie: `cubic-bezier(${BEZIER.sortie.join(', ')})`,
+  symetrique: `cubic-bezier(${BEZIER.symetrique.join(', ')})`,
 } as const;
 
 /**
@@ -59,6 +78,14 @@ export const courbe = {
  * 0,95 l'effet devient un jouet, à 0,99 il ne se voit plus.
  */
 export const ECHELLE_APPUI = 0.98;
+
+/**
+ * Opacité d'une commande pressée, et survolée à la souris (`Appuyable`).
+ * 0,7 se voit sous le doigt sans rendre le texte illisible ; le survol, plus
+ * léger, signale seulement qu'on peut cliquer.
+ */
+export const OPACITE_APPUI = 0.7;
+export const OPACITE_SURVOL = 0.85;
 
 /**
  * Nombre d'éléments qui participent à la cascade d'entrée.
@@ -75,21 +102,36 @@ const MONTEE_ENTREE = 12;
 /**
  * Réglage système « réduire les animations ».
  *
- * Lu une fois au montage puis suivi : un utilisateur peut l'activer pendant
- * que l'application tourne, et une interface qui continuerait de bouger après
+ * Lu une fois puis suivi : un utilisateur peut l'activer pendant que
+ * l'application tourne, et une interface qui continuerait de bouger après
  * coup contredirait le réglage qu'il vient de poser.
+ *
+ * Un seul abonnement pour toute l'application : chaque `Appuyable` lit ce
+ * réglage, et un écran en compte des dizaines.
  */
+let mouvementReduit = false;
+const abonnes = new Set<() => void>();
+let suivi: { remove(): void } | null = null;
+
+function sAbonnerAuMouvement(rappel: () => void) {
+  abonnes.add(rappel);
+  if (!suivi) {
+    const publier = (v: boolean) => {
+      if (v === mouvementReduit) return;
+      mouvementReduit = v;
+      abonnes.forEach(a => a());
+    };
+    AccessibilityInfo.isReduceMotionEnabled().then(publier);
+    suivi = AccessibilityInfo.addEventListener('reduceMotionChanged', publier);
+  }
+  return () => {
+    abonnes.delete(rappel);
+    if (abonnes.size === 0) { suivi?.remove(); suivi = null; }
+  };
+}
+
 export function useMouvementReduit(): boolean {
-  const [reduit, setReduit] = useState(false);
-
-  useEffect(() => {
-    let vivant = true;
-    AccessibilityInfo.isReduceMotionEnabled().then(v => { if (vivant) setReduit(v); });
-    const abonnement = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduit);
-    return () => { vivant = false; abonnement.remove(); };
-  }, []);
-
-  return reduit;
+  return useSyncExternalStore(sAbonnerAuMouvement, () => mouvementReduit, () => false);
 }
 
 /**

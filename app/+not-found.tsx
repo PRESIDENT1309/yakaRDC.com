@@ -1,4 +1,5 @@
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from '../components/Appuyable';
 import { usePathname } from 'expo-router';
 import { Compass } from 'lucide-react-native';
 import LogoYaka from '../components/LogoYaka';
@@ -33,12 +34,12 @@ export default function NotFoundScreen() {
         </Text>
         {/* Dessiné ici plutôt qu'avec `Button`, qui ne porte pas d'adresse :
             sur le web, ces deux sorties doivent rester de vrais liens. */}
-        <Pressable style={styles.bouton} accessibilityRole="link" {...lienVers('/', { remplacer: true })}>
+        <Appuyable style={styles.bouton} accessibilityRole="link" {...lienVers('/', { remplacer: true })}>
           <Text style={styles.boutonTexte}>Retour à l'accueil</Text>
-        </Pressable>
-        <Pressable style={styles.lien} accessibilityRole="link" {...lienVers('/search', { remplacer: true })}>
+        </Appuyable>
+        <Appuyable style={styles.lien} accessibilityRole="link" {...lienVers('/search', { remplacer: true })}>
           <Text style={styles.lienTexte}>Rechercher une adresse</Text>
-        </Pressable>
+        </Appuyable>
       </View>
     </View>
   );

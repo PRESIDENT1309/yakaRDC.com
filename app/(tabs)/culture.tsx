@@ -1,11 +1,11 @@
 import { useRef, useState, type ReactNode } from 'react';
 import {
-  View, Text, ScrollView, Pressable, StyleSheet, StatusBar, Animated,
-  type LayoutChangeEvent, type NativeSyntheticEvent, type NativeScrollEvent,
+  View, Text, ScrollView, StyleSheet, StatusBar, Animated, type LayoutChangeEvent, type NativeSyntheticEvent, type NativeScrollEvent,
 } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import Svg, { Circle } from 'react-native-svg';
 import { ArrowDown, ArrowRight } from 'lucide-react-native';
-import { colors, fonts, typography, spacing, radii, cible } from '../../lib/theme';
+import { colors, fonts, typography, spacing, radii, cible, icone } from '../../lib/theme';
 import { useEntree, useMouvementReduit } from '../../lib/motion';
 import { lienVers } from '../../lib/liens';
 
@@ -57,15 +57,15 @@ function SceneIntro({ onNext }: { onNext: () => void }) {
       <Apparition delai={2200}>
         {/* Pas le composant `Button` : il impose un libellé crème, illisible
             sur ce fond soleil, et place l'icône avant le texte. */}
-        <Pressable
+        <Appuyable
           accessibilityRole="button"
           accessibilityLabel="Explorer la culture"
           style={[styles.btn, { backgroundColor: colors.soleil }]}
           onPress={onNext}
         >
           <Text style={[styles.btnText, { color: colors.laveDeep }]}>Explorer la culture</Text>
-          <ArrowDown size={18} color={colors.laveDeep} />
-        </Pressable>
+          <ArrowDown size={18} color={colors.laveDeep} strokeWidth={icone.trait} />
+        </Appuyable>
       </Apparition>
     </View>
   );
@@ -92,15 +92,15 @@ function SceneVoyage() {
         {/* Un vrai lien sur le web : c'est la sortie de cette page vers le
             catalogue, celle qu'un moteur de recherche doit pouvoir suivre.
             `Button` ne sait pas porter d'adresse : il en ferait un simple bouton. */}
-        <Pressable
+        <Appuyable
           accessibilityRole="link"
           accessibilityLabel="Découvrir les expériences"
           style={[styles.btn, { backgroundColor: colors.lave }]}
           {...lienVers('/search')}
         >
           <Text style={[styles.btnText, { color: colors.cream }]}>Découvrir les expériences</Text>
-          <ArrowRight size={18} color={colors.cream} />
-        </Pressable>
+          <ArrowRight size={18} color={colors.cream} strokeWidth={icone.trait} />
+        </Appuyable>
       </Apparition>
     </View>
   );

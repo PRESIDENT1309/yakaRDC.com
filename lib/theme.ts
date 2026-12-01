@@ -156,6 +156,13 @@ export const ratios = {
 // doigt, elle, ne descend pas sous cette valeur. Voir components/BoutonIcone.
 export const cible = { min: 44 } as const;
 
+// Épaisseur du trait des icônes (lucide). Sans valeur, une icône prend 2 : sur
+// un même écran se côtoyaient des traits de 1,75, 1,8 et 2, ce qui suffit à
+// faire paraître une interface assemblée de pièces diverses. 1,75 était déjà
+// la valeur la plus employée. Un trait différent reste permis quand il dit
+// quelque chose (coche appuyée à 2,5, dessin fin à 1).
+export const icone = { trait: 1.75 } as const;
+
 export const spacing = {
   xs: 4,
   sm: 8,

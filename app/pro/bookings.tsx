@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  RefreshControl, ActivityIndicator, } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, RefreshControl, ActivityIndicator } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import { useConfirm } from '../../lib/confirm-context';
 import { router } from 'expo-router';
@@ -13,7 +12,7 @@ import { bookingItemsSummary } from '../../lib/offers';
 import { timeToSlot } from '../../lib/slots';
 import { useAuth } from '../../lib/auth-context';
 import { useZonesSures } from '../../lib/zones';
-import { colors, fonts, categoryColors, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, fonts, categoryColors, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import type { Booking, Establishment, EstablishmentType } from '../../lib/types';
 
 type BookingWithEstablishment = Booking & { establishment: Establishment };
@@ -30,10 +29,10 @@ function TypeIcon({ type }: { type: EstablishmentType }) {
   const cat = categoryColors[type];
   const props = { size: 18, color: cat?.accent ?? colors.lave };
   switch (type) {
-    case 'hotel': return <Building2 {...props} />;
-    case 'furnished_house': return <Home {...props} />;
-    case 'restaurant': return <UtensilsCrossed {...props} />;
-    case 'site': return <Mountain {...props} />;
+    case 'hotel': return <Building2 {...props} strokeWidth={icone.trait} />;
+    case 'furnished_house': return <Home {...props} strokeWidth={icone.trait} />;
+    case 'restaurant': return <UtensilsCrossed {...props} strokeWidth={icone.trait} />;
+    case 'site': return <Mountain {...props} strokeWidth={icone.trait} />;
   }
 }
 
@@ -106,7 +105,7 @@ export default function PartnerBookingsScreen() {
             {FILTERS.map(f => {
               const actif = filter === f.key;
               return (
-                <Pressable
+                <Appuyable
                   key={f.key}
                   style={styles.pillZone}
                   accessibilityRole="tab"
@@ -116,7 +115,7 @@ export default function PartnerBookingsScreen() {
                   <View style={[styles.pill, actif && styles.pillActive]}>
                     <Text style={[styles.pillText, actif && styles.pillTextActive]}>{f.label}</Text>
                   </View>
-                </Pressable>
+                </Appuyable>
               );
             })}
           </ScrollView>
@@ -145,7 +144,7 @@ export default function PartnerBookingsScreen() {
                qu'il puisse faire pour en obtenir, c'est compléter sa fiche.
                C'est donc là que mène l'action, plutôt que nulle part. */
             <EmptyState
-              icon={<CalendarCheck size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+              icon={<CalendarCheck size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
               title="Aucune réservation"
               description="Les demandes de vos clients apparaîtront ici, avec leur statut."
               actionLabel="Compléter ma fiche"
@@ -182,7 +181,7 @@ export default function PartnerBookingsScreen() {
                       )}
                       {(b as any).contact_phone && (
                         <View style={styles.phoneRow}>
-                          <Phone size={10} color={colors.faint} />
+                          <Phone size={10} color={colors.faint} strokeWidth={icone.trait} />
                           <Text style={styles.phoneText}>{(b as any).contact_phone}</Text>
                         </View>
                       )}
@@ -193,7 +192,7 @@ export default function PartnerBookingsScreen() {
                     <View style={styles.cardActions}>
                       {/* Le nom du client entre dans le libellé lu : dans une
                           liste, dix boutons « Confirmer » ne se distinguent pas. */}
-                      <Pressable
+                      <Appuyable
                         style={styles.confirmBtn}
                         accessibilityRole="button"
                         accessibilityLabel={`Confirmer la réservation de ${client}`}
@@ -201,8 +200,8 @@ export default function PartnerBookingsScreen() {
                       >
                         <Check size={14} color={colors.cream} strokeWidth={2.5} />
                         <Text style={styles.confirmBtnText}>Confirmer</Text>
-                      </Pressable>
-                      <Pressable
+                      </Appuyable>
+                      <Appuyable
                         style={styles.rejectBtn}
                         accessibilityRole="button"
                         accessibilityLabel={`Refuser la réservation de ${client}`}
@@ -210,7 +209,7 @@ export default function PartnerBookingsScreen() {
                       >
                         <X size={14} color={colors.danger} strokeWidth={2.5} />
                         <Text style={styles.rejectBtnText}>Refuser</Text>
-                      </Pressable>
+                      </Appuyable>
                     </View>
                   )}
 

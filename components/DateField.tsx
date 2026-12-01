@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { CalendarDays } from 'lucide-react-native';
-import { colors, typography, spacing, radii, cible } from '../lib/theme';
+import { colors, typography, spacing, radii, cible, icone } from '../lib/theme';
 import Button from './Button';
 import { formatFrench } from '../lib/dates';
 import SelecteurDate from './SelecteurDate';
@@ -51,17 +52,17 @@ export default function DateField({
   return (
     <View style={styles.wrap}>
       <Text style={styles.label}>{label}</Text>
-      <Pressable
+      <Appuyable
         style={styles.field}
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={`${label} : ${value ? formatFrench(value) : 'non renseigné'}`}
       >
-        <CalendarDays size={15} color={value ? accent : colors.faint} strokeWidth={1.75} />
+        <CalendarDays size={15} color={value ? accent : colors.faint} strokeWidth={icone.trait} />
         <Text style={[styles.value, !value && styles.placeholder]}>
           {value ? formatFrench(value) : placeholder}
         </Text>
-      </Pressable>
+      </Appuyable>
 
       <Sheet
         visible={open}

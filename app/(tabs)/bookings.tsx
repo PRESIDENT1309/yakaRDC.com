@@ -1,14 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-  Modal,
-  RefreshControl,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Modal, RefreshControl, ActivityIndicator } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import {
   QrCode,
   X,
@@ -21,7 +13,7 @@ import { supabase } from '../../lib/supabase';
 import { bookingItemLabel, bookingItemsSummary, bookingTotal } from '../../lib/offers';
 import { timeToSlot } from '../../lib/slots';
 import { useAuth } from '../../lib/auth-context';
-import { colors, categoryColors, radii, typography, spacing, fonts, cible } from '../../lib/theme';
+import { colors, categoryColors, radii, typography, spacing, fonts, cible, icone } from '../../lib/theme';
 import { useResponsive } from '../../lib/responsive';
 import { useZonesSures } from '../../lib/zones';
 import { useConfirm } from '../../lib/confirm-context';
@@ -125,7 +117,7 @@ function TicketModal({
               label="Fermer le billet"
               taille={20}
               onPress={onClose}
-              icon={<X size={20} color={colors.onBrandMuted} />}
+              icon={<X size={20} color={colors.onBrandMuted} strokeWidth={icone.trait} />}
             />
           </View>
 
@@ -232,22 +224,22 @@ function BookingCard({
             <Text style={styles.cardCode}>
               Code : <Text style={styles.cardCodeValue}>{item.unique_code}</Text>
             </Text>
-            <Pressable
+            <Appuyable
               style={styles.actionZone}
               onPress={onTicket}
               accessibilityRole="button"
               accessibilityLabel={`Mon ticket pour ${item.establishment.name}`}
             >
               <View style={[styles.actionBtn, { backgroundColor: accent }]}>
-                <QrCode size={13} color={colors.cream} />
+                <QrCode size={13} color={colors.cream} strokeWidth={icone.trait} />
                 <Text style={styles.actionBtnText}>Mon ticket</Text>
               </View>
-            </Pressable>
+            </Appuyable>
           </>
         ) : item.status === 'pending' ? (
           <>
             <Text style={styles.cardFooterNote}>Confirmation sous 24 h</Text>
-            <Pressable
+            <Appuyable
               style={styles.actionZone}
               onPress={onCancel}
               disabled={cancelling}
@@ -258,7 +250,7 @@ function BookingCard({
               <View style={[styles.cancelBtn, cancelling && { opacity: 0.5 }]}>
                 <Text style={styles.cancelBtnText}>{cancelling ? 'Annulation…' : 'Annuler'}</Text>
               </View>
-            </Pressable>
+            </Appuyable>
           </>
         ) : item.status === 'checked_in' ? (
           <Text style={styles.cardFooterNote}>Terminée</Text>
@@ -406,7 +398,7 @@ export default function BookingsScreen() {
       ) : !session?.user ? (
         <View style={styles.empty}>
           <EmptyState
-            icon={<CalendarCheck size={44} color={colors.borderStrong} />}
+            icon={<CalendarCheck size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Vos réservations"
             description="Connectez-vous pour suivre vos demandes et présenter vos billets."
             actionLabel="Se connecter"
@@ -419,7 +411,7 @@ export default function BookingsScreen() {
       ) : erreur && bookings.length === 0 ? (
         <View style={styles.empty}>
           <EmptyState
-            icon={<WifiOff size={44} color={colors.borderStrong} />}
+            icon={<WifiOff size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Chargement impossible"
             description="Vos réservations n'ont pas pu être chargées. Vérifiez votre connexion, puis réessayez."
             actionLabel="Réessayer"
@@ -433,7 +425,7 @@ export default function BookingsScreen() {
               renvoyer l'utilisateur au catalogue — il doit lui rendre ses
               réservations, qui sont là. */}
           <EmptyState
-            icon={<CalendarCheck size={44} color={colors.borderStrong} />}
+            icon={<CalendarCheck size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title={filter === 'all' ? 'Aucune réservation' : 'Rien dans cette catégorie'}
             description={filter === 'all'
               ? "Vos demandes de réservation apparaîtront ici, avec leur statut."

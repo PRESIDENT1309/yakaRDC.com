@@ -12,7 +12,7 @@ import { Search, X, MapPin, DollarSign, Star, WifiOff } from 'lucide-react-nativ
 import { supabase } from '../../lib/supabase';
 import { cheapestActiveOffer } from '../../lib/offers';
 import { unitLabel } from '../../lib/listing-format';
-import { colors, typography, spacing, radii, cible } from '../../lib/theme';
+import { colors, typography, spacing, radii, cible, icone } from '../../lib/theme';
 import { useResponsive } from '../../lib/responsive';
 import { useZonesSures } from '../../lib/zones';
 import { useSelectedCity } from '../../lib/city-context';
@@ -220,7 +220,7 @@ export default function SearchScreen() {
           />
 
           <View style={[styles.searchBar, { marginTop: spacing.v12 }]}>
-            <Search size={16} color={colors.faint} />
+            <Search size={16} color={colors.faint} strokeWidth={icone.trait} />
             <TextInput
               style={styles.searchInput}
               value={query}
@@ -236,7 +236,7 @@ export default function SearchScreen() {
                 label="Effacer la recherche"
                 taille={16}
                 onPress={() => setQuery('')}
-                icon={<X size={16} color={colors.faint} strokeWidth={1.75} />}
+                icon={<X size={16} color={colors.faint} strokeWidth={icone.trait} />}
               />
             )}
           </View>
@@ -253,7 +253,7 @@ export default function SearchScreen() {
                     variant="filter"
                     label={commune === 'Toutes' ? 'Commune' : commune}
                     active={commune !== 'Toutes'}
-                    icon={<MapPin size={12} color={commune !== 'Toutes' ? colors.lave : colors.muted} strokeWidth={1.75} />}
+                    icon={<MapPin size={12} color={commune !== 'Toutes' ? colors.lave : colors.muted} strokeWidth={icone.trait} />}
                     onPress={() => setActiveModal('commune')}
                   />
                 )}
@@ -261,14 +261,14 @@ export default function SearchScreen() {
                   variant="filter"
                   label={prix === 'Tous' ? 'Prix' : prix}
                   active={prix !== 'Tous'}
-                  icon={<DollarSign size={12} color={prix !== 'Tous' ? colors.lave : colors.muted} strokeWidth={1.75} />}
+                  icon={<DollarSign size={12} color={prix !== 'Tous' ? colors.lave : colors.muted} strokeWidth={icone.trait} />}
                   onPress={() => setActiveModal('prix')}
                 />
                 <Chip
                   variant="filter"
                   label={note === 'Toutes' ? 'Note' : note}
                   active={note !== 'Toutes'}
-                  icon={<Star size={12} color={note !== 'Toutes' ? colors.lave : colors.muted} strokeWidth={1.75} />}
+                  icon={<Star size={12} color={note !== 'Toutes' ? colors.lave : colors.muted} strokeWidth={icone.trait} />}
                   onPress={() => setActiveModal('note')}
                 />
               </>
@@ -335,7 +335,7 @@ export default function SearchScreen() {
             </View>
           ) : enPanne ? (
             <EmptyState
-              icon={<WifiOff size={36} color={colors.borderStrong} strokeWidth={1.75} />}
+              icon={<WifiOff size={36} color={colors.borderStrong} strokeWidth={icone.trait} />}
               title="Recherche impossible"
               description="Les résultats n'ont pas pu être chargés. Vérifiez votre connexion, puis réessayez."
               actionLabel="Réessayer"
@@ -343,7 +343,7 @@ export default function SearchScreen() {
             />
           ) : (
             <EmptyState
-              icon={<Search size={36} color={colors.borderStrong} strokeWidth={1.75} />}
+              icon={<Search size={36} color={colors.borderStrong} strokeWidth={icone.trait} />}
               title="Aucun résultat"
               description="Essayez un autre mot-clé ou modifiez les filtres."
             />

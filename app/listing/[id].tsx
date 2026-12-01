@@ -1,9 +1,10 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import {
-  View, Text, ScrollView, Pressable, StyleSheet,
+  View, Text, ScrollView, StyleSheet,
   Platform, Modal,
   ActivityIndicator, Linking, Share,
 } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Image } from 'expo-image';
 import { Alert } from '../../lib/alert';
 import { useLocalSearchParams, router } from 'expo-router';
@@ -26,7 +27,7 @@ import { parseMenu, isMenuEmpty, countMenuItems, menuTitleFor } from '../../lib/
 import MenuSheet from '../../components/MenuSheet';
 import type { OpeningHours } from '../../lib/opening-hours';
 import { useAuth } from '../../lib/auth-context';
-import { colors, categoryColors, spacing, typography, radii, cible } from '../../lib/theme';
+import { colors, categoryColors, spacing, typography, radii, cible, icone } from '../../lib/theme';
 import { useResponsive } from '../../lib/responsive';
 import { useZonesSures } from '../../lib/zones';
 import { useMouvementReduit } from '../../lib/motion';
@@ -95,10 +96,10 @@ const ETOILE = 34;
 const DEBORD_LIGNE = (cible.min - typography.caption.lineHeight) / 2;
 
 const AMENITY_ICONS: Record<string, React.ReactNode> = {
-  'Wifi': <Wifi size={13} color={colors.fleuveDark} />,
-  'Parking': <Car size={13} color={colors.fleuveDark} />,
-  'Climatisation': <Wind size={13} color={colors.fleuveDark} />,
-  'Petit-déjeuner': <Coffee size={13} color={colors.fleuveDark} />,
+  'Wifi': <Wifi size={13} color={colors.fleuveDark} strokeWidth={icone.trait} />,
+  'Parking': <Car size={13} color={colors.fleuveDark} strokeWidth={icone.trait} />,
+  'Climatisation': <Wind size={13} color={colors.fleuveDark} strokeWidth={icone.trait} />,
+  'Petit-déjeuner': <Coffee size={13} color={colors.fleuveDark} strokeWidth={icone.trait} />,
 };
 
 export default function ListingDetailScreen() {
@@ -575,15 +576,15 @@ export default function ListingDetailScreen() {
       <View style={styles.loading}>
         <EmptyState
           niveau={1}
-          icon={<AlertCircle size={40} color={colors.borderStrong} strokeWidth={1.75} />}
+          icon={<AlertCircle size={40} color={colors.borderStrong} strokeWidth={icone.trait} />}
           title="Établissement introuvable"
           description="Cette fiche n'existe plus, ou la connexion a échoué. Vérifiez votre réseau et réessayez."
           actionLabel="Réessayer"
           onAction={loadEstablishment}
         />
-        <Pressable style={styles.errorBackLink} accessibilityRole="button" onPress={() => goBack('/(tabs)')}>
+        <Appuyable style={styles.errorBackLink} accessibilityRole="button" onPress={() => goBack('/(tabs)')}>
           <Text style={styles.errorBackText}>Retour</Text>
-        </Pressable>
+        </Appuyable>
       </View>
     );
   }
@@ -967,7 +968,7 @@ export default function ListingDetailScreen() {
               {photos.length > 1 && (
                 <View style={styles.photoDots}>
                   {photos.map((_, i) => (
-                    <Pressable
+                    <Appuyable
                       key={i}
                       style={styles.photoDotZone}
                       accessibilityRole="button"
@@ -979,24 +980,24 @@ export default function ListingDetailScreen() {
                       }}
                     >
                       <View style={[styles.photoDot, i === activePhotoIndex && styles.photoDotActive]} />
-                    </Pressable>
+                    </Appuyable>
                   ))}
                 </View>
               )}
               {/* Entrée explicite vers la galerie. Hors du ScrollView paginé,
                   donc son toucher n'entre en concurrence avec aucun geste. */}
-              <Pressable
+              <Appuyable
                 style={[styles.galleryZone, { right: bordHero }]}
                 accessibilityRole="button"
                 onPress={() => setViewer({ source: 'photos', index: activePhotoIndex })}
               >
                 <View style={styles.galleryBtn}>
-                  <Images size={13} color={colors.cream} strokeWidth={1.75} />
+                  <Images size={13} color={colors.cream} strokeWidth={icone.trait} />
                   <Text style={styles.galleryBtnText}>
                     {photos.length > 1 ? `Voir les ${photos.length} photos` : 'Voir la photo'}
                   </Text>
                 </View>
-              </Pressable>
+              </Appuyable>
             </>
           ) : (
             // Repli de marque (§06) : plus d'illustration décorative maison,
@@ -1013,7 +1014,7 @@ export default function ListingDetailScreen() {
             taille={32}
             fond={FOND_COMMANDE}
             onPress={() => goBack('/(tabs)')}
-            icon={<ArrowLeft size={16} color={colors.ink} strokeWidth={1.75} />}
+            icon={<ArrowLeft size={16} color={colors.ink} strokeWidth={icone.trait} />}
             style={[styles.backBtn, { top: haut, left: bordHero }]}
           />
           <View style={[styles.heroActions, { top: haut, right: bordHero }]}>
@@ -1022,7 +1023,7 @@ export default function ListingDetailScreen() {
               taille={32}
               fond={FOND_COMMANDE}
               onPress={handleShare}
-              icon={<Share2 size={16} color={colors.ink} strokeWidth={1.75} />}
+              icon={<Share2 size={16} color={colors.ink} strokeWidth={icone.trait} />}
             />
             {/* Pas de `disabled` pendant l'enregistrement : toggleFavorite
                 ignore déjà un second appui, et le cœur ne clignote pas. */}
@@ -1034,7 +1035,7 @@ export default function ListingDetailScreen() {
               icon={
                 <Heart
                   size={16}
-                  strokeWidth={1.75}
+                  strokeWidth={icone.trait}
                   color={isFavorited ? colors.danger : colors.ink}
                   fill={isFavorited ? colors.danger : 'transparent'}
                 />
@@ -1058,7 +1059,7 @@ export default function ListingDetailScreen() {
             <Text style={styles.metaSeparator}>·</Text>
             {avgRating != null ? (
               <>
-                <Star size={12} color={colors.or} fill={colors.or} strokeWidth={1.75} />
+                <Star size={12} color={colors.or} fill={colors.or} strokeWidth={icone.trait} />
                 <Text style={styles.metaStrong}>{avgRating.toFixed(1)}</Text>
                 <Text style={styles.metaText}>({reviews.length})</Text>
               </>
@@ -1079,27 +1080,27 @@ export default function ListingDetailScreen() {
           {(!!establishment.phone || !!establishment.email) && (
             <View style={styles.contactRow}>
               {!!establishment.phone && (
-                <Pressable
+                <Appuyable
                   style={styles.contactCell}
                   accessibilityRole="link"
                   accessibilityLabel={`Appeler ${establishment.name}`}
                   onPress={() => Linking.openURL(`tel:${establishment.phone}`)}
                 >
-                  <Phone size={15} color={accent} strokeWidth={1.75} />
+                  <Phone size={15} color={accent} strokeWidth={icone.trait} />
                   <Text style={styles.contactLabel}>Appeler</Text>
-                </Pressable>
+                </Appuyable>
               )}
               {!!establishment.phone && !!establishment.email && <View style={styles.contactDivider} />}
               {!!establishment.email && (
-                <Pressable
+                <Appuyable
                   style={styles.contactCell}
                   accessibilityRole="link"
                   accessibilityLabel={`Écrire un e-mail à ${establishment.name}`}
                   onPress={() => Linking.openURL(`mailto:${establishment.email}`)}
                 >
-                  <Mail size={15} color={accent} strokeWidth={1.75} />
+                  <Mail size={15} color={accent} strokeWidth={icone.trait} />
                   <Text style={styles.contactLabel}>Écrire</Text>
-                </Pressable>
+                </Appuyable>
               )}
             </View>
           )}
@@ -1110,25 +1111,25 @@ export default function ListingDetailScreen() {
               {/* Un `Text onPress` n'était annoncé ni comme lien ni comme bouton,
                   et n'offrait que la hauteur de sa ligne au doigt. */}
               {!!establishment.instagram && (
-                <Pressable
+                <Appuyable
                   style={styles.followZone}
                   accessibilityRole="link"
                   accessibilityLabel={`${establishment.name} sur Instagram`}
                   onPress={() => Linking.openURL(`https://instagram.com/${establishment.instagram!.replace('@', '')}`)}
                 >
                   <Text style={[styles.followLink, { color: accent }]}>Instagram</Text>
-                </Pressable>
+                </Appuyable>
               )}
               {!!establishment.instagram && !!establishment.tiktok && <Text style={styles.followLabel}>·</Text>}
               {!!establishment.tiktok && (
-                <Pressable
+                <Appuyable
                   style={styles.followZone}
                   accessibilityRole="link"
                   accessibilityLabel={`${establishment.name} sur TikTok`}
                   onPress={() => Linking.openURL(`https://tiktok.com/@${establishment.tiktok!.replace('@', '')}`)}
                 >
                   <Text style={[styles.followLink, { color: accent }]}>TikTok</Text>
-                </Pressable>
+                </Appuyable>
               )}
             </View>
           )}
@@ -1137,7 +1138,7 @@ export default function ListingDetailScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.amenitiesRow}>
               {establishment.amenities.map(a => (
                 <View key={a} style={styles.amenityChip}>
-                  {AMENITY_ICONS[a] ?? <Wifi size={13} color={colors.fleuveDark} />}
+                  {AMENITY_ICONS[a] ?? <Wifi size={13} color={colors.fleuveDark} strokeWidth={icone.trait} />}
                   <Text style={styles.amenityText}>{a}</Text>
                 </View>
               ))}
@@ -1159,14 +1160,14 @@ export default function ListingDetailScreen() {
               n'apparaît que lorsqu'il y a au moins l'un des deux. */}
           {(!isMenuEmpty(menu) || menuPhotos.length > 0) && (
             <View style={styles.section}>
-              <Pressable style={styles.menuRow} accessibilityRole="button" onPress={() => setMenuOpen(true)}>
-                <BookOpen size={20} color={accent} strokeWidth={1.75} />
+              <Appuyable style={styles.menuRow} accessibilityRole="button" onPress={() => setMenuOpen(true)}>
+                <BookOpen size={20} color={accent} strokeWidth={icone.trait} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.menuRowTitle}>{menuSectionTitle}</Text>
                   <Text style={styles.menuRowMeta}>{menuRowMeta}</Text>
                 </View>
-                <ChevronRightSm size={17} color={colors.faint} strokeWidth={1.75} />
-              </Pressable>
+                <ChevronRightSm size={17} color={colors.faint} strokeWidth={icone.trait} />
+              </Appuyable>
             </View>
           )}
 
@@ -1201,10 +1202,10 @@ export default function ListingDetailScreen() {
                 {!!establishment.reference && (
                   <Text style={styles.addressReference}>Repère : {establishment.reference}</Text>
                 )}
-                <Pressable style={styles.directionsLink} accessibilityRole="link" onPress={openDirections}>
-                  <Navigation size={13} color={accent} strokeWidth={1.75} />
+                <Appuyable style={styles.directionsLink} accessibilityRole="link" onPress={openDirections}>
+                  <Navigation size={13} color={accent} strokeWidth={icone.trait} />
                   <Text style={[styles.directionsText, { color: accent }]}>Ouvrir l'itinéraire</Text>
-                </Pressable>
+                </Appuyable>
               </View>
             </View>
           )}
@@ -1217,12 +1218,12 @@ export default function ListingDetailScreen() {
               </Text>
               {/* Plus conditionné à la session : la garde est dans openReviewForm,
                   masquer le bouton cachait le problème au lieu de le traiter. */}
-              <Pressable style={styles.writeReviewBtn} accessibilityRole="button" onPress={openReviewForm}>
-                {myReview ? <Pencil size={12} color={accent} strokeWidth={1.75} /> : <Star size={12} color={accent} strokeWidth={1.75} />}
+              <Appuyable style={styles.writeReviewBtn} accessibilityRole="button" onPress={openReviewForm}>
+                {myReview ? <Pencil size={12} color={accent} strokeWidth={icone.trait} /> : <Star size={12} color={accent} strokeWidth={icone.trait} />}
                 <Text style={[styles.writeReviewText, { color: accent }]}>
                   {myReview ? 'Modifier mon avis' : 'Donner mon avis'}
                 </Text>
-              </Pressable>
+              </Appuyable>
             </View>
 
             {reviews.length === 0 ? (
@@ -1248,7 +1249,7 @@ export default function ListingDetailScreen() {
                       </View>
                       {r.is_verified_stay && (
                         <View style={styles.verifiedBadge}>
-                          <BadgeCheck size={10} color={colors.fleuve} />
+                          <BadgeCheck size={10} color={colors.fleuve} strokeWidth={icone.trait} />
                           <Text style={styles.verifiedText}>Client vérifié</Text>
                         </View>
                       )}
@@ -1261,7 +1262,7 @@ export default function ListingDetailScreen() {
 
                     {r.partner_reply && (
                       <View style={styles.partnerReplyBox}>
-                        <MessageCircle size={11} color={colors.lave} />
+                        <MessageCircle size={11} color={colors.lave} strokeWidth={icone.trait} />
                         <View style={{ flex: 1 }}>
                           <Text style={styles.partnerReplyLabel}>Réponse de l'établissement</Text>
                           <Text style={styles.partnerReplyText}>{r.partner_reply}</Text>
@@ -1286,7 +1287,7 @@ export default function ListingDetailScreen() {
               variant="secondary"
               onPress={handleAddToPlanning}
               loading={addingToPlan}
-              icon={<CalendarPlus size={15} color={colors.lave} strokeWidth={1.75} />}
+              icon={<CalendarPlus size={15} color={colors.lave} strokeWidth={icone.trait} />}
             />
           )}
 
@@ -1312,10 +1313,10 @@ export default function ListingDetailScreen() {
             </View>
           )}
 
-          <Pressable style={styles.reportLink} accessibilityRole="link" onPress={reportListing}>
-            <Flag size={12} color={colors.faint} strokeWidth={1.75} />
+          <Appuyable style={styles.reportLink} accessibilityRole="link" onPress={reportListing}>
+            <Flag size={12} color={colors.faint} strokeWidth={icone.trait} />
             <Text style={styles.reportText}>Signaler une information incorrecte</Text>
-          </Pressable>
+          </Appuyable>
           </View>
 
           {/* Desktop : la colonne prix reste dans le flux et colle au scroll.
@@ -1350,14 +1351,14 @@ export default function ListingDetailScreen() {
           <Text style={styles.successText} accessibilityRole="alert" accessibilityLiveRegion="polite">
             Demande envoyée. L'établissement vous confirmera sous 24h.
           </Text>
-          <Pressable
+          <Appuyable
             style={styles.successZone}
             accessibilityRole="link"
             accessibilityLabel="Voir mes réservations"
             {...lienVers('/bookings', { avant: () => setSuccess(false) })}
           >
             <Text style={styles.successLink}>Voir mes réservations →</Text>
-          </Pressable>
+          </Appuyable>
         </View>
       )}
 
@@ -1390,7 +1391,7 @@ export default function ListingDetailScreen() {
             groupe, là où cinq « boutons » ne disaient pas lequel était retenu. */}
         <View style={styles.starPicker} accessibilityRole="radiogroup" accessibilityLabel="Votre note">
           {[1, 2, 3, 4, 5].map(i => (
-            <Pressable
+            <Appuyable
               key={i}
               style={styles.starZone}
               accessibilityRole="radio"
@@ -1403,7 +1404,7 @@ export default function ListingDetailScreen() {
                 color={colors.or}
                 fill={i <= reviewRating ? colors.or : 'transparent'}
               />
-            </Pressable>
+            </Appuyable>
           ))}
         </View>
 
@@ -1422,13 +1423,13 @@ export default function ListingDetailScreen() {
           loading={savingReview}
           disabled={reviewRating === 0}
           color={accent}
-          icon={<Send size={15} color={colors.cream} strokeWidth={1.75} />}
+          icon={<Send size={15} color={colors.cream} strokeWidth={icone.trait} />}
         />
 
         {myReview && (
-          <Pressable style={styles.deleteReviewBtn} accessibilityRole="button" onPress={confirmDeleteReview}>
+          <Appuyable style={styles.deleteReviewBtn} accessibilityRole="button" onPress={confirmDeleteReview}>
             <Text style={styles.deleteReviewText}>Supprimer mon avis</Text>
-          </Pressable>
+          </Appuyable>
         )}
       </Sheet>
 
@@ -1456,7 +1457,7 @@ export default function ListingDetailScreen() {
               label="Fermer la galerie"
               taille={22}
               onPress={() => setViewer(null)}
-              icon={<X size={22} color={colors.white} strokeWidth={1.75} />}
+              icon={<X size={22} color={colors.white} strokeWidth={icone.trait} />}
             />
           </View>
 
@@ -1479,25 +1480,25 @@ export default function ListingDetailScreen() {
           </View>
 
           <View style={[styles.viewerFooter, { paddingBottom: bas }]}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Photo précédente"
+            <Appuyable accessibilityRole="button" accessibilityLabel="Photo précédente"
               aria-disabled={viewer?.index === 0}
               style={[styles.viewerNavBtn, viewer?.index === 0 && styles.viewerNavBtnDisabled]}
               onPress={() => setViewer(v => (v && v.index > 0 ? { ...v, index: v.index - 1 } : v))}
               disabled={viewer?.index === 0}
               hitSlop={10}
             >
-              <ChevronLeft size={22} color={colors.white} strokeWidth={1.75} />
-            </Pressable>
+              <ChevronLeft size={22} color={colors.white} strokeWidth={icone.trait} />
+            </Appuyable>
             <View style={{ width: 44 }} />
-            <Pressable accessibilityRole="button" accessibilityLabel="Photo suivante"
+            <Appuyable accessibilityRole="button" accessibilityLabel="Photo suivante"
               aria-disabled={viewer !== null && viewer.index === viewerPhotos.length - 1}
               style={[styles.viewerNavBtn, viewer !== null && viewer.index === viewerPhotos.length - 1 && styles.viewerNavBtnDisabled]}
               onPress={() => setViewer(v => (v && v.index < viewerPhotos.length - 1 ? { ...v, index: v.index + 1 } : v))}
               disabled={viewer !== null && viewer.index === viewerPhotos.length - 1}
               hitSlop={10}
             >
-              <ChevronRight size={22} color={colors.white} strokeWidth={1.75} />
-            </Pressable>
+              <ChevronRight size={22} color={colors.white} strokeWidth={icone.trait} />
+            </Appuyable>
           </View>
         </View>
       </Modal>

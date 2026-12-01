@@ -1,6 +1,7 @@
-import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+import { View, Text, TextInput, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { Plus, Trash2, GripVertical } from 'lucide-react-native';
-import { colors, typography, radii, spacing, fonts, cible } from '../lib/theme';
+import { colors, typography, radii, spacing, fonts, cible, icone } from '../lib/theme';
 import { MENU_SECTION_SUGGESTIONS } from '../lib/menu';
 import type { Menu, MenuSection, MenuItem } from '../lib/menu';
 import Chip from './Chip';
@@ -98,7 +99,7 @@ export default function MenuEditor({
         return (
           <View key={sIdx} style={styles.section}>
             <View style={styles.sectionHeader}>
-              <GripVertical size={14} color={colors.faint} strokeWidth={1.75} />
+              <GripVertical size={14} color={colors.faint} strokeWidth={icone.trait} />
               <TextInput
                 style={styles.sectionTitle}
                 value={section.title}
@@ -111,7 +112,7 @@ export default function MenuEditor({
                 label={`Supprimer la section ${nomSection}`}
                 taille={15}
                 onPress={() => removeSection(sIdx)}
-                icon={<Trash2 size={15} color={colors.danger} strokeWidth={1.75} />}
+                icon={<Trash2 size={15} color={colors.danger} strokeWidth={icone.trait} />}
               />
             </View>
 
@@ -142,7 +143,7 @@ export default function MenuEditor({
                       label={`Supprimer ${item.label.trim() || `${restaurant ? 'le plat' : 'la ligne'} n° ${iIdx + 1}`}, section ${nomSection}`}
                       taille={13}
                       onPress={() => removeItem(sIdx, iIdx)}
-                      icon={<Trash2 size={13} color={colors.faint} strokeWidth={1.75} />}
+                      icon={<Trash2 size={13} color={colors.faint} strokeWidth={icone.trait} />}
                     />
                   </View>
                   <TextInput
@@ -157,7 +158,7 @@ export default function MenuEditor({
               );
             })}
 
-            <Pressable
+            <Appuyable
               style={styles.addItem}
               onPress={() => addItem(sIdx)}
               accessibilityRole="button"
@@ -167,7 +168,7 @@ export default function MenuEditor({
               <Text style={[styles.addItemText, { color: accent }]}>
                 {restaurant ? 'Ajouter un plat' : 'Ajouter une ligne'}
               </Text>
-            </Pressable>
+            </Appuyable>
           </View>
         );
       })}

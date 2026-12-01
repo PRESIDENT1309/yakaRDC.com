@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Modal, View, Text, Pressable, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
+import { Modal, View, Text, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { X } from 'lucide-react-native';
-import { colors, typography, spacing, radii, breakpoints } from '../lib/theme';
+import { colors, typography, spacing, radii, breakpoints, icone } from '../lib/theme';
 import { useZonesSures } from '../lib/zones';
 import BoutonIcone from './BoutonIcone';
 
@@ -38,7 +39,7 @@ export default function Sheet({ visible, onClose, title, subtitle, children, avo
         </View>
         {/* La croix mesurait 20 px, élargie de 8 par `hitSlop` — que le web
             ignore. BoutonIcone porte la zone à 44 partout. */}
-        <BoutonIcone label="Fermer" taille={32} onPress={onClose} icon={<X size={20} color={colors.muted} />} />
+        <BoutonIcone label="Fermer" taille={32} onPress={onClose} icon={<X size={20} color={colors.muted} strokeWidth={icone.trait} />} />
       </View>
       {children}
     </View>
@@ -47,7 +48,7 @@ export default function Sheet({ visible, onClose, title, subtitle, children, avo
   const voile = (
     // Retiré de la lecture vocale et de la tabulation : le bouton Fermer de
     // l'en-tête fait déjà ce travail, inutile de l'annoncer deux fois.
-    <Pressable style={styles.overlay} onPress={onClose} accessible={false} focusable={false} aria-hidden importantForAccessibility="no" />
+    <Appuyable style={styles.overlay} onPress={onClose} accessible={false} focusable={false} aria-hidden importantForAccessibility="no" />
   );
 
   return (

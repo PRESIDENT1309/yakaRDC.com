@@ -1,6 +1,7 @@
-import { Modal, View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Modal, View, Text, ScrollView, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { Check, X } from 'lucide-react-native';
-import { colors, typography, radii, spacing, fonts, cible } from '../lib/theme';
+import { colors, typography, radii, spacing, fonts, cible, icone } from '../lib/theme';
 import { useZonesSures } from '../lib/zones';
 import BoutonIcone from './BoutonIcone';
 
@@ -32,7 +33,7 @@ export default function BottomSheet({ visible, title, options, selected, onSelec
         {/* Le voile est un voisin de la feuille, non son parent : un appui dans
             la feuille ne l'atteint pas. Il est retiré de la lecture vocale et
             de l'ordre de tabulation — le bouton Fermer joue ce rôle. */}
-        <Pressable style={styles.overlay} onPress={onClose} accessible={false} focusable={false} aria-hidden importantForAccessibility="no" />
+        <Appuyable style={styles.overlay} onPress={onClose} accessible={false} focusable={false} aria-hidden importantForAccessibility="no" />
         <View style={[styles.sheet, { paddingBottom: bas + spacing.sm }]}>
           <View style={styles.handle} />
           <View style={styles.header}>
@@ -41,12 +42,12 @@ export default function BottomSheet({ visible, title, options, selected, onSelec
               label="Fermer"
               taille={32}
               onPress={onClose}
-              icon={<X size={20} color={colors.muted} />}
+              icon={<X size={20} color={colors.muted} strokeWidth={icone.trait} />}
             />
           </View>
           <ScrollView style={{ maxHeight: 360 }} accessibilityRole="radiogroup" accessibilityLabel={title}>
             {options.map((opt) => (
-              <Pressable
+              <Appuyable
                 key={opt}
                 style={styles.option}
                 onPress={() => { onSelect(opt); onClose(); }}
@@ -54,8 +55,8 @@ export default function BottomSheet({ visible, title, options, selected, onSelec
                 aria-checked={selected === opt}
               >
                 <Text style={[styles.optionText, selected === opt && styles.optionTextActive]}>{opt}</Text>
-                {selected === opt && <Check size={16} color={colors.lave} strokeWidth={1.75} />}
-              </Pressable>
+                {selected === opt && <Check size={16} color={colors.lave} strokeWidth={icone.trait} />}
+              </Appuyable>
             ))}
           </ScrollView>
         </View>

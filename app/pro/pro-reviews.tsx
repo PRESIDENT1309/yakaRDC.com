@@ -1,12 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  ActivityIndicator, TextInput,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, TextInput } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Star, MessageCircle } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth-context';
-import { colors, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import type { Establishment, Review } from '../../lib/types';
 import ScreenHeader from '../../components/ScreenHeader';
 import EmptyState from '../../components/EmptyState';
@@ -68,7 +66,7 @@ export default function PartnerReviewsScreen() {
              lui suggérer le contraire. La description dit d'où viendront
              les avis — c'est la seule chose utile ici. */
           <EmptyState
-            icon={<MessageCircle size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<MessageCircle size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Aucun avis pour le moment"
             description="Les avis de vos clients apparaîtront ici après leur visite."
           />
@@ -99,7 +97,7 @@ export default function PartnerReviewsScreen() {
 
                 {r.partner_reply ? (
                   <View style={styles.replyBox}>
-                    <MessageCircle size={12} color={colors.lave} />
+                    <MessageCircle size={12} color={colors.lave} strokeWidth={icone.trait} />
                     <View style={{ flex: 1 }}>
                       <Text style={styles.replyLabel}>Votre réponse</Text>
                       <Text style={styles.replyText}>{r.partner_reply}</Text>
@@ -115,7 +113,7 @@ export default function PartnerReviewsScreen() {
                       placeholderTextColor={colors.faint}
                       accessibilityLabel="Répondre à cet avis"
                     />
-                    <Pressable
+                    <Appuyable
                       style={styles.replyBtn}
                       accessibilityRole="button"
                       accessibilityLabel="Envoyer la réponse"
@@ -126,7 +124,7 @@ export default function PartnerReviewsScreen() {
                       <Text style={[styles.replyBtnText, brouillonVide && { opacity: 0.4 }]}>
                         {envoiEnCours ? '...' : 'Envoyer'}
                       </Text>
-                    </Pressable>
+                    </Appuyable>
                   </View>
                 )}
               </View>

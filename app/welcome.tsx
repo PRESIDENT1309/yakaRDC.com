@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import {
-  View, Text, Pressable, StyleSheet,
-  ImageBackground, StatusBar, useWindowDimensions,
-} from 'react-native';
+import { View, Text, StyleSheet, ImageBackground, StatusBar, useWindowDimensions } from 'react-native';
+import Appuyable from '../components/Appuyable';
 import { ArrowRight } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import LandscapeIllustration from '../components/LandscapeIllustration';
-import { colors, fonts, typography, spacing, radii } from '../lib/theme';
+import { colors, fonts, typography, spacing, radii, icone } from '../lib/theme';
 import { useZonesSures } from '../lib/zones';
 import { lienVers } from '../lib/liens';
 
@@ -36,9 +34,9 @@ export default function WelcomeScreen() {
         <Text style={styles.caption}>
           « Viens » en lingala — une invitation{'\n'}à découvrir le Congo autrement.
         </Text>
-        <Pressable accessibilityRole="link" accessibilityLabel="Commencer" style={styles.nextBtn} {...lienVers('/login')}>
-          <ArrowRight size={22} color={colors.lave} />
-        </Pressable>
+        <Appuyable accessibilityRole="link" accessibilityLabel="Commencer" style={styles.nextBtn} {...lienVers('/login')}>
+          <ArrowRight size={22} color={colors.lave} strokeWidth={icone.trait} />
+        </Appuyable>
       </View>
     </>
   );

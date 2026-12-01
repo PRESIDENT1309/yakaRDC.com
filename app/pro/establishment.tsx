@@ -1,9 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  Platform, TextInput, ActivityIndicator,
-  KeyboardAvoidingView, Image, Modal,
+  View, Text, ScrollView, StyleSheet, Platform, TextInput, ActivityIndicator, KeyboardAvoidingView, Image, Modal,
 } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import { useConfirm } from '../../lib/confirm-context';
 import * as ImagePicker from 'expo-image-picker';
@@ -24,7 +23,7 @@ import { photoAssezGrande, LARGEUR_MINIMALE } from '../../lib/images';
 import { uploadToStorage, COTE_MAX } from '../../lib/photo-upload';
 import { useAuth } from '../../lib/auth-context';
 import { useZonesSures } from '../../lib/zones';
-import { colors, fonts, typography, spacing, radii, breakpoints, cible } from '../../lib/theme';
+import { colors, fonts, typography, spacing, radii, breakpoints, cible, icone } from '../../lib/theme';
 import { getCitySubdivisions } from '../../lib/geography';
 import OfferManager from '../../components/OfferManager';
 import type { Establishment, ListingPhoto, EstablishmentType } from '../../lib/types';
@@ -483,7 +482,7 @@ export default function EstablishmentScreen() {
   if (loading) return <View style={styles.loading}><ActivityIndicator color={colors.lave} /></View>;
   if (!establishment) return (
     <View style={styles.loading}>
-      <Building2 size={36} color={colors.borderStrong} />
+      <Building2 size={36} color={colors.borderStrong} strokeWidth={icone.trait} />
       <Text style={styles.emptyText}>Aucun établissement trouvé.</Text>
     </View>
   );
@@ -517,7 +516,7 @@ export default function EstablishmentScreen() {
           </View>
           {/* La confirmation s'affiche dans le bouton lui-même : la zone est
               déclarée vivante pour que « Sauvegardé » soit aussi annoncé. */}
-          <Pressable
+          <Appuyable
             style={styles.saveZone}
             accessibilityRole="button"
             accessibilityLabel={saving ? 'Sauvegarde en cours' : saved ? 'Modifications sauvegardées' : 'Sauvegarder'}
@@ -528,10 +527,10 @@ export default function EstablishmentScreen() {
           >
             <View style={[styles.saveBtn, saving && { opacity: 0.7 }]}>
               {saving ? <ActivityIndicator color={colors.cream} size="small" /> :
-               saved ? <><Check size={14} color={colors.cream} /><Text style={styles.saveBtnText}>Sauvegardé</Text></> :
-               <><Save size={14} color={colors.cream} /><Text style={styles.saveBtnText}>Sauvegarder</Text></>}
+               saved ? <><Check size={14} color={colors.cream} strokeWidth={icone.trait} /><Text style={styles.saveBtnText}>Sauvegardé</Text></> :
+               <><Save size={14} color={colors.cream} strokeWidth={icone.trait} /><Text style={styles.saveBtnText}>Sauvegarder</Text></>}
             </View>
-          </Pressable>
+          </Appuyable>
           </View>
         </View>
 
@@ -558,11 +557,11 @@ export default function EstablishmentScreen() {
 
           {/* Logo + Photos */}
           <View style={styles.card}>
-            <CardTitle icon={<Images {...SECTION_ICON} />} label="Logo & Photos" />
+            <CardTitle icon={<Images {...SECTION_ICON} strokeWidth={icone.trait} />} label="Logo & Photos" />
             <View style={{ flexDirection: 'row', gap: spacing.v12, alignItems: 'flex-start' }}>
               <View style={{ alignItems: 'center', gap: spacing.xs }}>
                 <Text style={styles.subLabel}>Logo</Text>
-                <Pressable
+                <Appuyable
                   style={styles.logoBox}
                   accessibilityRole="button"
                   accessibilityLabel="Changer le logo"
@@ -582,7 +581,7 @@ export default function EstablishmentScreen() {
                     <LogoYaka size={40} plateRadius={20} />
                   )}
                   <Text style={styles.logoAction}>Changer</Text>
-                </Pressable>
+                </Appuyable>
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.subLabel}>Photos ({photos.length}/10)</Text>
@@ -596,15 +595,15 @@ export default function EstablishmentScreen() {
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                   {photos.map((photo, index) => (
                     <View key={photo.id} style={styles.photoThumbWrap}>
-                      <Pressable
+                      <Appuyable
                         accessibilityRole="button"
                         accessibilityLabel={`Agrandir la photo ${index + 1}`}
                         onPress={() => setViewerIndex(index)}
                       >
                         <Image source={{ uri: photo.url }} style={styles.photoThumb} />
-                      </Pressable>
+                      </Appuyable>
                       <BoutonIcone
-                        icon={<X size={11} color={colors.white} />}
+                        icon={<X size={11} color={colors.white} strokeWidth={icone.trait} />}
                         label={`Supprimer la photo ${index + 1}`}
                         taille={20}
                         fond={colors.danger}
@@ -615,7 +614,7 @@ export default function EstablishmentScreen() {
                     </View>
                   ))}
                   {photos.length < 10 && (
-                    <Pressable
+                    <Appuyable
                       style={styles.addPhotoBtn}
                       accessibilityRole="button"
                       accessibilityLabel="Ajouter une photo"
@@ -627,11 +626,11 @@ export default function EstablishmentScreen() {
                         <ActivityIndicator color={colors.faint} size="small" />
                       ) : (
                         <>
-                          <Camera size={20} color={colors.faint} />
+                          <Camera size={20} color={colors.faint} strokeWidth={icone.trait} />
                           <Text style={styles.addPhotoText}>Ajouter</Text>
                         </>
                       )}
-                    </Pressable>
+                    </Appuyable>
                   )}
                 </View>
                 <Text style={styles.hint}>JPG, PNG · Max 5 MB · 10 photos max · Touchez une photo pour l'agrandir</Text>
@@ -646,7 +645,7 @@ export default function EstablishmentScreen() {
           {menuCategory && (
             <View style={styles.card}>
               <CardTitle
-                icon={menuCategory === 'menu' ? <UtensilsCrossed {...SECTION_ICON} /> : <Ticket {...SECTION_ICON} />}
+                icon={menuCategory === 'menu' ? <UtensilsCrossed {...SECTION_ICON} strokeWidth={icone.trait} /> : <Ticket {...SECTION_ICON} strokeWidth={icone.trait} />}
                 label={menuTitleFor(establishment.type)}
               />
               <Text style={styles.promoHint}>
@@ -665,15 +664,15 @@ export default function EstablishmentScreen() {
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                 {menuPhotos.map((photo, index) => (
                   <View key={photo.id} style={styles.photoThumbWrap}>
-                    <Pressable
+                    <Appuyable
                       accessibilityRole="button"
                       accessibilityLabel={`Agrandir la photo ${index + 1} ${menuPhotoNom}`}
                       onPress={() => setMenuViewerIndex(index)}
                     >
                       <Image source={{ uri: photo.url }} style={styles.photoThumb} />
-                    </Pressable>
+                    </Appuyable>
                     <BoutonIcone
-                      icon={<X size={11} color={colors.white} />}
+                      icon={<X size={11} color={colors.white} strokeWidth={icone.trait} />}
                       label={`Supprimer la photo ${index + 1} ${menuPhotoNom}`}
                       taille={20}
                       fond={colors.danger}
@@ -684,7 +683,7 @@ export default function EstablishmentScreen() {
                   </View>
                 ))}
                 {menuPhotos.length < 10 && (
-                  <Pressable
+                  <Appuyable
                     style={styles.addPhotoBtn}
                     accessibilityRole="button"
                     accessibilityLabel={`Ajouter une photo ${menuPhotoNom}`}
@@ -696,11 +695,11 @@ export default function EstablishmentScreen() {
                       <ActivityIndicator color={colors.faint} size="small" />
                     ) : (
                       <>
-                        <Camera size={20} color={colors.faint} />
+                        <Camera size={20} color={colors.faint} strokeWidth={icone.trait} />
                         <Text style={styles.addPhotoText}>Ajouter</Text>
                       </>
                     )}
-                  </Pressable>
+                  </Appuyable>
                 )}
               </View>
               <Text style={styles.hint}>
@@ -712,7 +711,7 @@ export default function EstablishmentScreen() {
 
           {/* Infos générales */}
           <View style={styles.card}>
-            <CardTitle icon={<Info {...SECTION_ICON} />} label="Informations générales" />
+            <CardTitle icon={<Info {...SECTION_ICON} strokeWidth={icone.trait} />} label="Informations générales" />
             <FormField label="Nom de l'établissement" value={name} onChange={setName} placeholder="Ex : Hôtel Wenge" />
             <FormField label="Description" value={description} onChange={setDescription}
               placeholder="Décrivez votre établissement en quelques phrases..." multiline lines={4} />
@@ -720,7 +719,7 @@ export default function EstablishmentScreen() {
 
           {/* Contact */}
           <View style={styles.card}>
-            <CardTitle icon={<Contact {...SECTION_ICON} />} label="Contact & Réseaux sociaux" />
+            <CardTitle icon={<Contact {...SECTION_ICON} strokeWidth={icone.trait} />} label="Contact & Réseaux sociaux" />
             <View style={styles.row}>
               <View style={{ flex: 1 }}><FormField label="Téléphone" value={phone} onChange={setPhone} placeholder="+243 8xx xxx xxx" keyboardType="phone-pad" autoComplete="tel" /></View>
               <View style={{ flex: 1 }}><FormField label="Email" value={email} onChange={setEmail} placeholder="contact@exemple.cd" keyboardType="email-address" autoComplete="email" autoCapitalize="none" /></View>
@@ -733,7 +732,7 @@ export default function EstablishmentScreen() {
 
           {/* Adresse */}
           <View style={styles.card}>
-            <CardTitle icon={<MapPin {...SECTION_ICON} />} label="Adresse complète" />
+            <CardTitle icon={<MapPin {...SECTION_ICON} strokeWidth={icone.trait} />} label="Adresse complète" />
             {subdivisions && (
               <View style={styles.fieldWrap}>
                 <Text style={styles.fieldLabel}>Commune</Text>
@@ -748,7 +747,7 @@ export default function EstablishmentScreen() {
                   {subdivisions.all.map(c => {
                     const active = commune === c;
                     return (
-                      <Pressable
+                      <Appuyable
                         key={c}
                         style={styles.chipZone}
                         accessibilityRole="radio"
@@ -758,7 +757,7 @@ export default function EstablishmentScreen() {
                         <View style={[styles.communeChip, active && styles.communeChipActive]}>
                           <Text style={[styles.communeChipText, active && styles.communeChipTextActive]}>{c}</Text>
                         </View>
-                      </Pressable>
+                      </Appuyable>
                     );
                   })}
                 </View>
@@ -775,21 +774,21 @@ export default function EstablishmentScreen() {
 
           {/* Équipements */}
           <View style={styles.card}>
-            <CardTitle icon={<Sparkles {...SECTION_ICON} />} label="Équipements & services" />
+            <CardTitle icon={<Sparkles {...SECTION_ICON} strokeWidth={icone.trait} />} label="Équipements & services" />
             <View style={styles.amenitiesGrid}>
               {ALL_AMENITIES.map(a => {
                 const active = amenities.includes(a);
                 return (
-                  <Pressable key={a}
+                  <Appuyable key={a}
                     style={styles.chipZone}
                     accessibilityRole="checkbox"
                     aria-checked={active}
                     onPress={() => toggleAmenity(a)}>
                     <View style={[styles.amenityChip, active && styles.amenityChipActive]}>
-                      {active && <Check size={11} color={colors.success} />}
+                      {active && <Check size={11} color={colors.success} strokeWidth={icone.trait} />}
                       <Text style={[styles.amenityText, active && styles.amenityTextActive]}>{a}</Text>
                     </View>
-                  </Pressable>
+                  </Appuyable>
                 );
               })}
             </View>
@@ -797,7 +796,7 @@ export default function EstablishmentScreen() {
 
           {/* Promotion du jour */}
           <View style={styles.card}>
-            <CardTitle icon={<Tag {...SECTION_ICON} />} label="Promotion du jour" />
+            <CardTitle icon={<Tag {...SECTION_ICON} strokeWidth={icone.trait} />} label="Promotion du jour" />
             <Text style={styles.promoHint}>
               Affichez une réduction dans le planificateur de voyage des utilisateurs. Laissez vide pour ne pas afficher de promotion.
             </Text>
@@ -813,7 +812,7 @@ export default function EstablishmentScreen() {
 
           {/* Horaires d'ouverture */}
           <View style={styles.card}>
-            <CardTitle icon={<Clock {...SECTION_ICON} />} label="Horaires d'ouverture" />
+            <CardTitle icon={<Clock {...SECTION_ICON} strokeWidth={icone.trait} />} label="Horaires d'ouverture" />
 
             {/* Les créneaux proposés au voyageur découlent de ces horaires.
                 Tant qu'ils sont vides, l'établissement n'est pas réservable —
@@ -829,7 +828,7 @@ export default function EstablishmentScreen() {
               </View>
             )}
 
-            <Pressable
+            <Appuyable
               style={styles.hoursToggleRow}
               accessibilityRole="checkbox"
               aria-checked={alwaysOpen}
@@ -839,13 +838,13 @@ export default function EstablishmentScreen() {
                 {alwaysOpen && <Check size={12} color={colors.cream} strokeWidth={2.5} />}
               </View>
               <Text style={styles.hoursToggleLabel}>Ouvert 24h/24</Text>
-            </Pressable>
+            </Appuyable>
 
             {!alwaysOpen && (
               <>
-                <Pressable style={styles.applyAllBtn} accessibilityRole="button" onPress={applyMondayToAll}>
+                <Appuyable style={styles.applyAllBtn} accessibilityRole="button" onPress={applyMondayToAll}>
                   <Text style={styles.applyAllText}>Appliquer lundi à tous les jours</Text>
-                </Pressable>
+                </Appuyable>
 
                 {DAYS.map(d => {
                   const dh = hours[d.key];
@@ -853,7 +852,7 @@ export default function EstablishmentScreen() {
                   return (
                     <View key={d.key} style={styles.dayRow}>
                       {/* Le nom du jour seul ne dit pas ce que la case coche. */}
-                      <Pressable
+                      <Appuyable
                         style={styles.dayToggle}
                         accessibilityRole="checkbox"
                         accessibilityLabel={`${d.label} : ouvert`}
@@ -864,7 +863,7 @@ export default function EstablishmentScreen() {
                           {isOpen && <Check size={12} color={colors.cream} strokeWidth={2.5} />}
                         </View>
                         <Text style={styles.dayLabel}>{d.label}</Text>
-                      </Pressable>
+                      </Appuyable>
 
                       {isOpen ? (
                         <View style={styles.dayTimes}>
@@ -907,7 +906,7 @@ export default function EstablishmentScreen() {
 
           {/* Tarif */}
           <View style={styles.card}>
-            <CardTitle icon={<DollarSign {...SECTION_ICON} />} label={OFFER_SECTION_TITLE[establishment.type]} />
+            <CardTitle icon={<DollarSign {...SECTION_ICON} strokeWidth={icone.trait} />} label={OFFER_SECTION_TITLE[establishment.type]} />
             {/* Le prix n'est plus saisi ici : il découle des offres. Depuis le
                 lot B2, tous les écrans lisent `establishment_offers`
                 directement — la table `rates` n'a plus de lecteur. */}
@@ -924,7 +923,7 @@ export default function EstablishmentScreen() {
             label="Sauvegarder les modifications"
             onPress={handleSave}
             loading={saving}
-            icon={<Save size={16} color={colors.cream} />}
+            icon={<Save size={16} color={colors.cream} strokeWidth={icone.trait} />}
           />
         </ScrollView>
 
@@ -941,7 +940,7 @@ export default function EstablishmentScreen() {
                 {viewerIndex !== null ? `${viewerIndex + 1} / ${photos.length}` : ''}
               </Text>
               <BoutonIcone
-                icon={<X size={22} color={colors.white} />}
+                icon={<X size={22} color={colors.white} strokeWidth={icone.trait} />}
                 label="Fermer la galerie"
                 taille={22}
                 onPress={() => setViewerIndex(null)}
@@ -960,35 +959,35 @@ export default function EstablishmentScreen() {
             </View>
 
             <View style={[styles.viewerFooter, { paddingBottom: bas }]}>
-              <Pressable accessibilityRole="button" accessibilityLabel="Photo précédente"
+              <Appuyable accessibilityRole="button" accessibilityLabel="Photo précédente"
                 aria-disabled={viewerIndex === 0}
                 style={[styles.viewerNavBtn, viewerIndex === 0 && styles.viewerNavBtnDisabled]}
                 onPress={() => setViewerIndex(i => (i !== null && i > 0 ? i - 1 : i))}
                 disabled={viewerIndex === 0}
                 hitSlop={10}
               >
-                <ChevronLeft size={22} color={colors.white} />
-              </Pressable>
+                <ChevronLeft size={22} color={colors.white} strokeWidth={icone.trait} />
+              </Appuyable>
 
-              <Pressable
+              <Appuyable
                 style={styles.viewerDeleteBtn}
                 accessibilityRole="button"
                 accessibilityLabel="Supprimer cette photo"
                 onPress={() => currentViewerPhoto && handleDeletePhoto(currentViewerPhoto)}
               >
-                <Trash2 size={15} color={colors.white} />
+                <Trash2 size={15} color={colors.white} strokeWidth={icone.trait} />
                 <Text style={styles.viewerDeleteText}>Supprimer</Text>
-              </Pressable>
+              </Appuyable>
 
-              <Pressable accessibilityRole="button" accessibilityLabel="Photo suivante"
+              <Appuyable accessibilityRole="button" accessibilityLabel="Photo suivante"
                 aria-disabled={viewerIndex === photos.length - 1}
                 style={[styles.viewerNavBtn, viewerIndex === photos.length - 1 && styles.viewerNavBtnDisabled]}
                 onPress={() => setViewerIndex(i => (i !== null && i < photos.length - 1 ? i + 1 : i))}
                 disabled={viewerIndex === photos.length - 1}
                 hitSlop={10}
               >
-                <ChevronRight size={22} color={colors.white} />
-              </Pressable>
+                <ChevronRight size={22} color={colors.white} strokeWidth={icone.trait} />
+              </Appuyable>
             </View>
           </View>
         </Modal>
@@ -1006,7 +1005,7 @@ export default function EstablishmentScreen() {
                 {menuViewerIndex !== null ? `${menuViewerIndex + 1} / ${menuPhotos.length}` : ''}
               </Text>
               <BoutonIcone
-                icon={<X size={22} color={colors.white} />}
+                icon={<X size={22} color={colors.white} strokeWidth={icone.trait} />}
                 label="Fermer la galerie du menu"
                 taille={22}
                 onPress={() => setMenuViewerIndex(null)}
@@ -1025,35 +1024,35 @@ export default function EstablishmentScreen() {
             </View>
 
             <View style={[styles.viewerFooter, { paddingBottom: bas }]}>
-              <Pressable accessibilityRole="button" accessibilityLabel="Photo précédente"
+              <Appuyable accessibilityRole="button" accessibilityLabel="Photo précédente"
                 aria-disabled={menuViewerIndex === 0}
                 style={[styles.viewerNavBtn, menuViewerIndex === 0 && styles.viewerNavBtnDisabled]}
                 onPress={() => setMenuViewerIndex(i => (i !== null && i > 0 ? i - 1 : i))}
                 disabled={menuViewerIndex === 0}
                 hitSlop={10}
               >
-                <ChevronLeft size={22} color={colors.white} />
-              </Pressable>
+                <ChevronLeft size={22} color={colors.white} strokeWidth={icone.trait} />
+              </Appuyable>
 
-              <Pressable
+              <Appuyable
                 style={styles.viewerDeleteBtn}
                 accessibilityRole="button"
                 accessibilityLabel="Supprimer cette photo"
                 onPress={() => currentMenuViewerPhoto && handleDeleteMenuPhoto(currentMenuViewerPhoto)}
               >
-                <Trash2 size={15} color={colors.white} />
+                <Trash2 size={15} color={colors.white} strokeWidth={icone.trait} />
                 <Text style={styles.viewerDeleteText}>Supprimer</Text>
-              </Pressable>
+              </Appuyable>
 
-              <Pressable accessibilityRole="button" accessibilityLabel="Photo suivante"
+              <Appuyable accessibilityRole="button" accessibilityLabel="Photo suivante"
                 aria-disabled={menuViewerIndex === menuPhotos.length - 1}
                 style={[styles.viewerNavBtn, menuViewerIndex === menuPhotos.length - 1 && styles.viewerNavBtnDisabled]}
                 onPress={() => setMenuViewerIndex(i => (i !== null && i < menuPhotos.length - 1 ? i + 1 : i))}
                 disabled={menuViewerIndex === menuPhotos.length - 1}
                 hitSlop={10}
               >
-                <ChevronRight size={22} color={colors.white} />
-              </Pressable>
+                <ChevronRight size={22} color={colors.white} strokeWidth={icone.trait} />
+              </Appuyable>
             </View>
           </View>
         </Modal>

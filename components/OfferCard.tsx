@@ -1,8 +1,9 @@
 import { etatBascule } from '../lib/a11y';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { Image } from 'expo-image';
 import { Check, Users } from 'lucide-react-native';
-import { colors, typography, radii, spacing, fonts } from '../lib/theme';
+import { colors, typography, radii, spacing, fonts, icone } from '../lib/theme';
 import type { EstablishmentOffer, OfferCategory } from '../lib/types';
 import { offerLabel } from '../lib/types';
 
@@ -75,7 +76,7 @@ export default function OfferCard({
         <View style={styles.metaRow}>
           {offer.max_guests != null && (
             <>
-              <Users size={11} color={colors.faint} strokeWidth={1.75} />
+              <Users size={11} color={colors.faint} strokeWidth={icone.trait} />
               <Text style={styles.meta}>{offer.max_guests} pers. max</Text>
               <Text style={styles.metaSep}>·</Text>
             </>
@@ -102,7 +103,7 @@ export default function OfferCard({
 
   const choix = accessibilityRole === 'radio';
   return (
-    <Pressable
+    <Appuyable
       style={style}
       onPress={onPress}
       // Une offre complète reste annoncée, mais comme indisponible : la retirer
@@ -126,7 +127,7 @@ export default function OfferCard({
       {...(choix ? null : etatBascule(selected))}
     >
       {contenu}
-    </Pressable>
+    </Appuyable>
   );
 }
 

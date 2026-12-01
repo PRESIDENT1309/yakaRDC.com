@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  View, Text, Pressable, StyleSheet, ScrollView,
-  ActivityIndicator, Modal, useWindowDimensions,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Modal, useWindowDimensions } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Slot, router, usePathname } from 'expo-router';
 import LogoYaka from '../../components/LogoYaka';
 import BoutonIcone from '../../components/BoutonIcone';
@@ -15,7 +13,7 @@ import { useAuth } from '../../lib/auth-context';
 import { lienVers } from '../../lib/liens';
 import { etatCourant } from '../../lib/a11y';
 import { useZonesSures } from '../../lib/zones';
-import { colors, typography, radii, spacing, fonts, breakpoints, cible } from '../../lib/theme';
+import { colors, typography, radii, spacing, fonts, breakpoints, cible, icone } from '../../lib/theme';
 
 interface NavItem {
   key: string;
@@ -27,15 +25,15 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { key: 'overview', label: "Vue d'ensemble", href: '/admin', icon: c => <LayoutDashboard size={16} color={c} />, ready: true },
-  { key: 'establishments', label: 'Établissements', href: '/admin/establishments', icon: c => <Building2 size={16} color={c} />, ready: true },
-  { key: 'stats', label: 'Statistiques', href: '/admin/stats', icon: c => <ChartBar size={16} color={c} />, ready: true },
-  { key: 'users', label: 'Utilisateurs', href: '/admin/users', icon: c => <Users size={16} color={c} />, ready: true },
-  { key: 'requests', label: 'Demandes partenaires', href: '/admin/partner-requests', icon: c => <Store size={16} color={c} />, ready: true, badgeKey: 'pendingRequests' },
-  { key: 'history', label: 'Historique', href: '/admin/history', icon: c => <History size={16} color={c} />, ready: true },
-  { key: 'reviews', label: 'Avis', href: '/admin/reviews', icon: c => <Star size={16} color={c} />, ready: true },
-  { key: 'cities', label: 'Villes & catégories', href: '/admin/cities', icon: c => <MapPin size={16} color={c} />, ready: true },
-  { key: 'appearance', label: 'Apparence', href: '/admin/appearance', icon: c => <ImageIcon size={16} color={c} />, ready: true },
+  { key: 'overview', label: "Vue d'ensemble", href: '/admin', icon: c => <LayoutDashboard size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'establishments', label: 'Établissements', href: '/admin/establishments', icon: c => <Building2 size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'stats', label: 'Statistiques', href: '/admin/stats', icon: c => <ChartBar size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'users', label: 'Utilisateurs', href: '/admin/users', icon: c => <Users size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'requests', label: 'Demandes partenaires', href: '/admin/partner-requests', icon: c => <Store size={16} color={c} strokeWidth={icone.trait} />, ready: true, badgeKey: 'pendingRequests' },
+  { key: 'history', label: 'Historique', href: '/admin/history', icon: c => <History size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'reviews', label: 'Avis', href: '/admin/reviews', icon: c => <Star size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'cities', label: 'Villes & catégories', href: '/admin/cities', icon: c => <MapPin size={16} color={c} strokeWidth={icone.trait} />, ready: true },
+  { key: 'appearance', label: 'Apparence', href: '/admin/appearance', icon: c => <ImageIcon size={16} color={c} strokeWidth={icone.trait} />, ready: true },
 ];
 
 function estActive(item: NavItem, pathname: string) {
@@ -69,7 +67,7 @@ function NavList({ pathname, pendingRequests, nomProfil, onSignOut, onClose }: N
             taille={30}
             onPress={onClose}
             style={styles.closeDrawerBtn}
-            icon={<X size={18} color={colors.cream} />}
+            icon={<X size={18} color={colors.cream} strokeWidth={icone.trait} />}
           />
         )}
       </View>
@@ -80,7 +78,7 @@ function NavList({ pathname, pendingRequests, nomProfil, onSignOut, onClose }: N
             const active = estActive(item, pathname);
             const badgeValue = item.badgeKey === 'pendingRequests' ? pendingRequests : 0;
             return (
-              <Pressable
+              <Appuyable
                 key={item.key}
                 disabled={!item.ready}
                 accessibilityRole="link"
@@ -97,7 +95,7 @@ function NavList({ pathname, pendingRequests, nomProfil, onSignOut, onClose }: N
                   <View style={styles.navBadge}><Text style={styles.navBadgeText}>{badgeValue}</Text></View>
                 )}
                 {!item.ready && <Text style={styles.soonTag}>Bientôt</Text>}
-              </Pressable>
+              </Appuyable>
             );
           })}
         </ScrollView>
@@ -116,7 +114,7 @@ function NavList({ pathname, pendingRequests, nomProfil, onSignOut, onClose }: N
             label="Se déconnecter"
             taille={15}
             onPress={onSignOut}
-            icon={<LogOut size={15} color={colors.onDarkMuted} />}
+            icon={<LogOut size={15} color={colors.onDarkMuted} strokeWidth={icone.trait} />}
           />
         </View>
       </View>
@@ -192,7 +190,7 @@ export default function AdminLayout() {
           expanded={drawerOpen}
           taille={34}
           onPress={() => setDrawerOpen(true)}
-          icon={<Menu size={20} color={colors.ink} />}
+          icon={<Menu size={20} color={colors.ink} strokeWidth={icone.trait} />}
         />
         <Text style={styles.topBarTitle} numberOfLines={1}>
           {activeItem?.label ?? 'Administration'}
@@ -229,7 +227,7 @@ export default function AdminLayout() {
           </View>
           {/* Retiré de la lecture vocale et de la tabulation : la croix du
               tiroir ferme déjà, inutile de l'annoncer deux fois. */}
-          <Pressable style={styles.backdrop} onPress={fermerTiroir} accessible={false} focusable={false} aria-hidden importantForAccessibility="no" />
+          <Appuyable style={styles.backdrop} onPress={fermerTiroir} accessible={false} focusable={false} aria-hidden importantForAccessibility="no" />
         </View>
       </Modal>
     </View>

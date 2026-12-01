@@ -1,8 +1,6 @@
 import { useEffect, useState, useCallback, useMemo } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  TextInput, ActivityIndicator, Modal,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TextInput, ActivityIndicator, Modal } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { router } from 'expo-router';
 import {
   CalendarRange, CalendarCheck, Plus, Trash2, X, Check, Edit3,
@@ -11,7 +9,7 @@ import {
 import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { useAuth } from '../../lib/auth-context';
-import { colors, categoryColors, typography, fonts, radii, spacing, cible } from '../../lib/theme';
+import { colors, categoryColors, typography, fonts, radii, spacing, cible, icone } from '../../lib/theme';
 import { useResponsive } from '../../lib/responsive';
 import { useZonesSures } from '../../lib/zones';
 import { useConfirm } from '../../lib/confirm-context';
@@ -453,7 +451,7 @@ export default function PlannerScreen() {
           <Text style={styles.enteteTitre} accessibilityRole="header" aria-level={1}>Mon planning</Text>
         </View>
         <EmptyState
-          icon={<CalendarRange size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+          icon={<CalendarRange size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
           title="Planifiez votre séjour"
           description="Connectez-vous pour composer votre itinéraire, suivre votre budget et retrouver vos réservations."
           actionLabel="Se connecter"
@@ -474,7 +472,7 @@ export default function PlannerScreen() {
           <Text style={styles.enteteTitre} accessibilityRole="header" aria-level={1}>Mon planning</Text>
         </View>
         <EmptyState
-          icon={<CalendarRange size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+          icon={<CalendarRange size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
           title="Planifiez votre séjour"
           description="Itinéraire, budget, réservations, lieux à visiter et valise — tout au même endroit."
           actionLabel="Créer mon voyage"
@@ -532,13 +530,13 @@ export default function PlannerScreen() {
               label="Modifier le voyage"
               taille={15}
               onPress={() => openTripForm(true)}
-              icon={<Edit3 size={15} color={colors.onBrandMuted} />}
+              icon={<Edit3 size={15} color={colors.onBrandMuted} strokeWidth={icone.trait} />}
             />
           </View>
 
           {/* La jauge remplace l'onglet Budget : on voit l'effet d'un ajout au
               moment où on l'ajoute, plus deux écrans plus loin. */}
-          <Pressable
+          <Appuyable
             style={styles.jauge}
             onPress={() => setBudgetModal(true)}
             accessibilityRole="button"
@@ -553,7 +551,7 @@ export default function PlannerScreen() {
                 {plan?.planned_budget != null ? `sur ${plan.planned_budget.toFixed(0)} $` : 'budget non défini'}
               </Text>
             </View>
-          </Pressable>
+          </Appuyable>
         </View>
       </View>
 
@@ -561,7 +559,7 @@ export default function PlannerScreen() {
       <View style={styles.onglets}>
         <View style={[styles.ongletsRangee, isWide && wide]} accessibilityRole="tablist">
           {TABS.map(t => (
-            <Pressable
+            <Appuyable
               key={t.key}
               style={[styles.onglet, activeTab === t.key && styles.ongletActif]}
               onPress={() => setActiveTab(t.key)}
@@ -571,7 +569,7 @@ export default function PlannerScreen() {
               <Text style={[styles.ongletTexte, activeTab === t.key && styles.ongletTexteActif]}>
                 {t.label}
               </Text>
-            </Pressable>
+            </Appuyable>
           ))}
         </View>
       </View>
@@ -582,7 +580,7 @@ export default function PlannerScreen() {
         {activeTab === 'voyage' && (
           journees.length === 0 ? (
             <EmptyState
-              icon={<CalendarCheck size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+              icon={<CalendarCheck size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
               title="Rien de prévu pour l'instant"
               description={`Vos activités et vos réservations apparaîtront ici, jour par jour, sur les ${days.length} jours du séjour.`}
               actionLabel="Ajouter une activité"
@@ -612,7 +610,7 @@ export default function PlannerScreen() {
                           label={`Ajouter une activité au ${formatDayLabel(j.date).full}`}
                           taille={15}
                           onPress={() => ouvrirAjoutEtape(j.date)}
-                          icon={<Plus size={15} color={colors.lave} />}
+                          icon={<Plus size={15} color={colors.lave} strokeWidth={icone.trait} />}
                         />
                       </View>
                     </View>
@@ -636,7 +634,7 @@ export default function PlannerScreen() {
                                 label="Supprimer cette étape"
                                 taille={13}
                                 onPress={() => deleteItem(e.etape.id)}
-                                icon={<Trash2 size={13} color={colors.faint} />}
+                                icon={<Trash2 size={13} color={colors.faint} strokeWidth={icone.trait} />}
                               />
                             </View>
                           ) : (
@@ -667,10 +665,10 @@ export default function PlannerScreen() {
                 );
               })}
 
-              <Pressable style={styles.boutonAjout} accessibilityRole="button" onPress={() => ouvrirAjoutEtape(null)}>
-                <Plus size={15} color={colors.lave} />
+              <Appuyable style={styles.boutonAjout} accessibilityRole="button" onPress={() => ouvrirAjoutEtape(null)}>
+                <Plus size={15} color={colors.lave} strokeWidth={icone.trait} />
                 <Text style={styles.boutonAjoutTexte}>Ajouter à une journée</Text>
-              </Pressable>
+              </Appuyable>
             </View>
           )
         )}
@@ -693,7 +691,7 @@ export default function PlannerScreen() {
                       bordure={item.visited ? colors.success : colors.borderStrong}
                       selected={item.visited}
                       onPress={() => toggleVisited(item)}
-                      icon={item.visited ? <Check size={12} color={colors.white} /> : null}
+                      icon={item.visited ? <Check size={12} color={colors.white} strokeWidth={icone.trait} /> : null}
                     />
                     <View style={{ flex: 1 }}>
                       <Text style={[styles.evenementTitre, item.visited && styles.texteFait]}>{item.title}</Text>
@@ -705,20 +703,20 @@ export default function PlannerScreen() {
                       label="Retirer de la liste d'envies"
                       taille={13}
                       onPress={() => deleteItem(item.id)}
-                      icon={<Trash2 size={13} color={colors.faint} />}
+                      icon={<Trash2 size={13} color={colors.faint} strokeWidth={icone.trait} />}
                     />
                   </View>
                 ))}
               </View>
             )}
-            <Pressable
+            <Appuyable
               style={styles.boutonAjout}
               accessibilityRole="button"
               onPress={() => { setItemTitle(''); setItemCost(''); setAddModal('wishlist'); }}
             >
-              <Plus size={15} color={colors.lave} />
+              <Plus size={15} color={colors.lave} strokeWidth={icone.trait} />
               <Text style={styles.boutonAjoutTexte}>Ajouter un lieu</Text>
-            </Pressable>
+            </Appuyable>
 
             {/* — Valise — */}
             <Text style={[styles.blocTitre, { marginTop: spacing.lg }]} accessibilityRole="header" aria-level={2}>Valise</Text>
@@ -729,7 +727,7 @@ export default function PlannerScreen() {
               return (
                 <View key={cat.key} style={{ marginBottom: spacing.v12 }}>
                   <View style={styles.categorieRangee}>
-                    <Icone size={13} color={colors.faint} strokeWidth={1.75} />
+                    <Icone size={13} color={colors.faint} strokeWidth={icone.trait} />
                     <Text style={styles.categorieTexte} accessibilityRole="header" aria-level={3}>{cat.label}</Text>
                   </View>
                   <View style={{ gap: spacing.sm }}>
@@ -738,7 +736,7 @@ export default function PlannerScreen() {
                         {/* Pas `BoutonIcone` ici : sa pastille est ronde, la
                             case est carrée, et sa zone de 44 px de haut
                             mordrait sur la ligne voisine (voir `zoneValise`). */}
-                        <Pressable
+                        <Appuyable
                           accessibilityRole="button"
                           accessibilityLabel={item.is_checked ? `Décocher ${item.label}` : `Cocher ${item.label}`}
                           {...etatBascule(item.is_checked)}
@@ -746,18 +744,18 @@ export default function PlannerScreen() {
                           style={[styles.zoneValise, styles.zoneCase]}
                         >
                           <View style={[styles.carre, item.is_checked && styles.carreActif]}>
-                            {item.is_checked && <Check size={11} color={colors.white} />}
+                            {item.is_checked && <Check size={11} color={colors.white} strokeWidth={icone.trait} />}
                           </View>
-                        </Pressable>
+                        </Appuyable>
                         <Text style={[styles.valiseTexte, item.is_checked && styles.texteFait]}>{item.label}</Text>
-                        <Pressable
+                        <Appuyable
                           accessibilityRole="button"
                           accessibilityLabel="Supprimer de la valise"
                           onPress={() => deletePacking(item.id)}
                           style={[styles.zoneValise, styles.zoneRetrait]}
                         >
-                          <Trash2 size={12} color={colors.faint} />
-                        </Pressable>
+                          <Trash2 size={12} color={colors.faint} strokeWidth={icone.trait} />
+                        </Appuyable>
                       </View>
                     ))}
                   </View>
@@ -767,14 +765,14 @@ export default function PlannerScreen() {
             {packingItems.length === 0 && (
               <Text style={styles.blocVide}>Votre valise est vide.</Text>
             )}
-            <Pressable
+            <Appuyable
               style={styles.boutonAjout}
               accessibilityRole="button"
               onPress={() => { setPackingLabel(''); setPackingCategory('documents'); setPackingModal(true); }}
             >
-              <Plus size={15} color={colors.lave} />
+              <Plus size={15} color={colors.lave} strokeWidth={icone.trait} />
               <Text style={styles.boutonAjoutTexte}>Ajouter un élément</Text>
-            </Pressable>
+            </Appuyable>
 
             {/* — Notes — */}
             <Text style={[styles.blocTitre, { marginTop: spacing.lg }]} accessibilityRole="header" aria-level={2}>Notes</Text>
@@ -804,7 +802,7 @@ export default function PlannerScreen() {
             <View style={styles.modalHandle} />
             <View style={styles.modalHeaderRow}>
               <Text style={styles.modalTitle} accessibilityRole="header" aria-level={2}>Budget</Text>
-              <BoutonIcone label="Fermer" taille={18} onPress={() => setBudgetModal(false)} icon={<X size={18} color={colors.muted} />} />
+              <BoutonIcone label="Fermer" taille={18} onPress={() => setBudgetModal(false)} icon={<X size={18} color={colors.muted} strokeWidth={icone.trait} />} />
             </View>
             <ScrollView>
               <View style={styles.budgetGrille}>
@@ -848,7 +846,7 @@ export default function PlannerScreen() {
               <Text style={styles.modalTitle} accessibilityRole="header" aria-level={2}>
                 {editingTrip ? 'Modifier le voyage' : 'Nouveau voyage'}
               </Text>
-              <BoutonIcone label="Fermer" taille={18} onPress={() => setShowTripForm(false)} icon={<X size={18} color={colors.muted} />} />
+              <BoutonIcone label="Fermer" taille={18} onPress={() => setShowTripForm(false)} icon={<X size={18} color={colors.muted} strokeWidth={icone.trait} />} />
             </View>
             <ScrollView keyboardShouldPersistTaps="handled">
               <FormField label="Nom du voyage" value={title} onChange={setTitle} placeholder="Mon voyage à Kinshasa" />
@@ -891,10 +889,10 @@ export default function PlannerScreen() {
               {/* La suppression rejoint le formulaire d'édition : au fil du
                   contenu, une action destructrice n'attend qu'un faux geste. */}
               {editingTrip && (
-                <Pressable onPress={confirmDeleteTrip} style={styles.lienDanger} accessibilityRole="button">
-                  <Trash2 size={13} color={colors.danger} />
+                <Appuyable onPress={confirmDeleteTrip} style={styles.lienDanger} accessibilityRole="button">
+                  <Trash2 size={13} color={colors.danger} strokeWidth={icone.trait} />
                   <Text style={styles.lienDangerTexte}>Supprimer ce voyage</Text>
-                </Pressable>
+                </Appuyable>
               )}
             </ScrollView>
           </View>
@@ -910,7 +908,7 @@ export default function PlannerScreen() {
               <Text style={styles.modalTitle} accessibilityRole="header" aria-level={2}>
                 {addModal === 'itinerary' ? 'Ajouter une activité' : 'Ajouter un lieu à visiter'}
               </Text>
-              <BoutonIcone label="Fermer" taille={18} onPress={() => setAddModal(null)} icon={<X size={18} color={colors.muted} />} />
+              <BoutonIcone label="Fermer" taille={18} onPress={() => setAddModal(null)} icon={<X size={18} color={colors.muted} strokeWidth={icone.trait} />} />
             </View>
 
             <ScrollView keyboardShouldPersistTaps="handled">
@@ -962,7 +960,7 @@ export default function PlannerScreen() {
             <View style={styles.modalHandle} />
             <View style={styles.modalHeaderRow}>
               <Text style={styles.modalTitle} accessibilityRole="header" aria-level={2}>Ajouter un élément</Text>
-              <BoutonIcone label="Fermer" taille={18} onPress={() => setPackingModal(false)} icon={<X size={18} color={colors.muted} />} />
+              <BoutonIcone label="Fermer" taille={18} onPress={() => setPackingModal(false)} icon={<X size={18} color={colors.muted} strokeWidth={icone.trait} />} />
             </View>
 
             <Text style={styles.fieldLabel}>Catégorie</Text>

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useEffect, useId } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { colors, typography, spacing, radii, fonts, cible } from '../lib/theme';
 import {
   MOIS, MOIS_COURTS, joursDansMois, composerIso, decomposerIso, toIsoDate,
@@ -237,7 +238,7 @@ function Colonne<T extends number>({
           const motif = refuse(v);
           const choisi = v === actif;
           return (
-            <Pressable
+            <Appuyable
               key={String(v)}
               onPress={() => { if (!motif) onChoisir(v); }}
               disabled={!!motif}
@@ -257,7 +258,7 @@ function Colonne<T extends number>({
                   {rendu(v)}
                 </Text>
               </View>
-            </Pressable>
+            </Appuyable>
           );
         })}
       </ScrollView>

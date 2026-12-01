@@ -276,16 +276,21 @@ Jusqu'au 27/11, la barre d'onglets restait en bas sur ordinateur, recentrée sur
 
 **Obligatoire depuis le 27/11** : toute animation respecte `useMouvementReduit()` (`lib/motion.ts`), et tout défilement automatique peut être mis en pause (le carrousel de l'accueil a un bouton pause / lecture).
 
+**Retour de pression — obligatoire depuis le 01/12.** Tout élément appuyable utilise `components/Appuyable` à la place de `Pressable`. À l'appui, il pâlit (`OPACITE_APPUI` 0,7) et se rétracte (`ECHELLE_APPUI` 0,98) ; sous « réduire les animations », il ne fait que pâlir. Au survol web, opacité 0,85 seule. L'échelle est une transformation : elle ne décale pas la mise en page. Seuls les éléments ayant un rôle de commande (`button`, `link`, `tab`…) et non désactivés réagissent : un fond de feuille ou une zone sans rôle reste immobile. Sur le web, la transition dure `duree.immediat` (120 ms) et disparaît sous `prefers-reduced-motion` (`lib/focus-web.ts`). Exceptions : `Button` et `ListingCard` gardent leur échelle animée (`useAppuiAnime`).
+
+**Courbes — 01/12.** `courbe.sortie` = `cubic-bezier(0.23, 1, 0.32, 1)` pour tout ce qui arrive ou répond à un geste ; `courbe.symetrique` = `cubic-bezier(0.77, 0, 0.175, 1)` pour ce qui se déplace à l'écran (carrousel). Les courbes intégrées (`Easing.quad`) démarrent trop mollement ; `Easing.in` est proscrit. `courbeCss` fournit les mêmes valeurs aux transitions CSS.
+
+**Web sur téléphone — 01/12** (`lib/focus-web.ts`) : pas de voile gris au toucher, clic sans délai de double-tap (`touch-action: manipulation`), libellés de boutons non sélectionnables à l'appui long, champs à 16 px minimum sur écran tactile (sinon Safari iOS zoome), barre du navigateur teintée crème (`theme-color`). Non fait : `viewport-fit=cover`, qui demande de vérifier les zones sûres sur un vrai téléphone.
+
 ---
 
-## 09 · Iconographie **[PARTIEL]**
+## 09 · Iconographie **[FAIT — 01/12]**
 
 **`lucide-react-native` exclusivement.** Aucune autre librairie d'icônes. Pas de logo de marque dessiné à la main.
 
-**Trait fin `strokeWidth={1.75}`** = standard, à généraliser à chaque refonte d'écran.
+**Trait fin `strokeWidth={icone.trait}`** (`lib/theme.ts`, 1,75) = standard. Depuis le 01/12, toutes les icônes lucide de l'app le portent, `listing/[id].tsx` compris. Les traits différents restants (2, 2,5, 1,5, 1, 0,6) sont volontaires : coche validée, étoile pleine, pictogramme décoratif. Ne jamais écrire `1.75` en dur.
 
-Adopté : `index.tsx`, `search.tsx`, `Chip`, `BottomSheet`.
-Non adopté : partout ailleurs — notamment `listing/[id].tsx`, où **aucune icône** ne porte le trait fin.
+> **Non tranché.** Les tailles d'icônes (une vingtaine de valeurs entre 9 et 40) ne sont pas encore une échelle de jetons.
 
 > **Exception documentée.** `CategoryIcon` ne force volontairement pas `strokeWidth`, pour rester au défaut lucide : il est consommé par `ListingCard`, donc par la Homepage, qui doit rester visuellement figée. Le trait fin s'applique localement à l'appel, pas dans le composant.
 

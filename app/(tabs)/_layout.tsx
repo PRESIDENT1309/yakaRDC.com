@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Platform, View, Text, StyleSheet, type ColorValue } from 'react-native';
 import { Home, Search, BookOpen, CalendarCheck, User } from 'lucide-react-native';
-import { colors, radii, spacing, typography, fonts } from '../../lib/theme';
+import { colors, radii, spacing, typography, fonts, icone } from '../../lib/theme';
 import { useResponsive } from '../../lib/responsive';
 import BarreBureau, { type Destination } from '../../components/BarreBureau';
 
@@ -17,7 +17,7 @@ import BarreBureau, { type Destination } from '../../components/BarreBureau';
 function TabIcon(Icon: typeof Home) {
   return ({ color, focused }: { color: ColorValue; focused: boolean }) => (
     <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
-      <Icon color={color as string} size={20} strokeWidth={1.8} />
+      <Icon color={color as string} size={20} strokeWidth={icone.trait} />
     </View>
   );
 }

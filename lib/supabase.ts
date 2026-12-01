@@ -13,16 +13,7 @@ const URL_CONFIGUREE = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const MEME_ORIGINE = URL_CONFIGUREE === 'meme-origine' && Platform.OS === 'web' && typeof window !== 'undefined';
 const SUPABASE_URL = MEME_ORIGINE ? window.location.origin : URL_CONFIGUREE;
 
-/**
- * Vrai quand l'application parle à la base de test de la machine (dossier
- * `local/`, lancée par `npm run web:local` ou `npm run publier`) et non au
- * projet Supabase.
- *
- * Sert à l'afficher à l'écran : les deux se ressemblent trait pour trait, et
- * l'on ne doit jamais se demander dans laquelle on vient de créer un compte
- * ou de valider une demande.
- */
-export const BASE_DE_TEST = MEME_ORIGINE || /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SUPABASE_URL ?? '');
+
 /**
  * Clé publique du client.
  *

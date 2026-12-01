@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { ChevronDown } from 'lucide-react-native';
-import { colors, typography, radii, spacing, cible } from '../lib/theme';
+import { colors, typography, radii, spacing, cible, icone } from '../lib/theme';
 import { etatBascule } from '../lib/a11y';
 
 export interface ChipProps {
@@ -28,7 +29,7 @@ export default function Chip({ label, onPress, active = false, icon, variant = '
     // Deux boîtes : la zone qui reçoit le doigt (44 px) et la pastille dessinée
     // (34 px). Le `hitSlop` qui tenait ce rôle est ignoré sur le web. La marge
     // négative reprend le surplus : la rangée de pastilles ne bouge pas.
-    <Pressable
+    <Appuyable
       style={styles.zone}
       onPress={onPress}
       // L'état actif n'était porté que par la couleur : invisible pour un
@@ -53,9 +54,9 @@ export default function Chip({ label, onPress, active = false, icon, variant = '
         >
           {label}
         </Text>
-        {isFilter && <ChevronDown size={12} color={active ? colors.lave : colors.faint} strokeWidth={1.75} />}
+        {isFilter && <ChevronDown size={12} color={active ? colors.lave : colors.faint} strokeWidth={icone.trait} />}
       </View>
-    </Pressable>
+    </Appuyable>
   );
 }
 

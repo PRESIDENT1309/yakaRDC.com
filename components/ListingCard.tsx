@@ -1,7 +1,7 @@
 import { View, Text, Pressable, StyleSheet, Animated } from 'react-native';
 import { Image } from 'expo-image';
 import { Star, MapPin } from 'lucide-react-native';
-import { colors, categoryColors, typography, radii, ratios, spacing, fonts } from '../lib/theme';
+import { colors, categoryColors, typography, radii, ratios, spacing, fonts, icone } from '../lib/theme';
 import { useAppuiAnime } from '../lib/motion';
 import { lienVers } from '../lib/liens';
 
@@ -107,7 +107,7 @@ export default function ListingCard({
           </View>
         ) : avgRating != null ? (
           <View style={styles.ratingPill}>
-            <Star size={9} color={colors.or} fill={colors.or} />
+            <Star size={9} color={colors.or} fill={colors.or} strokeWidth={icone.trait} />
             <Text style={styles.ratingPillText}>{avgRating.toFixed(1)}</Text>
           </View>
         ) : (
@@ -120,7 +120,7 @@ export default function ListingCard({
         <Text style={styles.category}>{cat?.label ?? 'Établissement'}</Text>
         <Text style={styles.name} numberOfLines={1}>{name}</Text>
         <View style={styles.locationRow}>
-          <MapPin size={10} color={colors.faint} />
+          <MapPin size={10} color={colors.faint} strokeWidth={icone.trait} />
           <Text style={styles.locationText} numberOfLines={1}>{location}</Text>
         </View>
         {priceLabel ? (

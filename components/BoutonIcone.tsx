@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Pressable, View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import Appuyable from './Appuyable';
 import { cible, radii } from '../lib/theme';
 import { etatBascule } from '../lib/a11y';
 
@@ -46,7 +47,7 @@ export default function BoutonIcone({
   const debord = (zone - taille) / 2;
 
   return (
-    <Pressable
+    <Appuyable
       accessibilityRole="button"
       accessibilityLabel={label}
       aria-expanded={expanded}
@@ -65,7 +66,7 @@ export default function BoutonIcone({
       >
         {icon}
       </View>
-    </Pressable>
+    </Appuyable>
   );
 }
 

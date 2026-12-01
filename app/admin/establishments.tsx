@@ -1,8 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  TextInput, ActivityIndicator, useWindowDimensions,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TextInput, ActivityIndicator, useWindowDimensions } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import {
   Search, Building2, Home, UtensilsCrossed, Mountain,
@@ -12,7 +10,7 @@ import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { useConfirm } from '../../lib/confirm-context';
 import { useAuth } from '../../lib/auth-context';
-import { colors, categoryColors, typography, radii, spacing, fonts, cible } from '../../lib/theme';
+import { colors, categoryColors, typography, radii, spacing, fonts, cible, icone } from '../../lib/theme';
 import type { Establishment, EstablishmentType, EstablishmentWarning, Profile } from '../../lib/types';
 import { useAdminResponsive } from '../../lib/responsive';
 import StatCard from '../../components/StatCard';
@@ -38,10 +36,10 @@ function TypeIcon({ type, size = 16 }: { type: EstablishmentType; size?: number 
   const cat = categoryColors[type];
   const props = { size, color: cat?.accent ?? colors.lave };
   switch (type) {
-    case 'hotel': return <Building2 {...props} />;
-    case 'furnished_house': return <Home {...props} />;
-    case 'restaurant': return <UtensilsCrossed {...props} />;
-    case 'site': return <Mountain {...props} />;
+    case 'hotel': return <Building2 {...props} strokeWidth={icone.trait} />;
+    case 'furnished_house': return <Home {...props} strokeWidth={icone.trait} />;
+    case 'restaurant': return <UtensilsCrossed {...props} strokeWidth={icone.trait} />;
+    case 'site': return <Mountain {...props} strokeWidth={icone.trait} />;
   }
 }
 
@@ -223,7 +221,7 @@ export default function EstablishmentsScreen() {
           <Text style={styles.headerSub}>{establishments.length} établissement{establishments.length !== 1 ? 's' : ''}</Text>
         </View>
         <View style={styles.searchBox}>
-          <Search size={13} color={colors.faint} />
+          <Search size={13} color={colors.faint} strokeWidth={icone.trait} />
           <TextInput
             style={styles.searchInput}
             value={query}
@@ -248,7 +246,7 @@ export default function EstablishmentsScreen() {
           {CATEGORY_FILTERS.map(f => {
             const actif = categoryFilter === f.key;
             return (
-              <Pressable
+              <Appuyable
                 key={f.key}
                 style={styles.pillZone}
                 accessibilityRole="button"
@@ -258,7 +256,7 @@ export default function EstablishmentsScreen() {
                 <View style={[styles.pill, actif && styles.pillActive]}>
                   <Text style={[styles.pillText, actif && styles.pillTextActive]}>{f.label}</Text>
                 </View>
-              </Pressable>
+              </Appuyable>
             );
           })}
         </ScrollView>
@@ -266,7 +264,7 @@ export default function EstablishmentsScreen() {
           {(['all', 'active', 'suspended'] as StatusFilter[]).map(s => {
             const actif = statusFilter === s;
             return (
-              <Pressable
+              <Appuyable
                 key={s}
                 style={styles.pillZone}
                 accessibilityRole="button"
@@ -278,7 +276,7 @@ export default function EstablishmentsScreen() {
                     {s === 'all' ? 'Tous statuts' : s === 'active' ? 'Actifs' : 'Suspendus'}
                   </Text>
                 </View>
-              </Pressable>
+              </Appuyable>
             );
           })}
         </View>
@@ -292,7 +290,7 @@ export default function EstablishmentsScreen() {
           ) : (
             <View style={{ gap: spacing.sm, padding: spacing.v12 }}>
               {establishments.map(e => (
-                <Pressable
+                <Appuyable
                   key={e.id}
                   style={[styles.listCard, selected?.id === e.id && styles.listCardActive, e.suspended_at && styles.listCardSuspended]}
                   accessibilityRole="button"
@@ -306,19 +304,19 @@ export default function EstablishmentsScreen() {
                   </View>
                   <View style={{ alignItems: 'flex-end', gap: spacing.xs }}>
                     {e.suspended_at ? (
-                      <View style={styles.suspendedBadge}><Ban size={10} color={colors.danger} /><Text style={styles.suspendedText}>Suspendu</Text></View>
+                      <View style={styles.suspendedBadge}><Ban size={10} color={colors.danger} strokeWidth={icone.trait} /><Text style={styles.suspendedText}>Suspendu</Text></View>
                     ) : (
                       <View style={styles.activeBadge}><Text style={styles.activeText}>Actif</Text></View>
                     )}
                     {e.warning_count > 0 && (
                       // Le chiffre seul ne dit pas ce qu'il compte.
                       <View style={styles.warningBadge} accessible accessibilityLabel={`${e.warning_count} avertissement${e.warning_count > 1 ? 's' : ''}`}>
-                        <AlertTriangle size={9} color={colors.warning} />
+                        <AlertTriangle size={9} color={colors.warning} strokeWidth={icone.trait} />
                         <Text style={styles.warningBadgeText}>{e.warning_count}</Text>
                       </View>
                     )}
                   </View>
-                </Pressable>
+                </Appuyable>
               ))}
             </View>
           )}
@@ -329,16 +327,16 @@ export default function EstablishmentsScreen() {
         <View style={styles.detail}>
           {!selected ? (
             <View style={styles.detailEmpty}>
-              <Building2 size={40} color={colors.borderStrong} />
+              <Building2 size={40} color={colors.borderStrong} strokeWidth={icone.trait} />
               <Text style={styles.detailEmptyText}>Sélectionnez un établissement</Text>
             </View>
           ) : (
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: spacing.v20 }}>
               {isMobile && (
-                <Pressable style={styles.backToListBtn} accessibilityRole="button" onPress={() => setSelected(null)}>
-                  <ArrowLeft size={15} color={colors.lave} />
+                <Appuyable style={styles.backToListBtn} accessibilityRole="button" onPress={() => setSelected(null)}>
+                  <ArrowLeft size={15} color={colors.lave} strokeWidth={icone.trait} />
                   <Text style={styles.backToListText}>Retour à la liste</Text>
-                </Pressable>
+                </Appuyable>
               )}
               <View style={styles.detailHeader}>
                 <TypeIcon type={selected.type} size={22} />
@@ -347,9 +345,9 @@ export default function EstablishmentsScreen() {
                   <Text style={styles.detailMeta}>{TYPE_LABELS[selected.type]} · {selected.neighborhood ?? selected.city}</Text>
                 </View>
                 {selected.suspended_at ? (
-                  <View style={styles.suspendedBadgeLg}><Ban size={12} color={colors.danger} /><Text style={styles.suspendedTextLg}>Suspendu</Text></View>
+                  <View style={styles.suspendedBadgeLg}><Ban size={12} color={colors.danger} strokeWidth={icone.trait} /><Text style={styles.suspendedTextLg}>Suspendu</Text></View>
                 ) : (
-                  <View style={styles.activeBadgeLg}><CheckCircle size={12} color={colors.success} /><Text style={styles.activeTextLg}>Actif</Text></View>
+                  <View style={styles.activeBadgeLg}><CheckCircle size={12} color={colors.success} strokeWidth={icone.trait} /><Text style={styles.activeTextLg}>Actif</Text></View>
                 )}
               </View>
 
@@ -375,7 +373,7 @@ export default function EstablishmentsScreen() {
                   accessibilityLabel={`Note moyenne : ${stats?.avgRating ? stats.avgRating.toFixed(1) : 'aucune'}, ${stats?.reviewCount ?? 0} avis`}
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.v2 }}>
-                    <Star size={13} color={colors.warning} fill={colors.warning} />
+                    <Star size={13} color={colors.warning} fill={colors.warning} strokeWidth={icone.trait} />
                     <Text style={styles.statValue}>{stats?.avgRating ? stats.avgRating.toFixed(1) : '—'}</Text>
                   </View>
                   <Text style={styles.statLabel}>{stats?.reviewCount ?? 0} avis</Text>
@@ -385,7 +383,7 @@ export default function EstablishmentsScreen() {
               {/* Propriétaire */}
               <Text style={styles.sectionLabel} accessibilityRole="header" aria-level={3}>Propriétaire</Text>
               <View style={styles.ownerCard}>
-                <UserIcon size={16} color={colors.lave} />
+                <UserIcon size={16} color={colors.lave} strokeWidth={icone.trait} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.ownerName}>{owner?.full_name ?? 'Inconnu'}</Text>
                   <Text style={styles.ownerContact}>{owner?.email ?? owner?.phone ?? '—'}</Text>
@@ -402,7 +400,7 @@ export default function EstablishmentsScreen() {
                 <View style={{ gap: spacing.sm, marginBottom: spacing.sm }}>
                   {warnings.map(w => (
                     <View key={w.id} style={styles.warningRow}>
-                      <AlertTriangle size={12} color={colors.warning} />
+                      <AlertTriangle size={12} color={colors.warning} strokeWidth={icone.trait} />
                       <View style={{ flex: 1 }}>
                         <Text style={styles.warningReason}>{w.reason}</Text>
                         <Text style={styles.warningDate}>{new Date(w.created_at).toLocaleDateString('fr-FR')}</Text>
@@ -415,20 +413,20 @@ export default function EstablishmentsScreen() {
               {/* Actions */}
               {!warningMode && !suspendMode && (
                 <View style={styles.actionsRow}>
-                  <Pressable style={styles.warnBtn} accessibilityRole="button" onPress={() => setWarningMode(true)}>
-                    <AlertTriangle size={14} color={colors.warning} />
+                  <Appuyable style={styles.warnBtn} accessibilityRole="button" onPress={() => setWarningMode(true)}>
+                    <AlertTriangle size={14} color={colors.warning} strokeWidth={icone.trait} />
                     <Text style={styles.warnBtnText}>Avertir</Text>
-                  </Pressable>
+                  </Appuyable>
                   {selected.suspended_at ? (
-                    <Pressable style={styles.reactivateBtn} accessibilityRole="button" onPress={handleReactivate}>
-                      <CheckCircle size={14} color={colors.success} />
+                    <Appuyable style={styles.reactivateBtn} accessibilityRole="button" onPress={handleReactivate}>
+                      <CheckCircle size={14} color={colors.success} strokeWidth={icone.trait} />
                       <Text style={styles.reactivateBtnText}>Réactiver</Text>
-                    </Pressable>
+                    </Appuyable>
                   ) : (
-                    <Pressable style={styles.suspendBtn} accessibilityRole="button" onPress={() => setSuspendMode(true)}>
-                      <Ban size={14} color={colors.danger} />
+                    <Appuyable style={styles.suspendBtn} accessibilityRole="button" onPress={() => setSuspendMode(true)}>
+                      <Ban size={14} color={colors.danger} strokeWidth={icone.trait} />
                       <Text style={styles.suspendBtnText}>Suspendre</Text>
-                    </Pressable>
+                    </Appuyable>
                   )}
                 </View>
               )}
@@ -446,7 +444,7 @@ export default function EstablishmentsScreen() {
                     accessibilityLabel="Motif de l'avertissement"
                   />
                   <View style={styles.actionsRow}>
-                    <Pressable
+                    <Appuyable
                       style={[styles.confirmWarnBtn, (!warningReason.trim() || processing) && { opacity: 0.5 }]}
                       // Libellé répété : le texte laisse place à l'indicateur pendant l'envoi.
                       accessibilityRole="button"
@@ -456,10 +454,10 @@ export default function EstablishmentsScreen() {
                       disabled={!warningReason.trim() || processing}
                     >
                       {processing ? <ActivityIndicator color={colors.cream} size="small" /> : <Text style={styles.confirmBtnText}>Envoyer l'avertissement</Text>}
-                    </Pressable>
-                    <Pressable style={styles.cancelBtn} accessibilityRole="button" onPress={() => setWarningMode(false)}>
+                    </Appuyable>
+                    <Appuyable style={styles.cancelBtn} accessibilityRole="button" onPress={() => setWarningMode(false)}>
                       <Text style={styles.cancelBtnText}>Annuler</Text>
-                    </Pressable>
+                    </Appuyable>
                   </View>
                 </View>
               )}
@@ -477,7 +475,7 @@ export default function EstablishmentsScreen() {
                     accessibilityLabel="Motif de la suspension"
                   />
                   <View style={styles.actionsRow}>
-                    <Pressable
+                    <Appuyable
                       style={[styles.confirmSuspendBtn, processing && { opacity: 0.5 }]}
                       accessibilityRole="button"
                       accessibilityLabel="Confirmer la suspension"
@@ -486,10 +484,10 @@ export default function EstablishmentsScreen() {
                       disabled={processing}
                     >
                       {processing ? <ActivityIndicator color={colors.cream} size="small" /> : <Text style={styles.confirmBtnText}>Confirmer la suspension</Text>}
-                    </Pressable>
-                    <Pressable style={styles.cancelBtn} accessibilityRole="button" onPress={() => setSuspendMode(false)}>
+                    </Appuyable>
+                    <Appuyable style={styles.cancelBtn} accessibilityRole="button" onPress={() => setSuspendMode(false)}>
                       <Text style={styles.cancelBtnText}>Annuler</Text>
-                    </Pressable>
+                    </Appuyable>
                   </View>
                 </View>
               )}

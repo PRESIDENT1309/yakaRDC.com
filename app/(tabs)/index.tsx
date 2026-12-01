@@ -1,14 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-  Platform,
-  Animated,
-  FlatList,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Platform, Animated, FlatList } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import LogoYaka from '../../components/LogoYaka';
@@ -23,8 +15,8 @@ import {
   Play,
 } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
-import { colors, typography, spacing, radii, breakpoints, cible } from '../../lib/theme';
-import { useMouvementReduit } from '../../lib/motion';
+import { colors, typography, spacing, radii, breakpoints, cible, icone } from '../../lib/theme';
+import { courbe, useMouvementReduit } from '../../lib/motion';
 import { useZonesSures } from '../../lib/zones';
 import { lienVers } from '../../lib/liens';
 import { useResponsive } from '../../lib/responsive';
@@ -102,7 +94,7 @@ function RotatingHero({
       // Onglet en arrière-plan : personne ne regarde. Sans ce garde, le
       // carrousel continuait de décoder une photo toutes les quatre secondes.
       if (Platform.OS === 'web' && typeof document !== 'undefined' && document.hidden) return;
-      Animated.timing(translateX, { toValue: -width, duration: SLIDE_DURATION, useNativeDriver: true }).start(() => {
+      Animated.timing(translateX, { toValue: -width, duration: SLIDE_DURATION, easing: courbe.symetrique, useNativeDriver: true }).start(() => {
         setIndex(prev => (prev + 1) % photos.length);
         translateX.setValue(0);
       });
@@ -161,7 +153,7 @@ function CategoryTile({
   photoUrl: string | null;
 }) {
   return (
-    <Pressable
+    <Appuyable
       style={[styles.tile, active && styles.tileActive, style]}
       onPress={onPress}
       // La tuile filtre la sélection « Recommandés » : un bouton à état, dont
@@ -194,7 +186,7 @@ function CategoryTile({
         <Text style={styles.tileKicker}>{cat.kicker}</Text>
         <Text style={styles.tileLabel}>{cat.label}</Text>
       </View>
-    </Pressable>
+    </Appuyable>
   );
 }
 
@@ -217,7 +209,7 @@ function AvailabilityMarker({
   ville, selectionnable, onPress,
 }: { ville: string | undefined; selectionnable: boolean; onPress: () => void }) {
   return (
-    <Pressable
+    <Appuyable
       style={styles.availabilityRow}
       disabled={!selectionnable}
       onPress={onPress}
@@ -227,8 +219,8 @@ function AvailabilityMarker({
       <Text style={styles.locationText}>
         Disponible actuellement à {ville ?? '…'}
       </Text>
-      {selectionnable && <ChevronDown size={12} color={colors.onBrandMuted} />}
-    </Pressable>
+      {selectionnable && <ChevronDown size={12} color={colors.onBrandMuted} strokeWidth={icone.trait} />}
+    </Appuyable>
   );
 }
 
@@ -384,15 +376,15 @@ export default function HomeScreen() {
           fond={VOILE_PASTILLE}
           onPress={() => setDiaporamaEnPause(enPause => !enPause)}
           icon={diaporamaEnPause
-            ? <Play size={15} color={colors.cream} strokeWidth={1.75} />
-            : <Pause size={15} color={colors.cream} strokeWidth={1.75} />}
+            ? <Play size={15} color={colors.cream} strokeWidth={icone.trait} />
+            : <Pause size={15} color={colors.cream} strokeWidth={icone.trait} />}
         />
       )}
       <BoutonIcone
         label="Notifications"
         fond={VOILE_PASTILLE}
         onPress={() => router.push('/notifications')}
-        icon={<Bell size={17} color={colors.cream} strokeWidth={1.75} />}
+        icon={<Bell size={17} color={colors.cream} strokeWidth={icone.trait} />}
       />
     </View>
   );
@@ -427,13 +419,13 @@ export default function HomeScreen() {
                     Découvrez la RDC{'\n'}autrement.
                   </Text>
                 </View>
-                <Pressable style={styles.searchBar} accessibilityRole="link" accessibilityLabel="Rechercher un hôtel, un restaurant ou un site" {...lienVers('/search')}>
-                  <Search size={16} color={colors.faint} />
+                <Appuyable style={styles.searchBar} accessibilityRole="link" accessibilityLabel="Rechercher un hôtel, un restaurant ou un site" {...lienVers('/search')}>
+                  <Search size={16} color={colors.faint} strokeWidth={icone.trait} />
                   <Text style={styles.searchPlaceholder}>Hôtel, restaurant, site…</Text>
                   <View style={styles.filterBtn}>
-                    <SlidersHorizontal size={14} color={colors.cream} />
+                    <SlidersHorizontal size={14} color={colors.cream} strokeWidth={icone.trait} />
                   </View>
-                </Pressable>
+                </Appuyable>
               </View>
             </View>
           </View>
@@ -465,13 +457,13 @@ export default function HomeScreen() {
 
         {!isDesktop && (
           <View style={styles.searchZone}>
-            <Pressable style={styles.searchBar} accessibilityRole="link" accessibilityLabel="Rechercher un hôtel, un restaurant ou un site" {...lienVers('/search')}>
-              <Search size={16} color={colors.faint} />
+            <Appuyable style={styles.searchBar} accessibilityRole="link" accessibilityLabel="Rechercher un hôtel, un restaurant ou un site" {...lienVers('/search')}>
+              <Search size={16} color={colors.faint} strokeWidth={icone.trait} />
               <Text style={styles.searchPlaceholder}>Hôtel, restaurant, site…</Text>
               <View style={styles.filterBtn}>
-                <SlidersHorizontal size={14} color={colors.cream} />
+                <SlidersHorizontal size={14} color={colors.cream} strokeWidth={icone.trait} />
               </View>
-            </Pressable>
+            </Appuyable>
           </View>
         )}
 
@@ -550,7 +542,7 @@ export default function HomeScreen() {
             )
           ) : enPanne ? (
             <EmptyState
-              icon={<WifiOff size={26} color={colors.faint} />}
+              icon={<WifiOff size={26} color={colors.faint} strokeWidth={icone.trait} />}
               title="Chargement impossible"
               description="Les établissements n'ont pas pu être chargés. Vérifiez votre connexion, puis réessayez."
               actionLabel="Réessayer"
@@ -660,7 +652,7 @@ export default function HomeScreen() {
                 <Chip
                   key={c}
                   label={c}
-                  icon={<MapPin size={12} color={colors.lave} />}
+                  icon={<MapPin size={12} color={colors.lave} strokeWidth={icone.trait} />}
                   onPress={() => router.push({ pathname: '/(tabs)/search', params: { commune: c } })}
                 />
               ))}

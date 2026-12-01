@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  ActivityIndicator, TextInput, Modal, useWindowDimensions,
+  View, Text, ScrollView, StyleSheet, ActivityIndicator, TextInput, Modal, useWindowDimensions,
 } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import { ArrowLeft } from 'lucide-react-native';
 import {
@@ -12,7 +12,7 @@ import {
 import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { useAuth } from '../../lib/auth-context';
-import { colors, categoryColors, typography, radii, spacing, fonts, cible } from '../../lib/theme';
+import { colors, categoryColors, typography, radii, spacing, fonts, cible, icone } from '../../lib/theme';
 import type { PartnerRequest, EstablishmentType, PartnerRequestStatus } from '../../lib/types';
 import { useAdminResponsive } from '../../lib/responsive';
 import { etatBascule } from '../../lib/a11y';
@@ -290,7 +290,7 @@ export default function PartnerRequestsScreen() {
           Ce bandeau est indépendant du filtre courant : il compte sur toute la
           table, et mène directement aux concernés. */}
       {sansAcces > 0 && (
-        <Pressable
+        <Appuyable
           accessibilityRole="button"
           accessibilityLabel={`${sansAcces} partenaire${sansAcces > 1 ? 's' : ''} sans accès`}
           style={styles.alerteBand}
@@ -306,7 +306,7 @@ export default function PartnerRequestsScreen() {
               ? 'Leur établissement est en ligne, mais ils ne peuvent pas y accéder. Toucher pour les voir.'
               : 'Son établissement est en ligne, mais il ne peut pas y accéder. Toucher pour le voir.'}
           </Text>
-        </Pressable>
+        </Appuyable>
       )}
 
       <View style={styles.filterRow}>
@@ -315,7 +315,7 @@ export default function PartnerRequestsScreen() {
         {FILTERS.map(f => {
           const actif = filter === f.key;
           return (
-            <Pressable
+            <Appuyable
               key={f.key}
               style={styles.filterZone}
               accessibilityRole="button"
@@ -325,7 +325,7 @@ export default function PartnerRequestsScreen() {
               <View style={[styles.filterPill, actif && styles.filterPillActive]}>
                 <Text style={[styles.filterText, actif && styles.filterTextActive]}>{f.label}</Text>
               </View>
-            </Pressable>
+            </Appuyable>
           );
         })}
       </View>
@@ -344,7 +344,7 @@ export default function PartnerRequestsScreen() {
             ) : (
               <View style={{ gap: spacing.sm, padding: spacing.v12 }}>
                 {requests.map(r => (
-                  <Pressable
+                  <Appuyable
                     key={r.id}
                     style={[styles.listCard, selected?.id === r.id && styles.listCardActive]}
                     accessibilityRole="button"
@@ -369,7 +369,7 @@ export default function PartnerRequestsScreen() {
                       )}
                     </View>
                     <StatusBadge status={r.status} />
-                  </Pressable>
+                  </Appuyable>
                 ))}
               </View>
             )}
@@ -387,10 +387,10 @@ export default function PartnerRequestsScreen() {
             ) : (
               <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: spacing.v20 }}>
                 {isMobile && (
-                  <Pressable style={styles.backToListBtn} accessibilityRole="button" onPress={() => setSelected(null)}>
-                    <ArrowLeft size={15} color={colors.lave} />
+                  <Appuyable style={styles.backToListBtn} accessibilityRole="button" onPress={() => setSelected(null)}>
+                    <ArrowLeft size={15} color={colors.lave} strokeWidth={icone.trait} />
                     <Text style={styles.backToListText}>Retour à la liste</Text>
-                  </Pressable>
+                  </Appuyable>
                 )}
                 <View style={styles.detailHeader}>
                   <TypeIcon type={selected.establishment_type} size={22} />
@@ -521,7 +521,7 @@ export default function PartnerRequestsScreen() {
                       : "Aucune adresse de contact sur cette demande : le renvoi est impossible."}
                   </Text>
                   {!!selected.contact_email && (
-                    <Pressable
+                    <Appuyable
                       accessibilityRole="button"
                       accessibilityLabel="Renvoyer les identifiants"
                       style={[styles.credsBtn, resending && { opacity: 0.6 }]}
@@ -532,7 +532,7 @@ export default function PartnerRequestsScreen() {
                       {resending
                         ? <ActivityIndicator color={colors.cream} size="small" />
                         : <Text style={styles.credsBtnText}>Renvoyer un lien de connexion</Text>}
-                    </Pressable>
+                    </Appuyable>
                   )}
                 </View>
               )}
@@ -542,7 +542,7 @@ export default function PartnerRequestsScreen() {
                 <>
                   {!rejecting ? (
                     <View style={styles.actionsRow}>
-                      <Pressable
+                      <Appuyable
                         style={[styles.approveBtn, processing && { opacity: 0.6 }]}
                         // Libellé explicite : le texte laisse place à l'indicateur
                         // pendant le traitement, et « Approuver » seul ne dit pas quoi.
@@ -555,8 +555,8 @@ export default function PartnerRequestsScreen() {
                         {processing
                           ? <ActivityIndicator color={colors.cream} size="small" />
                           : <><Check size={15} color={colors.cream} /><Text style={styles.approveBtnText}>Approuver</Text></>}
-                      </Pressable>
-                      <Pressable
+                      </Appuyable>
+                      <Appuyable
                         style={styles.rejectBtn}
                         accessibilityRole="button"
                         accessibilityLabel={`Refuser la demande de ${selected.establishment_name}`}
@@ -564,7 +564,7 @@ export default function PartnerRequestsScreen() {
                       >
                         <X size={15} color={colors.danger} />
                         <Text style={styles.rejectBtnText}>Refuser</Text>
-                      </Pressable>
+                      </Appuyable>
                     </View>
                   ) : (
                     <View style={styles.rejectForm}>
@@ -579,7 +579,7 @@ export default function PartnerRequestsScreen() {
                         accessibilityLabel="Motif du refus (optionnel)"
                       />
                       <View style={styles.actionsRow}>
-                        <Pressable
+                        <Appuyable
                           style={[styles.rejectConfirmBtn, processing && { opacity: 0.6 }]}
                           accessibilityRole="button"
                           accessibilityLabel="Confirmer le refus"
@@ -590,10 +590,10 @@ export default function PartnerRequestsScreen() {
                           {processing
                             ? <ActivityIndicator color={colors.cream} size="small" />
                             : <Text style={styles.approveBtnText}>Confirmer le refus</Text>}
-                        </Pressable>
-                        <Pressable style={styles.cancelBtn} accessibilityRole="button" onPress={() => setRejecting(false)}>
+                        </Appuyable>
+                        <Appuyable style={styles.cancelBtn} accessibilityRole="button" onPress={() => setRejecting(false)}>
                           <Text style={styles.cancelBtnText}>Annuler</Text>
-                        </Pressable>
+                        </Appuyable>
                       </View>
                     </View>
                   )}

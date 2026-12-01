@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import {
-  View, Text, TextInput, Pressable, StyleSheet,
-  KeyboardAvoidingView, Platform, ScrollView,
-} from 'react-native';
+import { View, Text, TextInput, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { router, Link } from 'expo-router';
 import LogoYaka from '../../components/LogoYaka';
 import Button from '../../components/Button';
 import BoutonIcone from '../../components/BoutonIcone';
 import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowLeft } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
-import { colors, fonts, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, fonts, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import { useZonesSures } from '../../lib/zones';
 import { lienVers } from '../../lib/liens';
 import { messageErreur, detailTechnique } from '../../lib/erreurs';
@@ -167,7 +165,7 @@ export default function RegisterScreen() {
           <View style={[styles.fieldWrap, { flex: 1 }]}>
             <Text style={styles.label}>Prénom</Text>
             <View style={styles.field}>
-              <User size={16} color={colors.faint} />
+              <User size={16} color={colors.faint} strokeWidth={icone.trait} />
               <TextInput style={styles.input} value={firstName} onChangeText={setFirstName}
                 placeholder="Jean" placeholderTextColor={colors.faint} autoCapitalize="words"
                 accessibilityLabel="Prénom" autoComplete="given-name" />
@@ -176,7 +174,7 @@ export default function RegisterScreen() {
           <View style={[styles.fieldWrap, { flex: 1 }]}>
             <Text style={styles.label}>Nom</Text>
             <View style={styles.field}>
-              <User size={16} color={colors.faint} />
+              <User size={16} color={colors.faint} strokeWidth={icone.trait} />
               <TextInput style={styles.input} value={lastName} onChangeText={setLastName}
                 placeholder="Mbeki" placeholderTextColor={colors.faint} autoCapitalize="words"
                 accessibilityLabel="Nom" autoComplete="family-name" />
@@ -188,7 +186,7 @@ export default function RegisterScreen() {
         <View style={styles.fieldWrap}>
           <Text style={styles.label}>Adresse email</Text>
           <View style={styles.field}>
-            <Mail size={16} color={colors.faint} />
+            <Mail size={16} color={colors.faint} strokeWidth={icone.trait} />
             <TextInput style={styles.input} value={email} onChangeText={setEmail}
               placeholder="vous@exemple.com" placeholderTextColor={colors.faint}
               keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
@@ -200,7 +198,7 @@ export default function RegisterScreen() {
         <View style={styles.fieldWrap}>
           <Text style={styles.label}>Téléphone <Text style={styles.optional}>(optionnel)</Text></Text>
           <View style={styles.field}>
-            <Phone size={16} color={colors.faint} />
+            <Phone size={16} color={colors.faint} strokeWidth={icone.trait} />
             <TextInput style={styles.input} value={phone} onChangeText={setPhone}
               placeholder="+243 8xx xxx xxx" placeholderTextColor={colors.faint}
               keyboardType="phone-pad"
@@ -212,13 +210,13 @@ export default function RegisterScreen() {
         <View style={styles.fieldWrap}>
           <Text style={styles.label}>Mot de passe</Text>
           <View style={styles.field}>
-            <Lock size={16} color={colors.faint} />
+            <Lock size={16} color={colors.faint} strokeWidth={icone.trait} />
             <TextInput style={styles.input} value={password} onChangeText={setPassword}
               placeholder="Au moins 6 caractères" placeholderTextColor={colors.faint}
               secureTextEntry={!showPwd}
               accessibilityLabel="Mot de passe" autoComplete="new-password" />
             <BoutonIcone
-              icon={showPwd ? <EyeOff size={16} color={colors.faint} /> : <Eye size={16} color={colors.faint} />}
+              icon={showPwd ? <EyeOff size={16} color={colors.faint} strokeWidth={icone.trait} /> : <Eye size={16} color={colors.faint} strokeWidth={icone.trait} />}
               label={showPwd ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
               onPress={() => setShowPwd(v => !v)}
               taille={16}
@@ -230,14 +228,14 @@ export default function RegisterScreen() {
         <View style={styles.fieldWrap}>
           <Text style={styles.label}>Confirmer le mot de passe</Text>
           <View style={[styles.field, confirm && password !== confirm && styles.fieldError]}>
-            <Lock size={16} color={colors.faint} />
+            <Lock size={16} color={colors.faint} strokeWidth={icone.trait} />
             <TextInput style={styles.input} value={confirm} onChangeText={setConfirm}
               placeholder="Même mot de passe" placeholderTextColor={colors.faint}
               secureTextEntry={!showCfm}
               accessibilityLabel="Confirmer le mot de passe" autoComplete="new-password"
               aria-invalid={confirm.length > 0 && password !== confirm ? true : undefined} />
             <BoutonIcone
-              icon={showCfm ? <EyeOff size={16} color={colors.faint} /> : <Eye size={16} color={colors.faint} />}
+              icon={showCfm ? <EyeOff size={16} color={colors.faint} strokeWidth={icone.trait} /> : <Eye size={16} color={colors.faint} strokeWidth={icone.trait} />}
               label={showCfm ? 'Masquer la confirmation' : 'Afficher la confirmation'}
               onPress={() => setShowCfm(v => !v)}
               taille={16}
@@ -267,14 +265,14 @@ export default function RegisterScreen() {
         </View>
 
         {/* Lien login */}
-        <Pressable
+        <Appuyable
           style={styles.loginRow}
           accessibilityRole="link"
           {...lienVers('/login', { remplacer: true })}
         >
-          <ArrowLeft size={14} color={colors.lave} />
+          <ArrowLeft size={14} color={colors.lave} strokeWidth={icone.trait} />
           <Text style={styles.loginText}>Déjà un compte ? <Text style={styles.loginLink}>Se connecter</Text></Text>
-        </Pressable>
+        </Appuyable>
 
         {/* Mentions légales */}
         <Text style={styles.legal}>

@@ -1,12 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  ActivityIndicator, RefreshControl,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Search, Store, ChevronRight, CalendarDays, Building2, Sparkles } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { lienVers } from '../../lib/liens';
-import { colors, categoryColors, typography, radii, spacing, breakpoints, cible } from '../../lib/theme';
+import { colors, categoryColors, typography, radii, spacing, breakpoints, cible, icone } from '../../lib/theme';
 import CategoryIcon from '../../components/CategoryIcon';
 import StatCard from '../../components/StatCard';
 import type { Establishment, PartnerRequest } from '../../lib/types';
@@ -98,7 +96,7 @@ export default function AdminOverview() {
           <Text style={styles.headerSub}>{dateLabel}</Text>
         </View>
         <View style={styles.searchBox}>
-          <Search size={13} color={colors.faint} />
+          <Search size={13} color={colors.faint} strokeWidth={icone.trait} />
           <Text style={styles.searchPlaceholder}>Rechercher...</Text>
         </View>
       </View>
@@ -125,7 +123,7 @@ export default function AdminOverview() {
             <View style={styles.card}>
               <View style={styles.cardHeader}>
                 <View style={styles.cardTitleRow}>
-                  <CalendarDays size={14} color={colors.muted} />
+                  <CalendarDays size={14} color={colors.muted} strokeWidth={icone.trait} />
                   <Text style={styles.cardTitle} accessibilityRole="header" aria-level={2}>Réservations du jour — Toutes plateformes</Text>
                 </View>
                 <Text style={styles.cardHeaderTotal}>{todayTotal} au total</Text>
@@ -150,7 +148,7 @@ export default function AdminOverview() {
             {/* Par établissement */}
             <View style={styles.card}>
               <View style={styles.cardTitleRow}>
-                <Building2 size={14} color={colors.muted} />
+                <Building2 size={14} color={colors.muted} strokeWidth={icone.trait} />
                 <Text style={styles.cardTitle} accessibilityRole="header" aria-level={2}>Réservations du jour — Par établissement</Text>
               </View>
               {perEstablishment.length === 0 ? (
@@ -191,18 +189,18 @@ export default function AdminOverview() {
             <View style={styles.card}>
               <View style={styles.cardHeader}>
                 <View style={styles.cardTitleRow}>
-                  <Sparkles size={14} color={colors.muted} />
+                  <Sparkles size={14} color={colors.muted} strokeWidth={icone.trait} />
                   <Text style={styles.cardTitle} accessibilityRole="header" aria-level={2}>Nouvelles demandes de partenariat</Text>
                 </View>
                 {pendingRequests > 0 && (
-                  <Pressable
+                  <Appuyable
                     style={styles.cardLinkZone}
                     accessibilityRole="link"
                     accessibilityLabel="Voir toutes les demandes de partenariat"
                     {...lienVers('/admin/partner-requests')}
                   >
                     <Text style={styles.cardLink}>Voir toutes →</Text>
-                  </Pressable>
+                  </Appuyable>
                 )}
               </View>
               {recentRequests.length === 0 ? (
@@ -210,13 +208,13 @@ export default function AdminOverview() {
               ) : (
                 <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
                   {recentRequests.map(r => (
-                    <Pressable
+                    <Appuyable
                       key={r.id}
                       style={styles.requestRow}
                       accessibilityRole="link"
                       {...lienVers('/admin/partner-requests')}
                     >
-                      <Store size={16} color={colors.lave} />
+                      <Store size={16} color={colors.lave} strokeWidth={icone.trait} />
                       <View style={{ flex: 1 }}>
                         <Text style={styles.requestName} numberOfLines={1}>{r.establishment_name}</Text>
                         <Text style={styles.requestMeta}>
@@ -226,7 +224,7 @@ export default function AdminOverview() {
                       <View style={styles.examineBtn}>
                         <Text style={styles.examineBtnText}>Examiner</Text>
                       </View>
-                    </Pressable>
+                    </Appuyable>
                   ))}
                 </View>
               )}

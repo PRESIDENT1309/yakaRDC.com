@@ -1,8 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  Platform, ActivityIndicator,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Platform, ActivityIndicator } from 'react-native';
+import Appuyable from '../components/Appuyable';
 import { router } from 'expo-router';
 import {
   Heart, Building2, Home, UtensilsCrossed, Mountain, MapPin, WifiOff,
@@ -11,7 +9,7 @@ import { supabase } from '../lib/supabase';
 import { ecrire } from '../lib/db';
 import { lienVers } from '../lib/liens';
 import { useAuth } from '../lib/auth-context';
-import { colors, categoryColors, typography, radii, spacing, breakpoints, cible } from '../lib/theme';
+import { colors, categoryColors, typography, radii, spacing, breakpoints, cible, icone } from '../lib/theme';
 import type { Favorite, Establishment, EstablishmentType } from '../lib/types';
 import ScreenHeader from '../components/ScreenHeader';
 import BoutonIcone from '../components/BoutonIcone';
@@ -23,10 +21,10 @@ function TypeIcon({ type, size = 24 }: { type: EstablishmentType; size?: number 
   const cat = categoryColors[type];
   const props = { size, color: cat?.accent ?? colors.lave };
   switch (type) {
-    case 'hotel': return <Building2 {...props} />;
-    case 'furnished_house': return <Home {...props} />;
-    case 'restaurant': return <UtensilsCrossed {...props} />;
-    case 'site': return <Mountain {...props} />;
+    case 'hotel': return <Building2 {...props} strokeWidth={icone.trait} />;
+    case 'furnished_house': return <Home {...props} strokeWidth={icone.trait} />;
+    case 'restaurant': return <UtensilsCrossed {...props} strokeWidth={icone.trait} />;
+    case 'site': return <Mountain {...props} strokeWidth={icone.trait} />;
   }
 }
 
@@ -84,7 +82,7 @@ export default function FavoritesScreen() {
              pas le catalogue mais la connexion, avec un retour ici une fois
              connecté. */
           <EmptyState
-            icon={<Heart size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<Heart size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Vos favoris vous attendent"
             description="Connectez-vous pour retrouver ici les adresses que vous enregistrez."
             actionLabel="Se connecter"
@@ -95,7 +93,7 @@ export default function FavoritesScreen() {
           />
         ) : erreur ? (
           <EmptyState
-            icon={<WifiOff size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<WifiOff size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Chargement impossible"
             description="Vos favoris n'ont pas pu être chargés. Vérifiez votre connexion, puis réessayez."
             actionLabel="Réessayer"
@@ -107,7 +105,7 @@ export default function FavoritesScreen() {
              il porte donc une sortie vers le catalogue, pas seulement un
              constat. */
           <EmptyState
-            icon={<Heart size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<Heart size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Aucun favori pour le moment"
             description="Touchez le cœur sur une fiche d'établissement pour la retrouver ici."
             actionLabel="Explorer les établissements"
@@ -123,16 +121,16 @@ export default function FavoritesScreen() {
                    le web un bouton dans un lien — invalide, et imprévisible au
                    clavier comme au lecteur d'écran. */
                 <View key={f.id} style={styles.row}>
-                  <Pressable style={styles.rowLink} accessibilityRole="link" {...lienVers(`/listing/${e.id}`)}>
+                  <Appuyable style={styles.rowLink} accessibilityRole="link" {...lienVers(`/listing/${e.id}`)}>
                     <TypeIcon type={e.type} size={22} />
                     <View style={{ flex: 1 }}>
                       <Text style={styles.rowName} numberOfLines={1}>{e.name}</Text>
                       <View style={styles.locationRow}>
-                        <MapPin size={10} color={colors.faint} />
+                        <MapPin size={10} color={colors.faint} strokeWidth={icone.trait} />
                         <Text style={styles.rowLocation}>{e.commune ?? e.neighborhood ?? e.city}</Text>
                       </View>
                     </View>
-                  </Pressable>
+                  </Appuyable>
                   {/* Le cœur ne mesurait que 18 px, élargi par un `hitSlop`
                       que le web ignore. Sa zone passe à 44 px sans que la
                       carte ne bouge : le dessin, lui, garde sa taille. */}
@@ -140,7 +138,7 @@ export default function FavoritesScreen() {
                     label={`Retirer ${e.name} des favoris`}
                     taille={18}
                     onPress={() => handleRemove(f.id)}
-                    icon={<Heart size={18} color={colors.danger} fill={colors.danger} />}
+                    icon={<Heart size={18} color={colors.danger} fill={colors.danger} strokeWidth={icone.trait} />}
                   />
                 </View>
               );

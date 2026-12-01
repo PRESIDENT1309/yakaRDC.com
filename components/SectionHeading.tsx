@@ -1,6 +1,7 @@
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { ChevronRight } from 'lucide-react-native';
-import { colors, typography, spacing, fonts, cible } from '../lib/theme';
+import { colors, typography, spacing, fonts, cible, icone } from '../lib/theme';
 import { lienVers } from '../lib/liens';
 
 interface Props {
@@ -61,7 +62,7 @@ export default function SectionHeading({
         </Text>
       </View>
       {voirTout ? (
-        <Pressable
+        <Appuyable
           style={styles.seeAllZone}
           accessibilityRole={seeAllHref ? 'link' : 'button'}
           // « Voir tout » seul ne dit pas tout de quoi : le titre le précise.
@@ -70,9 +71,9 @@ export default function SectionHeading({
         >
           <View style={styles.seeAll}>
             <Text style={[styles.seeAllText, light && styles.seeAllTextLight]}>{seeAllLabel}</Text>
-            <ChevronRight size={14} color={light ? colors.cream : colors.lave} />
+            <ChevronRight size={14} color={light ? colors.cream : colors.lave} strokeWidth={icone.trait} />
           </View>
-        </Pressable>
+        </Appuyable>
       ) : null}
     </View>
   );

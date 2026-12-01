@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { ChevronDown, Search } from 'lucide-react-native';
-import { colors, typography, radii, spacing, fonts, cible } from '../lib/theme';
+import { colors, typography, radii, spacing, fonts, cible, icone } from '../lib/theme';
 import { searchCountries, findByDial, PINNED_COUNT, DEFAULT_DIAL } from '../lib/countries';
 import Sheet from './Sheet';
 
@@ -40,15 +41,15 @@ export default function PhoneField({
     <View style={styles.wrap}>
       <Text style={styles.label}>{label}</Text>
       <View style={styles.row}>
-        <Pressable
+        <Appuyable
           style={styles.dialBtn}
           onPress={() => setOpen(true)}
           accessibilityRole="button"
           accessibilityLabel={`Indicatif du pays : ${current ? `${current.name}, ` : ''}${dial || DEFAULT_DIAL}`}
         >
           <Text style={styles.dialText}>{dial || DEFAULT_DIAL}</Text>
-          <ChevronDown size={13} color={colors.faint} strokeWidth={1.75} />
-        </Pressable>
+          <ChevronDown size={13} color={colors.faint} strokeWidth={icone.trait} />
+        </Appuyable>
         <TextInput
           style={styles.input}
           value={value}
@@ -70,7 +71,7 @@ export default function PhoneField({
         subtitle={current ? current.name : undefined}
       >
         <View style={styles.searchRow}>
-          <Search size={15} color={colors.faint} strokeWidth={1.75} />
+          <Search size={15} color={colors.faint} strokeWidth={icone.trait} />
           <TextInput
             style={styles.searchInput}
             value={query}
@@ -90,7 +91,7 @@ export default function PhoneField({
               <View key={c.code}>
                 {/* Séparateur après les pays épinglés, seulement hors recherche */}
                 {!query && i === PINNED_COUNT && <View style={styles.groupSep} />}
-                <Pressable
+                <Appuyable
                   style={styles.option}
                   onPress={() => choose(c.dial)}
                   accessibilityRole="radio"
@@ -99,7 +100,7 @@ export default function PhoneField({
                 >
                   <Text style={[styles.optionName, c.dial === dial && styles.optionActive]}>{c.name}</Text>
                   <Text style={[styles.optionDial, c.dial === dial && styles.optionActive]}>{c.dial}</Text>
-                </Pressable>
+                </Appuyable>
               </View>
             ))
           )}

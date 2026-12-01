@@ -1,4 +1,5 @@
-import { View, Text, Image, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { colors, typography, radii, spacing, fonts, breakpoints, ratios } from '../lib/theme';
 import { useResponsive } from '../lib/responsive';
 import { formatMenuPrice } from '../lib/menu';
@@ -68,14 +69,14 @@ export default function MenuSheet({
                 // Sans visionneuse à ouvrir, la photo n'est pas un bouton :
                 // l'annoncer comme tel promettrait une action qui n'existe pas.
                 return onOpenPhoto ? (
-                  <Pressable
+                  <Appuyable
                     key={url}
                     onPress={() => onOpenPhoto(i)}
                     accessibilityRole="button"
                     accessibilityLabel={`Agrandir : ${rang}`}
                   >
                     <Image source={{ uri: url }} style={stylePhoto} resizeMode="cover" />
-                  </Pressable>
+                  </Appuyable>
                 ) : (
                   <Image key={url} source={{ uri: url }} style={stylePhoto} resizeMode="cover" accessibilityLabel={rang} />
                 );

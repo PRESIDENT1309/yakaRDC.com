@@ -1,14 +1,13 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  TextInput, ActivityIndicator, } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TextInput, ActivityIndicator } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import { MapPin, Plus, Check, X } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { useConfirm } from '../../lib/confirm-context';
 import { messageErreur } from '../../lib/erreurs';
-import { colors, typography, radii, spacing, fonts, breakpoints, cible } from '../../lib/theme';
+import { colors, typography, radii, spacing, fonts, breakpoints, cible, icone } from '../../lib/theme';
 import type { City, OfferCategory, EstablishmentType } from '../../lib/types';
 import BoutonIcone from '../../components/BoutonIcone';
 import { etatBascule } from '../../lib/a11y';
@@ -151,7 +150,7 @@ export default function CitiesScreen() {
           <Text style={styles.cardTitle} accessibilityRole="header" aria-level={2}>Ajouter une ville</Text>
           <View style={styles.addRow}>
             <View style={styles.addInput}>
-              <MapPin size={14} color={colors.faint} />
+              <MapPin size={14} color={colors.faint} strokeWidth={icone.trait} />
               <TextInput
                 style={styles.input}
                 value={newCity}
@@ -162,7 +161,7 @@ export default function CitiesScreen() {
                 accessibilityLabel="Nom de la ville à ajouter"
               />
             </View>
-            <Pressable
+            <Appuyable
               style={[styles.addBtn, (!newCity.trim() || adding) && { opacity: 0.5 }]}
               // Libellé répété : le texte laisse place à l'indicateur pendant l'ajout.
               accessibilityRole="button"
@@ -173,9 +172,9 @@ export default function CitiesScreen() {
             >
               {adding
                 ? <ActivityIndicator color={colors.cream} size="small" />
-                : <><Plus size={14} color={colors.cream} /><Text style={styles.addBtnText}>Ajouter</Text></>
+                : <><Plus size={14} color={colors.cream} strokeWidth={icone.trait} /><Text style={styles.addBtnText}>Ajouter</Text></>
               }
-            </Pressable>
+            </Appuyable>
           </View>
         </View>
 
@@ -186,7 +185,7 @@ export default function CitiesScreen() {
             <ActivityIndicator color={colors.lave} style={{ marginTop: spacing.v12 }} />
           ) : cities.length === 0 ? (
             <View style={styles.empty}>
-              <MapPin size={28} color={colors.borderStrong} />
+              <MapPin size={28} color={colors.borderStrong} strokeWidth={icone.trait} />
               <Text style={styles.emptyText}>Aucune ville configurée.</Text>
             </View>
           ) : (
@@ -199,7 +198,7 @@ export default function CitiesScreen() {
                     {/* Une bascule : annoncée comme telle, avec la ville qu'elle
                         concerne — « Active » seul ne dit pas de quoi. La zone
                         tactile fait 44 px, la pastille garde sa taille. */}
-                    <Pressable
+                    <Appuyable
                       style={styles.toggleZone}
                       accessibilityRole="switch"
                       accessibilityLabel={`${city.name}, ville active`}
@@ -208,17 +207,17 @@ export default function CitiesScreen() {
                     >
                       <View style={[styles.toggleBtn, city.is_active ? styles.toggleBtnActive : styles.toggleBtnInactive]}>
                         {city.is_active
-                          ? <><Check size={11} color={colors.success} /><Text style={[styles.toggleText, { color: colors.success }]}>Active</Text></>
+                          ? <><Check size={11} color={colors.success} strokeWidth={icone.trait} /><Text style={[styles.toggleText, { color: colors.success }]}>Active</Text></>
                           : <Text style={[styles.toggleText, { color: colors.muted }]}>Inactive</Text>
                         }
                       </View>
-                    </Pressable>
+                    </Appuyable>
                     <BoutonIcone
                       label={'Supprimer ' + city.name}
                       taille={26}
                       fond={colors.dangerSoft}
                       onPress={() => deleteCity(city)}
-                      icon={<X size={13} color={colors.danger} />}
+                      icon={<X size={13} color={colors.danger} strokeWidth={icone.trait} />}
                     />
                   </View>
                 </View>
@@ -240,7 +239,7 @@ export default function CitiesScreen() {
                 {TYPE_LABELS.map(t => {
                   const actif = newCatType === t.key;
                   return (
-                    <Pressable
+                    <Appuyable
                       key={t.key}
                       style={styles.typeZone}
                       accessibilityRole="button"
@@ -252,7 +251,7 @@ export default function CitiesScreen() {
                           {t.label}
                         </Text>
                       </View>
-                    </Pressable>
+                    </Appuyable>
                   );
                 })}
               </View>
@@ -269,7 +268,7 @@ export default function CitiesScreen() {
                     accessibilityLabel="Nom de la catégorie à ajouter"
                   />
                 </View>
-                <Pressable
+                <Appuyable
                   style={[styles.addBtn, (!newCatLabel.trim() || addingCat) && { opacity: 0.5 }]}
                   accessibilityRole="button"
                   accessibilityLabel="Ajouter la catégorie"
@@ -279,8 +278,8 @@ export default function CitiesScreen() {
                 >
                   {addingCat
                     ? <ActivityIndicator color={colors.cream} size="small" />
-                    : <><Plus size={14} color={colors.cream} /><Text style={styles.addBtnText}>Ajouter</Text></>}
-                </Pressable>
+                    : <><Plus size={14} color={colors.cream} strokeWidth={icone.trait} /><Text style={styles.addBtnText}>Ajouter</Text></>}
+                </Appuyable>
               </View>
 
               <View style={{ marginTop: spacing.v12 }}>
@@ -291,7 +290,7 @@ export default function CitiesScreen() {
                       <Text style={[styles.cityName, !c.is_active && styles.cityNameInactive]}>{c.label}</Text>
                       {!!c.description_hint && <Text style={styles.hintText}>{c.description_hint}</Text>}
                     </View>
-                    <Pressable
+                    <Appuyable
                       style={styles.toggleZone}
                       accessibilityRole="switch"
                       accessibilityLabel={`${c.label}, catégorie active`}
@@ -303,7 +302,7 @@ export default function CitiesScreen() {
                           {c.is_active ? 'Active' : 'Inactive'}
                         </Text>
                       </View>
-                    </Pressable>
+                    </Appuyable>
                   </View>
                 ))}
               </View>

@@ -1,4 +1,5 @@
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { colors, typography, radii, spacing, fonts, cible } from '../lib/theme';
 
 export interface StepProgressProps {
@@ -58,7 +59,7 @@ export default function StepProgress({ labels, current, onGoBack, accent = color
             </Text>
           );
           return done && onGoBack ? (
-            <Pressable
+            <Appuyable
               key={label}
               style={styles.labelSlot}
               onPress={() => onGoBack(i)}
@@ -66,7 +67,7 @@ export default function StepProgress({ labels, current, onGoBack, accent = color
               accessibilityLabel={`Revenir à l'étape ${i + 1} : ${label}`}
             >
               {texte}
-            </Pressable>
+            </Appuyable>
           ) : (
             <View key={label} style={styles.labelSlot}>{texte}</View>
           );

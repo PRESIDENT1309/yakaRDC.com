@@ -1,4 +1,5 @@
-import { Modal, View, Text, Pressable, StyleSheet } from 'react-native';
+import { Modal, View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { colors, typography, radii, spacing } from '../lib/theme';
 import Button from './Button';
 
@@ -27,9 +28,9 @@ export default function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <Pressable style={styles.overlay} onPress={onCancel}>
+      <Appuyable style={styles.overlay} onPress={onCancel}>
         {/* Le contenu absorbe la pression : on ne ferme qu'en touchant le voile */}
-        <Pressable style={styles.dialog} onPress={() => {}}>
+        <Appuyable style={styles.dialog} onPress={() => {}}>
           <Text style={styles.title} accessibilityRole="header" aria-level={2}>{title}</Text>
           {message ? <Text style={styles.message}>{message}</Text> : null}
           <View style={styles.actions}>
@@ -52,8 +53,8 @@ export default function ConfirmDialog({
               />
             </View>
           </View>
-        </Pressable>
-      </Pressable>
+        </Appuyable>
+      </Appuyable>
     </Modal>
   );
 }

@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { colors } from './theme';
+import { courbeCss, duree } from './motion';
 
 const ID = 'yaka-focus';
 const BOITE = 'data-yaka-champ';
@@ -113,8 +114,45 @@ input:focus-visible, textarea:focus-visible {${ANNEAU}
   outline: none !important;
   box-shadow: none !important;
 }
+/* Retour d'Appuyable : opacité et échelle glissent au lieu de sauter. */
+[role="button"], [role="link"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], a[href] {
+  transition: opacity ${duree.immediat}ms ${courbeCss.sortie}, transform ${duree.immediat}ms ${courbeCss.sortie};
+  /* Pas d'attente de double-tap : le clic part dès que le doigt se lève. */
+  touch-action: manipulation;
+}
+@media (prefers-reduced-motion: reduce) {
+  [role="button"], [role="link"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], a[href] {
+    transition: none;
+  }
+}
+/* Le voile gris que le navigateur mobile pose sur tout élément touché
+   contredit le retour d'Appuyable : c'est le signe le plus visible d'un site
+   déguisé en application. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+/* Un appui long sur une commande ne doit pas sélectionner son libellé. Les
+   liens et le texte restent sélectionnables : on copie une adresse, un prix. */
+[role="button"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Sous 16 px, Safari iOS zoome sur le champ touché et ne dézoome pas ensuite. */
+@media (pointer: coarse) {
+  input, textarea, select { font-size: 16px !important; }
+}
 `;
   document.head.appendChild(style);
+
+  // Couleur de la barre du navigateur mobile : celle du haut des écrans.
+  if (!document.querySelector('meta[name="theme-color"]')) {
+    const teinte = document.createElement('meta');
+    teinte.name = 'theme-color';
+    teinte.content = colors.cream;
+    document.head.appendChild(teinte);
+  }
 
   document.addEventListener('focusin', evenement => {
     if (!estSaisie(evenement.target)) return;

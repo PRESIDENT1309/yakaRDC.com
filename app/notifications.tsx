@@ -1,8 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  Platform, ActivityIndicator,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Platform, ActivityIndicator } from 'react-native';
+import Appuyable from '../components/Appuyable';
 import { router } from 'expo-router';
 import { goBack } from '../lib/navigation';
 import {
@@ -10,7 +8,7 @@ import {
 } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth-context';
-import { colors, categoryColors, typography, radii, spacing, fonts, breakpoints } from '../lib/theme';
+import { colors, categoryColors, typography, radii, spacing, fonts, breakpoints, icone } from '../lib/theme';
 import { lienVers } from '../lib/liens';
 import type { Booking, Establishment, EstablishmentType } from '../lib/types';
 import ScreenHeader from '../components/ScreenHeader';
@@ -22,10 +20,10 @@ function TypeIcon({ type }: { type: EstablishmentType }) {
   const cat = categoryColors[type];
   const props = { size: 16, color: cat?.accent ?? colors.lave };
   switch (type) {
-    case 'hotel': return <Building2 {...props} />;
-    case 'furnished_house': return <Home {...props} />;
-    case 'restaurant': return <UtensilsCrossed {...props} />;
-    case 'site': return <Mountain {...props} />;
+    case 'hotel': return <Building2 {...props} strokeWidth={icone.trait} />;
+    case 'furnished_house': return <Home {...props} strokeWidth={icone.trait} />;
+    case 'restaurant': return <UtensilsCrossed {...props} strokeWidth={icone.trait} />;
+    case 'site': return <Mountain {...props} strokeWidth={icone.trait} />;
   }
 }
 
@@ -70,7 +68,7 @@ export default function NotificationsScreen() {
           <ActivityIndicator color={colors.lave} style={{ marginTop: 40 }} accessibilityLabel="Chargement de vos notifications" />
         ) : !session?.user ? (
           <EmptyState
-            icon={<Clock size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<Clock size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Aucune notification"
             description="Connectez-vous pour suivre ici l'évolution de vos réservations."
             actionLabel="Se connecter"
@@ -85,7 +83,7 @@ export default function NotificationsScreen() {
              qu'aucune n'a changé de statut. Proposer « explorer » supposerait
              à tort que l'utilisateur n'a rien réservé. */
           <EmptyState
-            icon={<Clock size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<Clock size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Aucune notification pour le moment"
             description="Vous serez informé ici dès qu'une de vos réservations change de statut."
             actionLabel="Voir mes réservations"
@@ -99,13 +97,13 @@ export default function NotificationsScreen() {
               return (
                 // Chaque ligne mène aux réservations : c'est un lien, et sur le
                 // web un vrai `<a>`, qu'on peut ouvrir dans un nouvel onglet.
-                <Pressable
+                <Appuyable
                   key={b.id}
                   style={styles.row}
                   accessibilityRole="link"
                   {...lienVers('/bookings')}
                 >
-                  <Icon size={20} color={info.color} />
+                  <Icon size={20} color={info.color} strokeWidth={icone.trait} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.rowText}>
                       Votre réservation à <Text style={styles.rowName}>{b.establishment?.name}</Text> {info.text}
@@ -115,7 +113,7 @@ export default function NotificationsScreen() {
                     </Text>
                   </View>
                   <TypeIcon type={b.establishment?.type} />
-                </Pressable>
+                </Appuyable>
               );
             })}
           </View>

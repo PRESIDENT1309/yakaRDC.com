@@ -1,6 +1,6 @@
 import { installerStyleFocus } from '../lib/focus-web';
 import { useEffect, useState } from 'react';
-import { Platform, Text, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useFonts } from 'expo-font';
 import {
   PlayfairDisplay_400Regular_Italic,
@@ -19,8 +19,7 @@ import { AuthProvider, useAuth } from '../lib/auth-context';
 import { appliquerMetaDeRoute } from '../lib/seo';
 import { CityProvider } from '../lib/city-context';
 import { ConfirmProvider } from '../lib/confirm-context';
-import { colors, typography, spacing } from '../lib/theme';
-import { BASE_DE_TEST } from '../lib/supabase';
+import { colors } from '../lib/theme';
 import SplashLoader from '../components/SplashLoader';
 
 // Ce composant vit DANS les providers : useAuth() ne fonctionne pas dans
@@ -39,14 +38,6 @@ function AppShell({ fontsLoaded }: { fontsLoaded: boolean }) {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* Bandeau de la base de test : absent dès que l'app parle à Supabase. */}
-      {BASE_DE_TEST && (
-        <View style={{ backgroundColor: colors.nuit, paddingVertical: spacing.xs, paddingHorizontal: spacing.v12 }}>
-          <Text style={{ ...typography.captionSm, color: colors.cream, textAlign: 'center' }}>
-            Base de test locale — rien de ce qui est fait ici ne touche Supabase
-          </Text>
-        </View>
-      )}
       {/* Les écrans n'apparaissent qu'une fois les polices prêtes, comme avant. */}
       {fontsLoaded && (
         <Stack

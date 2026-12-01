@@ -1,8 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { TrendingUp, Users, Award, BarChart3 } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
-import { colors, typography, radii, spacing, fonts, breakpoints, cible } from '../../lib/theme';
+import { colors, typography, radii, spacing, fonts, breakpoints, cible, icone } from '../../lib/theme';
 import type { EstablishmentType } from '../../lib/types';
 import { etatBascule } from '../../lib/a11y';
 
@@ -90,7 +91,7 @@ export default function StatsScreen() {
           {PERIODS.map(p => {
             const actif = period === p.key;
             return (
-              <Pressable
+              <Appuyable
                 key={p.key}
                 style={styles.periodZone}
                 accessibilityRole="button"
@@ -100,7 +101,7 @@ export default function StatsScreen() {
                 <View style={[styles.periodPill, actif && styles.periodPillActive]}>
                   <Text style={[styles.periodText, actif && styles.periodTextActive]}>{p.label}</Text>
                 </View>
-              </Pressable>
+              </Appuyable>
             );
           })}
         </View>
@@ -112,17 +113,17 @@ export default function StatsScreen() {
                   passent sur deux lignes, et StatCard ne centre pas un texte
                   qui revient à la ligne. Chiffre et libellé sont lus ensemble. */}
               <View style={styles.bigCard} accessible accessibilityLabel={`${totalBookings}, Réservations`}>
-                <BarChart3 size={18} color={colors.lave} />
+                <BarChart3 size={18} color={colors.lave} strokeWidth={icone.trait} />
                 <Text style={styles.bigValue}>{totalBookings}</Text>
                 <Text style={styles.bigLabel}>Réservations</Text>
               </View>
               <View style={styles.bigCard} accessible accessibilityLabel={`${confirmationRate} %, Taux confirmation`}>
-                <TrendingUp size={18} color={colors.success} />
+                <TrendingUp size={18} color={colors.success} strokeWidth={icone.trait} />
                 <Text style={[styles.bigValue, { color: colors.success }]}>{confirmationRate}%</Text>
                 <Text style={styles.bigLabel}>Taux confirmation</Text>
               </View>
               <View style={styles.bigCard} accessible accessibilityLabel={`${newSignups}, Nouveaux inscrits`}>
-                <Users size={18} color={colors.warning} />
+                <Users size={18} color={colors.warning} strokeWidth={icone.trait} />
                 <Text style={[styles.bigValue, { color: colors.warning }]}>{newSignups}</Text>
                 <Text style={styles.bigLabel}>Nouveaux inscrits</Text>
               </View>

@@ -5,7 +5,7 @@ import { Star, Trash2, Building2, Home, UtensilsCrossed, Mountain } from 'lucide
 import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { useAuth } from '../../lib/auth-context';
-import { colors, categoryColors, typography, radii, spacing, breakpoints } from '../../lib/theme';
+import { colors, categoryColors, typography, radii, spacing, breakpoints, icone } from '../../lib/theme';
 import type { Review, Establishment, EstablishmentType } from '../../lib/types';
 import BoutonIcone from '../../components/BoutonIcone';
 
@@ -15,10 +15,10 @@ function TypeIcon({ type }: { type: EstablishmentType }) {
   const cat = categoryColors[type];
   const props = { size: 16, color: cat?.accent ?? colors.lave };
   switch (type) {
-    case 'hotel': return <Building2 {...props} />;
-    case 'furnished_house': return <Home {...props} />;
-    case 'restaurant': return <UtensilsCrossed {...props} />;
-    case 'site': return <Mountain {...props} />;
+    case 'hotel': return <Building2 {...props} strokeWidth={icone.trait} />;
+    case 'furnished_house': return <Home {...props} strokeWidth={icone.trait} />;
+    case 'restaurant': return <UtensilsCrossed {...props} strokeWidth={icone.trait} />;
+    case 'site': return <Mountain {...props} strokeWidth={icone.trait} />;
   }
 }
 
@@ -83,7 +83,7 @@ export default function ReviewsScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {loading ? <ActivityIndicator color={colors.lave} style={{ marginTop: 30 }} /> : reviews.length === 0 ? (
           <View style={styles.empty}>
-            <Star size={32} color={colors.borderStrong} />
+            <Star size={32} color={colors.borderStrong} strokeWidth={icone.trait} />
             <Text style={styles.emptyText}>Aucun avis pour le moment.</Text>
           </View>
         ) : (
@@ -112,7 +112,7 @@ export default function ReviewsScreen() {
                     taille={28}
                     fond={colors.dangerSoft}
                     onPress={() => confirmDelete(r)}
-                    icon={<Trash2 size={15} color={colors.danger} />}
+                    icon={<Trash2 size={15} color={colors.danger} strokeWidth={icone.trait} />}
                   />
                 </View>
                 {r.comment && <Text style={styles.comment}>{r.comment}</Text>}

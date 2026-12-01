@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { Clock } from 'lucide-react-native';
-import { colors, typography, spacing, radii, fonts, cible } from '../lib/theme';
+import { colors, typography, spacing, radii, fonts, cible, icone } from '../lib/theme';
 import Sheet from './Sheet';
 
 export interface TimeFieldProps {
@@ -46,15 +47,15 @@ export default function TimeField({
   return (
     <View style={styles.wrap}>
       <Text style={styles.label}>{label}</Text>
-      <Pressable
+      <Appuyable
         style={styles.field}
         onPress={() => setOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={`${label} : ${value || 'non renseigné'}`}
       >
-        <Clock size={15} color={value ? accent : colors.faint} strokeWidth={1.75} />
+        <Clock size={15} color={value ? accent : colors.faint} strokeWidth={icone.trait} />
         <Text style={[styles.value, !value && styles.placeholder]}>{value || placeholder}</Text>
-      </Pressable>
+      </Appuyable>
 
       <Sheet
         visible={open}
@@ -64,13 +65,13 @@ export default function TimeField({
         avoidKeyboard={false}
       >
         {clearable && !!value && (
-          <Pressable style={styles.clearBtn} accessibilityRole="button" onPress={() => { onChange(''); setOpen(false); }}>
+          <Appuyable style={styles.clearBtn} accessibilityRole="button" onPress={() => { onChange(''); setOpen(false); }}>
             <Text style={styles.clearText}>Ne pas préciser</Text>
-          </Pressable>
+          </Appuyable>
         )}
         <ScrollView style={styles.list}>
           {slots.map(s => (
-            <Pressable
+            <Appuyable
               key={s}
               style={styles.option}
               onPress={() => select(s)}
@@ -78,7 +79,7 @@ export default function TimeField({
               aria-checked={s === value}
             >
               <Text style={[styles.optionText, s === value && { color: accent, fontFamily: fonts.sansSemiBold }]}>{s}</Text>
-            </Pressable>
+            </Appuyable>
           ))}
         </ScrollView>
       </Sheet>

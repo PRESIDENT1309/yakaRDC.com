@@ -49,3 +49,8 @@ example
 local/donnees/
 # site construit pour la publication par tunnel (npm run publier, npm run ngrok)
 dist-publie/
+
+# archives de skills d'origine (44 Mo, surtout des images d'exemple) : seuls les
+# skills retenus sont versionnés, dans .cursor/skills/
+assets/skills/
+__pycache__/

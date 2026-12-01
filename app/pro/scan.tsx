@@ -3,16 +3,12 @@ import {
   Ban, Camera, CircleCheck, CircleX, Keyboard, Lightbulb, QrCode, Search, TriangleAlert,
 } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable, StyleSheet,
-  Text, TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import Button from '../../components/Button';
 import { useAuth } from '../../lib/auth-context';
 import { supabase } from '../../lib/supabase';
-import { colors, fonts, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, fonts, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import { useZonesSures } from '../../lib/zones';
 
 type ScanFailure = 'not_found' | 'wrong_establishment' | 'unknown';
@@ -104,28 +100,28 @@ export default function ScanScreen() {
       {/* Bascule caméra / saisie manuelle */}
       <View style={styles.modeSwitch}>
         <View style={styles.modeSwitchInner} accessibilityRole="tablist">
-        <Pressable
+        <Appuyable
           style={styles.modeZone}
           accessibilityRole="tab"
           aria-selected={mode === 'camera'}
           onPress={() => { setMode('camera'); handleReset(); }}
         >
           <View style={[styles.modeBtn, mode === 'camera' && styles.modeBtnActive]}>
-            <Camera size={14} color={mode === 'camera' ? colors.cream : colors.muted} />
+            <Camera size={14} color={mode === 'camera' ? colors.cream : colors.muted} strokeWidth={icone.trait} />
             <Text style={[styles.modeBtnText, mode === 'camera' && styles.modeBtnTextActive]}>Caméra</Text>
           </View>
-        </Pressable>
-        <Pressable
+        </Appuyable>
+        <Appuyable
           style={styles.modeZone}
           accessibilityRole="tab"
           aria-selected={mode === 'manual'}
           onPress={() => { setMode('manual'); handleReset(); }}
         >
           <View style={[styles.modeBtn, mode === 'manual' && styles.modeBtnActive]}>
-            <Keyboard size={14} color={mode === 'manual' ? colors.cream : colors.muted} />
+            <Keyboard size={14} color={mode === 'manual' ? colors.cream : colors.muted} strokeWidth={icone.trait} />
             <Text style={[styles.modeBtnText, mode === 'manual' && styles.modeBtnTextActive]}>Saisie manuelle</Text>
           </View>
-        </Pressable>
+        </Appuyable>
         </View>
       </View>
 
@@ -136,7 +132,7 @@ export default function ScanScreen() {
               <ActivityIndicator color={colors.lave} style={{ marginVertical: 40 }} />
             ) : !permission.granted ? (
               <View style={styles.permissionBox}>
-                <Camera size={32} color={colors.faint} />
+                <Camera size={32} color={colors.faint} strokeWidth={icone.trait} />
                 <Text style={styles.permissionText}>
                   L'accès à la caméra est nécessaire pour scanner les tickets.
                 </Text>
@@ -163,7 +159,7 @@ export default function ScanScreen() {
 
         {mode === 'manual' && !result && (
           <View style={styles.codeCard}>
-            <QrCode size={36} color={colors.lave} style={{ alignSelf: 'center', marginBottom: spacing.v12 }} />
+            <QrCode size={36} color={colors.lave} style={{ alignSelf: 'center', marginBottom: spacing.v12 }} strokeWidth={icone.trait} />
             <Text style={styles.codeLabel}>Code du ticket</Text>
             <TextInput
               style={styles.codeInput}
@@ -182,7 +178,7 @@ export default function ScanScreen() {
             <Button
               label="Valider le ticket"
               onPress={() => runValidation(code, { normalize: true })}
-              icon={<Search size={16} color={colors.cream} />}
+              icon={<Search size={16} color={colors.cream} strokeWidth={icone.trait} />}
               loading={loading}
               disabled={!code.trim()}
             />
@@ -203,13 +199,13 @@ export default function ScanScreen() {
             <View style={styles.resultMessage} accessibilityRole="alert" accessibilityLiveRegion="polite">
               {result.success && !result.alreadyUsed ? (
                 <>
-                  <CircleCheck size={40} color={colors.success} />
+                  <CircleCheck size={40} color={colors.success} strokeWidth={icone.trait} />
                   <Text style={[styles.resultTitle, { color: colors.success }]}>Ticket valide</Text>
                   <Text style={styles.resultText}>Le client est enregistré. Ce code est maintenant invalidé.</Text>
                 </>
               ) : result.success && result.alreadyUsed ? (
                 <>
-                  <TriangleAlert size={40} color={colors.warning} />
+                  <TriangleAlert size={40} color={colors.warning} strokeWidth={icone.trait} />
                   <Text style={[styles.resultTitle, { color: colors.warning }]}>Ticket déjà utilisé</Text>
                   <Text style={styles.resultText}>
                     Ce code a déjà été scanné.
@@ -219,10 +215,10 @@ export default function ScanScreen() {
               ) : (
                 <>
                   {result.failure === 'wrong_establishment'
-                    ? <Ban size={40} color={colors.danger} />
+                    ? <Ban size={40} color={colors.danger} strokeWidth={icone.trait} />
                     : result.failure === 'unknown'
-                    ? <TriangleAlert size={40} color={colors.danger} />
-                    : <CircleX size={40} color={colors.danger} />}
+                    ? <TriangleAlert size={40} color={colors.danger} strokeWidth={icone.trait} />
+                    : <CircleX size={40} color={colors.danger} strokeWidth={icone.trait} />}
                   <Text style={[styles.resultTitle, { color: colors.danger }]}>
                     {result.failure === 'wrong_establishment'
                       ? 'Autre établissement'
@@ -240,14 +236,14 @@ export default function ScanScreen() {
                 </>
               )}
             </View>
-            <Pressable style={styles.resetBtn} accessibilityRole="button" onPress={handleReset}>
+            <Appuyable style={styles.resetBtn} accessibilityRole="button" onPress={handleReset}>
               <Text style={styles.resetBtnText}>Scanner un autre ticket</Text>
-            </Pressable>
+            </Appuyable>
           </View>
         )}
 
         <View style={styles.note}>
-          <Lightbulb size={14} color={colors.muted} style={styles.noteIcon} />
+          <Lightbulb size={14} color={colors.muted} style={styles.noteIcon} strokeWidth={icone.trait} />
           <Text style={styles.noteText}>
             Le client peut vous montrer son QR code ou vous lire son code à voix haute. Chaque code ne peut être validé qu'une seule fois.
           </Text>

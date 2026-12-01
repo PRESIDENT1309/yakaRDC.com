@@ -1,8 +1,9 @@
 import type { ComponentProps, ComponentType } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { Tabs } from 'expo-router';
 import LogoYaka from './LogoYaka';
-import { colors, typography, spacing, radii, breakpoints, fonts, cible } from '../lib/theme';
+import { colors, typography, spacing, radii, breakpoints, fonts, cible, icone } from '../lib/theme';
 import { etatCourant } from '../lib/a11y';
 
 type BarreProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
@@ -55,7 +56,7 @@ export default function BarreBureau({ state, navigation, destinations, mention }
   return (
     <View style={styles.barre} role="navigation" aria-label="Navigation principale">
       <View style={styles.rangee}>
-        <Pressable
+        <Appuyable
           style={styles.marque}
           accessibilityRole="link"
           accessibilityLabel="YakaRDC, accueil"
@@ -65,13 +66,13 @@ export default function BarreBureau({ state, navigation, destinations, mention }
           <LogoYaka size={30} plateRadius={30} />
           <Text style={styles.nom}>YakaRDC</Text>
           {mention ? <Text style={styles.mention}>{mention}</Text> : null}
-        </Pressable>
+        </Appuyable>
 
         <View style={styles.liens}>
           {destinations.map(({ name, href, label, Icon }) => {
             const courant = name === actif;
             return (
-              <Pressable
+              <Appuyable
                 key={name}
                 style={[styles.lien, courant && styles.lienActif]}
                 accessibilityRole="link"
@@ -79,9 +80,9 @@ export default function BarreBureau({ state, navigation, destinations, mention }
                 {...({ href } as object)}
                 {...etatCourant(courant)}
               >
-                <Icon size={17} color={courant ? colors.lave : colors.muted} strokeWidth={1.8} />
+                <Icon size={17} color={courant ? colors.lave : colors.muted} strokeWidth={icone.trait} />
                 <Text style={[styles.libelle, courant && styles.libelleActif]}>{label}</Text>
-              </Pressable>
+              </Appuyable>
             );
           })}
         </View>

@@ -8,7 +8,7 @@ import { Eye, EyeOff, ShieldCheck } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { Alert } from '../lib/alert';
 import { goBack } from '../lib/navigation';
-import { colors, typography, radii, spacing, breakpoints, cible } from '../lib/theme';
+import { colors, typography, radii, spacing, breakpoints, cible, icone } from '../lib/theme';
 import Button from '../components/Button';
 import BoutonIcone from '../components/BoutonIcone';
 import ScreenHeader from '../components/ScreenHeader';
@@ -151,8 +151,8 @@ export default function ChangePasswordScreen() {
             />
             <BoutonIcone
               icon={visible
-                ? <EyeOff size={16} color={colors.faint} strokeWidth={1.75} />
-                : <Eye size={16} color={colors.faint} strokeWidth={1.75} />}
+                ? <EyeOff size={16} color={colors.faint} strokeWidth={icone.trait} />
+                : <Eye size={16} color={colors.faint} strokeWidth={icone.trait} />}
               label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
               onPress={() => setVisible(v => !v)}
               taille={16}

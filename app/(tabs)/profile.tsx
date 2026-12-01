@@ -1,14 +1,6 @@
 import { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-  Modal,
-  Image,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Modal, Image, ActivityIndicator } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
@@ -36,7 +28,7 @@ import { ecrire } from '../../lib/db';
 import { uploadToStorage, COTE_MAX } from '../../lib/photo-upload';
 import LogoYaka from '../../components/LogoYaka';
 import BoutonIcone from '../../components/BoutonIcone';
-import { colors, fonts, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, fonts, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import { useZonesSures } from '../../lib/zones';
 import { lienVers } from '../../lib/liens';
 
@@ -74,7 +66,7 @@ function MenuItem({
   last?: boolean;
 }) {
   return (
-    <Pressable
+    <Appuyable
       style={({ pressed }) => [
         styles.menuItem,
         !last && styles.menuItemBorder,
@@ -86,8 +78,8 @@ function MenuItem({
       {icon}
       <Text style={styles.menuLabel}>{label}</Text>
       {value && <Text style={styles.menuValue}>{value}</Text>}
-      <ChevronRight size={15} color={colors.borderStrong} />
-    </Pressable>
+      <ChevronRight size={15} color={colors.borderStrong} strokeWidth={icone.trait} />
+    </Appuyable>
   );
 }
 
@@ -202,7 +194,7 @@ export default function ProfileScreen() {
               taille={32}
               fond={VOILE_CLAIR}
               onPress={() => showComingSoon('Paramètres')}
-              icon={<Settings size={16} color={colors.cream} />}
+              icon={<Settings size={16} color={colors.cream} strokeWidth={icone.trait} />}
               style={[styles.settingsBtn, { top: haut }]}
             />
           )}
@@ -210,7 +202,7 @@ export default function ProfileScreen() {
           {connecte ? (
             <>
               {/* Photo de profil, modifiable au clic */}
-              <Pressable
+              <Appuyable
                 style={styles.avatarWrapper}
                 onPress={handleChangeAvatar}
                 disabled={uploadingAvatar}
@@ -228,9 +220,9 @@ export default function ProfileScreen() {
                   )}
                 </View>
                 <View style={styles.cameraBadge}>
-                  <Camera size={12} color={colors.lave} />
+                  <Camera size={12} color={colors.lave} strokeWidth={icone.trait} />
                 </View>
-              </Pressable>
+              </Appuyable>
 
               <Text style={styles.name} accessibilityRole="header" aria-level={1}>{displayName}</Text>
               <Text style={styles.contact}>{displayEmail}</Text>
@@ -238,7 +230,7 @@ export default function ProfileScreen() {
               {/* Chaque compteur est annoncé d'un bloc, chiffre et libellé
                   ensemble ; un tiret seul ne dirait rien à la lecture vocale. */}
               <View style={styles.statsRow}>
-                <Pressable
+                <Appuyable
                   style={styles.stat}
                   accessibilityRole="link"
                   accessibilityLabel={`Réservations : ${bookingCount ?? 'nombre indisponible'}`}
@@ -246,9 +238,9 @@ export default function ProfileScreen() {
                 >
                   <Text style={styles.statValue}>{bookingCount ?? '—'}</Text>
                   <Text style={styles.statLabel}>Réservations</Text>
-                </Pressable>
+                </Appuyable>
                 <View style={styles.statDivider} />
-                <Pressable
+                <Appuyable
                   style={styles.stat}
                   accessibilityRole="link"
                   accessibilityLabel={`Favoris : ${favoriteCount ?? 'nombre indisponible'}`}
@@ -256,7 +248,7 @@ export default function ProfileScreen() {
                 >
                   <Text style={styles.statValue}>{favoriteCount ?? '—'}</Text>
                   <Text style={styles.statLabel}>Favoris</Text>
-                </Pressable>
+                </Appuyable>
                 <View style={styles.statDivider} />
                 <View
                   style={styles.stat}
@@ -282,12 +274,12 @@ export default function ProfileScreen() {
                 Connectez-vous pour réserver, retrouver vos favoris et suivre vos demandes.
               </Text>
               <View style={styles.guestActions}>
-                <Pressable style={styles.guestPrimary} onPress={versConnexion} accessibilityRole="button">
+                <Appuyable style={styles.guestPrimary} onPress={versConnexion} accessibilityRole="button">
                   <Text style={styles.guestPrimaryText}>Se connecter</Text>
-                </Pressable>
-                <Pressable style={styles.guestSecondary} onPress={() => router.push('/(auth)/register')} accessibilityRole="button">
+                </Appuyable>
+                <Appuyable style={styles.guestSecondary} onPress={() => router.push('/(auth)/register')} accessibilityRole="button">
                   <Text style={styles.guestSecondaryText}>Créer un compte</Text>
-                </Pressable>
+                </Appuyable>
               </View>
             </>
           )}
@@ -298,23 +290,23 @@ export default function ProfileScreen() {
           {connecte && (
           <MenuSection title="MON COMPTE">
             <MenuItem
-              icon={<User size={ICONE_MENU} color={colors.lave} />}
+              icon={<User size={ICONE_MENU} color={colors.lave} strokeWidth={icone.trait} />}
               label="Modifier le profil"
               href="/edit-profile"
             />
             <MenuItem
-              icon={<KeyRound size={ICONE_MENU} color={colors.lave} />}
+              icon={<KeyRound size={ICONE_MENU} color={colors.lave} strokeWidth={icone.trait} />}
               label="Mot de passe"
               href="/change-password"
             />
             <MenuItem
-              icon={<Heart size={ICONE_MENU} color={colors.lave} />}
+              icon={<Heart size={ICONE_MENU} color={colors.lave} strokeWidth={icone.trait} />}
               label="Mes favoris"
               value={favoriteCount ? String(favoriteCount) : undefined}
               href="/favorites"
             />
             <MenuItem
-              icon={<CalendarCheck size={ICONE_MENU} color={colors.lave} />}
+              icon={<CalendarCheck size={ICONE_MENU} color={colors.lave} strokeWidth={icone.trait} />}
               label="Historique des réservations"
               href="/bookings"
               last
@@ -326,13 +318,13 @@ export default function ProfileScreen() {
           <MenuSection title="PRÉFÉRENCES">
             {connecte && (
               <MenuItem
-                icon={<Bell size={ICONE_MENU} color={colors.fleuveDark} />}
+                icon={<Bell size={ICONE_MENU} color={colors.fleuveDark} strokeWidth={icone.trait} />}
                 label="Notifications"
                 href="/notifications"
               />
             )}
             <MenuItem
-              icon={<Languages size={ICONE_MENU} color={colors.fleuveDark} />}
+              icon={<Languages size={ICONE_MENU} color={colors.fleuveDark} strokeWidth={icone.trait} />}
               label="Langue"
               value="Français"
               onPress={() =>
@@ -348,7 +340,7 @@ export default function ProfileScreen() {
           {/* ── Devenir partenaire ── */}
           <MenuSection title="VOUS AVEZ UN ÉTABLISSEMENT ?">
             <MenuItem
-              icon={<Store size={ICONE_MENU} color={colors.warning} />}
+              icon={<Store size={ICONE_MENU} color={colors.warning} strokeWidth={icone.trait} />}
               label="Devenir partenaire"
               href="/become-partner"
               last
@@ -358,17 +350,17 @@ export default function ProfileScreen() {
           {/* ── Assistance ── */}
           <MenuSection title="ASSISTANCE">
             <MenuItem
-              icon={<HelpCircle size={ICONE_MENU} color={colors.warning} />}
+              icon={<HelpCircle size={ICONE_MENU} color={colors.warning} strokeWidth={icone.trait} />}
               label="Centre d'aide"
               onPress={() => showComingSoon("Centre d'aide")}
             />
             <MenuItem
-              icon={<Shield size={ICONE_MENU} color={colors.warning} />}
+              icon={<Shield size={ICONE_MENU} color={colors.warning} strokeWidth={icone.trait} />}
               label="Politique de confidentialité"
               href="/confidentialite"
             />
             <MenuItem
-              icon={<FileText size={ICONE_MENU} color={colors.warning} />}
+              icon={<FileText size={ICONE_MENU} color={colors.warning} strokeWidth={icone.trait} />}
               label="Conditions d'utilisation"
               href="/conditions"
               last
@@ -377,10 +369,10 @@ export default function ProfileScreen() {
 
           {/* ── Déconnexion ── */}
           {connecte && (
-            <Pressable style={styles.logoutButton} onPress={handleLogout} accessibilityRole="button">
-              <LogOut color={colors.danger} size={15} />
+            <Appuyable style={styles.logoutButton} onPress={handleLogout} accessibilityRole="button">
+              <LogOut color={colors.danger} size={15} strokeWidth={icone.trait} />
               <Text style={styles.logoutText}>Se déconnecter</Text>
-            </Pressable>
+            </Appuyable>
           )}
         </View>
       </ScrollView>

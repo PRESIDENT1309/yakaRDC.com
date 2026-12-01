@@ -3,7 +3,7 @@ import { View, ActivityIndicator, StyleSheet, Platform } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { LayoutDashboard, CalendarCheck, QrCode, Building2, MoreHorizontal } from 'lucide-react-native';
 import { useAuth } from '../../lib/auth-context';
-import { colors, typography } from '../../lib/theme';
+import { colors, typography, icone } from '../../lib/theme';
 import { useResponsive } from '../../lib/responsive';
 import BarreBureau, { type Destination } from '../../components/BarreBureau';
 
@@ -63,35 +63,35 @@ export default function PartnerLayout() {
         name="index"
         options={{
           title: 'Tableau de bord',
-          tabBarIcon: ({ color, size }) => <LayoutDashboard color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <LayoutDashboard color={color} size={size} strokeWidth={icone.trait} />,
         }}
       />
       <Tabs.Screen
         name="bookings"
         options={{
           title: 'Réservations',
-          tabBarIcon: ({ color, size }) => <CalendarCheck color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <CalendarCheck color={color} size={size} strokeWidth={icone.trait} />,
         }}
       />
       <Tabs.Screen
         name="establishment"
         options={{
           title: 'Établissement',
-          tabBarIcon: ({ color, size }) => <Building2 color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Building2 color={color} size={size} strokeWidth={icone.trait} />,
         }}
       />
       <Tabs.Screen
         name="scan"
         options={{
           title: 'Scanner',
-          tabBarIcon: ({ color, size }) => <QrCode color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <QrCode color={color} size={size} strokeWidth={icone.trait} />,
         }}
       />
       <Tabs.Screen
         name="more"
         options={{
           title: 'Plus',
-          tabBarIcon: ({ color, size }) => <MoreHorizontal color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <MoreHorizontal color={color} size={size} strokeWidth={icone.trait} />,
         }}
       />
       {/*

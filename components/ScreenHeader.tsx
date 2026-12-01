@@ -1,9 +1,10 @@
 import { ReactNode } from 'react';
-import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
+import Appuyable from './Appuyable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft } from 'lucide-react-native';
 import { goBack } from '../lib/navigation';
-import { colors, radii, spacing, typography } from '../lib/theme';
+import { colors, radii, spacing, typography, icone } from '../lib/theme';
 
 /**
  * En-tête d'écran : flèche retour, titre, action facultative à droite.
@@ -121,7 +122,7 @@ export default function ScreenHeader({
       >
         <View style={styles.cote}>
           {showBack && (
-            <Pressable
+            <Appuyable
               accessibilityRole="button"
               accessibilityLabel="Retour"
               onPress={() => goBack(backFallback)}
@@ -131,9 +132,9 @@ export default function ScreenHeader({
                   deux sont dissociés pour ne pas grossir le dessin en
                   agrandissant la cible. */}
               <View style={marque ? styles.pastilleMarque : styles.pastilleClaire}>
-                <ArrowLeft size={18} color={marque ? colors.cream : colors.ink} />
+                <ArrowLeft size={18} color={marque ? colors.cream : colors.ink} strokeWidth={icone.trait} />
               </View>
-            </Pressable>
+            </Appuyable>
           )}
         </View>
 

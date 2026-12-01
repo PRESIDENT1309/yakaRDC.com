@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
-  View, Text, TextInput, Pressable, StyleSheet,
-  Platform, ImageBackground, StatusBar, KeyboardAvoidingView,
-  useWindowDimensions,
+  View, Text, TextInput, StyleSheet, Platform, ImageBackground, StatusBar, KeyboardAvoidingView, useWindowDimensions,
 } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { router, useLocalSearchParams } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
-import { colors, fonts, typography, radii, spacing, breakpoints, cible } from '../../lib/theme';
+import { colors, fonts, typography, radii, spacing, breakpoints, cible, icone } from '../../lib/theme';
 import { useZonesSures } from '../../lib/zones';
 import { lienVers } from '../../lib/liens';
 import LogoYaka from '../../components/LogoYaka';
@@ -123,7 +122,7 @@ export default function LoginScreen() {
             lettre saisie. Il est maintenant une icône à part, et le champ porte
             son propre libellé — l'exemple seul s'efface dès qu'on écrit. */}
         <View style={[styles.pill, !!error && styles.pillError]}>
-          <Mail size={16} color={colors.faint} strokeWidth={1.75} />
+          <Mail size={16} color={colors.faint} strokeWidth={icone.trait} />
           <TextInput
             style={styles.input}
             value={email}
@@ -140,7 +139,7 @@ export default function LoginScreen() {
         </View>
 
         <View style={[styles.pill, !!error && styles.pillError]}>
-          <Lock size={16} color={colors.faint} strokeWidth={1.75} />
+          <Lock size={16} color={colors.faint} strokeWidth={icone.trait} />
           <TextInput
             style={styles.input}
             value={password}
@@ -157,8 +156,8 @@ export default function LoginScreen() {
           />
           <BoutonIcone
             icon={showPassword
-              ? <EyeOff size={17} color={colors.faint} strokeWidth={1.75} />
-              : <Eye size={17} color={colors.faint} strokeWidth={1.75} />}
+              ? <EyeOff size={17} color={colors.faint} strokeWidth={icone.trait} />
+              : <Eye size={17} color={colors.faint} strokeWidth={icone.trait} />}
             label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
             onPress={() => setShowPassword(v => !v)}
             taille={17}
@@ -166,9 +165,9 @@ export default function LoginScreen() {
         </View>
 
         {/* Sous le champ, la ou on se rend compte qu'on l'a oublie. */}
-        <Pressable style={styles.forgotRow} accessibilityRole="link" {...lienVers('/forgot-password')}>
+        <Appuyable style={styles.forgotRow} accessibilityRole="link" {...lienVers('/forgot-password')}>
           <Text style={styles.forgotText}>Mot de passe oublié ?</Text>
-        </Pressable>
+        </Appuyable>
 
         {error && (
           <Text style={styles.errorText} accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</Text>
@@ -176,7 +175,7 @@ export default function LoginScreen() {
 
         {/* Dessiné ici et non par `Button` : ambre à libellé lave, en pastille.
             `Button` écrit son libellé en crème, illisible sur ambre. */}
-        <Pressable
+        <Appuyable
           style={[styles.primaryBtn, loading && { opacity: 0.7 }]}
           onPress={handleLogin}
           disabled={loading}
@@ -184,9 +183,9 @@ export default function LoginScreen() {
           aria-disabled={loading} aria-busy={loading}
         >
           <Text style={styles.primaryBtnText}>{loading ? 'Connexion…' : 'Se connecter'}</Text>
-        </Pressable>
+        </Appuyable>
 
-        <Pressable style={styles.googleBtn} onPress={handleGoogleLogin} accessibilityRole="button">
+        <Appuyable style={styles.googleBtn} onPress={handleGoogleLogin} accessibilityRole="button">
           <Svg width="15" height="15" viewBox="0 0 24 24">
             <Path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
             <Path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
@@ -194,16 +193,16 @@ export default function LoginScreen() {
             <Path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
           </Svg>
           <Text style={styles.googleText}>Continuer avec Google</Text>
-        </Pressable>
+        </Appuyable>
 
         <View style={styles.linksRow}>
-          <Pressable style={styles.linkZone} accessibilityRole="link" {...lienVers('/register')}>
+          <Appuyable style={styles.linkZone} accessibilityRole="link" {...lienVers('/register')}>
             <Text style={styles.linkText}>Créer un compte</Text>
-          </Pressable>
+          </Appuyable>
           <Text style={styles.dot} aria-hidden>·</Text>
-          <Pressable style={styles.linkZone} accessibilityRole="link" {...lienVers('/become-partner')}>
+          <Appuyable style={styles.linkZone} accessibilityRole="link" {...lienVers('/become-partner')}>
             <Text style={styles.linkText}>Devenir partenaire</Text>
-          </Pressable>
+          </Appuyable>
         </View>
       </View>
     </KeyboardAvoidingView>

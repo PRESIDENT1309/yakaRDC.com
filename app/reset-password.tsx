@@ -7,7 +7,7 @@ import { router } from 'expo-router';
 import { Eye, EyeOff, ShieldCheck, AlertCircle } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { Alert } from '../lib/alert';
-import { colors, typography, radii, spacing, breakpoints, cible } from '../lib/theme';
+import { colors, typography, radii, spacing, breakpoints, cible, icone } from '../lib/theme';
 import Button from '../components/Button';
 import BoutonIcone from '../components/BoutonIcone';
 import ScreenHeader from '../components/ScreenHeader';
@@ -109,7 +109,7 @@ export default function ResetPasswordScreen() {
     return (
       <View style={[styles.screen, styles.centre]}>
         <View style={styles.icone}>
-          <AlertCircle size={36} color={colors.danger} strokeWidth={1.75} />
+          <AlertCircle size={36} color={colors.danger} strokeWidth={icone.trait} />
         </View>
         {/* Titre et explication sont annoncés ensemble : l'écran arrive après
             six secondes d'attente, sans que l'utilisateur ait rien fait. */}
@@ -167,8 +167,8 @@ export default function ResetPasswordScreen() {
             />
             <BoutonIcone
               icon={visible
-                ? <EyeOff size={16} color={colors.faint} strokeWidth={1.75} />
-                : <Eye size={16} color={colors.faint} strokeWidth={1.75} />}
+                ? <EyeOff size={16} color={colors.faint} strokeWidth={icone.trait} />
+                : <Eye size={16} color={colors.faint} strokeWidth={icone.trait} />}
               label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
               onPress={() => setVisible(v => !v)}
               taille={16}

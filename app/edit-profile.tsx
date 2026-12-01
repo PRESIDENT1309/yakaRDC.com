@@ -4,7 +4,7 @@ import { goBack } from '../lib/navigation';
 import { Check } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth-context';
-import { colors, typography, breakpoints, radii, spacing, cible } from '../lib/theme';
+import { colors, typography, breakpoints, radii, spacing, cible, icone } from '../lib/theme';
 import ScreenHeader from '../components/ScreenHeader';
 import FormField from '../components/FormField';
 import Button from '../components/Button';
@@ -65,7 +65,7 @@ export default function EditProfileScreen() {
           <View style={styles.saveWrap} accessibilityLiveRegion="polite">
             <Button
               label={saved ? 'Enregistré' : 'Enregistrer'}
-              icon={saved ? <Check size={16} color={colors.cream} /> : undefined}
+              icon={saved ? <Check size={16} color={colors.cream} strokeWidth={icone.trait} /> : undefined}
               onPress={handleSave}
               loading={saving}
             />

@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  Platform, KeyboardAvoidingView,
-} from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Platform, KeyboardAvoidingView } from 'react-native';
+import Appuyable from '../components/Appuyable';
 import { router } from 'expo-router';
 import {
   Building2, Home, UtensilsCrossed, Mountain,
@@ -15,16 +13,16 @@ import ScreenHeader from '../components/ScreenHeader';
 import LogoYaka from '../components/LogoYaka';
 import FormField from '../components/FormField';
 import Button from '../components/Button';
-import { colors, categoryColors, fonts, typography, breakpoints, radii, spacing, cible } from '../lib/theme';
+import { colors, categoryColors, fonts, typography, breakpoints, radii, spacing, cible, icone } from '../lib/theme';
 import { useActiveCities } from '../lib/cities';
 import { getCitySubdivisions } from '../lib/geography';
 import type { EstablishmentType } from '../lib/types';
 
 const TYPES: { key: EstablishmentType; label: string; icon: (c: string) => React.ReactNode }[] = [
-  { key: 'hotel', label: 'Hôtel', icon: c => <Building2 size={20} color={c} /> },
-  { key: 'furnished_house', label: 'Maison meublée', icon: c => <Home size={20} color={c} /> },
-  { key: 'restaurant', label: 'Restaurant', icon: c => <UtensilsCrossed size={20} color={c} /> },
-  { key: 'site', label: 'Site touristique', icon: c => <Mountain size={20} color={c} /> },
+  { key: 'hotel', label: 'Hôtel', icon: c => <Building2 size={20} color={c} strokeWidth={icone.trait} /> },
+  { key: 'furnished_house', label: 'Maison meublée', icon: c => <Home size={20} color={c} strokeWidth={icone.trait} /> },
+  { key: 'restaurant', label: 'Restaurant', icon: c => <UtensilsCrossed size={20} color={c} strokeWidth={icone.trait} /> },
+  { key: 'site', label: 'Site touristique', icon: c => <Mountain size={20} color={c} strokeWidth={icone.trait} /> },
 ];
 
 export default function BecomePartnerScreen() {
@@ -172,7 +170,7 @@ export default function BecomePartnerScreen() {
     return (
       <View style={styles.successScreen}>
         {/* Icône nue : pas de pastille colorée autour (règle du design system). */}
-        <CheckCircle size={44} color={colors.success} />
+        <CheckCircle size={44} color={colors.success} strokeWidth={icone.trait} />
         <Text style={styles.successTitle} accessibilityRole="header" aria-level={1}>Demande envoyée !</Text>
         {/* Le formulaire vient de disparaître : sans annonce, la lecture vocale
             reste muette sur le sort de la demande. */}
@@ -231,7 +229,7 @@ export default function BecomePartnerScreen() {
               const active = type === t.key;
               const cat = categoryColors[t.key];
               return (
-                <Pressable
+                <Appuyable
                   key={t.key}
                   style={[styles.typeCard, active && { borderColor: cat?.accent, backgroundColor: cat?.soft }]}
                   onPress={() => setType(t.key)}
@@ -240,7 +238,7 @@ export default function BecomePartnerScreen() {
                 >
                   {t.icon(active ? (cat?.accent ?? colors.lave) : colors.muted)}
                   <Text style={[styles.typeLabel, active && { color: cat?.accent, fontFamily: fonts.sansMedium }]}>{t.label}</Text>
-                </Pressable>
+                </Appuyable>
               );
             })}
           </View>
@@ -259,7 +257,7 @@ export default function BecomePartnerScreen() {
                 {activeCities.map(c => {
                   const active = cityName === c.name;
                   return (
-                    <Pressable
+                    <Appuyable
                       key={c.id}
                       style={styles.cityChipZone}
                       onPress={() => setCityName(c.name)}
@@ -269,7 +267,7 @@ export default function BecomePartnerScreen() {
                       <View style={[styles.cityChip, active && styles.cityChipActive]}>
                         <Text style={[styles.cityChipText, active && styles.cityChipTextActive]}>{c.name}</Text>
                       </View>
-                    </Pressable>
+                    </Appuyable>
                   );
                 })}
               </View>
@@ -289,7 +287,7 @@ export default function BecomePartnerScreen() {
                 {subdivisions.all.map(c => {
                   const active = commune === c;
                   return (
-                    <Pressable
+                    <Appuyable
                       key={c}
                       style={styles.cityChipZone}
                       onPress={() => { setCommune(c); setCommuneError(false); }}
@@ -299,7 +297,7 @@ export default function BecomePartnerScreen() {
                       <View style={[styles.cityChip, active && styles.cityChipActive]}>
                         <Text style={[styles.cityChipText, active && styles.cityChipTextActive]}>{c}</Text>
                       </View>
-                    </Pressable>
+                    </Appuyable>
                   );
                 })}
               </View>
@@ -343,7 +341,7 @@ export default function BecomePartnerScreen() {
           </View>
 
           <View style={styles.note}>
-            <Camera size={14} color={colors.faint} />
+            <Camera size={14} color={colors.faint} strokeWidth={icone.trait} />
             <Text style={styles.noteText}>
               Vous pourrez ajouter des photos une fois votre candidature approuvée.
             </Text>

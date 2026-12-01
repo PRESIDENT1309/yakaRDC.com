@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { router } from 'expo-router';
 import {
   Star, ChartBar, Settings, LogOut, ChevronRight,
@@ -7,7 +8,7 @@ import {
 } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth-context';
-import { colors, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import { useZonesSures } from '../../lib/zones';
 import { lienVers } from '../../lib/liens';
 import { Alert } from '../../lib/alert';
@@ -25,7 +26,7 @@ function showComingSoon(feature: string, message?: string) {
 function MenuRow({ icon, label, onPress, href, badge }:
   { icon: React.ReactNode; label: string; onPress?: () => void; href?: string; badge?: string }) {
   return (
-    <Pressable
+    <Appuyable
       style={styles.menuRow}
       accessibilityRole={href ? 'link' : 'button'}
       accessibilityLabel={badge ? `${label}, ${badge}` : label}
@@ -34,8 +35,8 @@ function MenuRow({ icon, label, onPress, href, badge }:
       <View style={styles.menuIcon}>{icon}</View>
       <Text style={styles.menuLabel}>{label}</Text>
       {badge && <View style={styles.menuBadge}><Text style={styles.menuBadgeText}>{badge}</Text></View>}
-      <ChevronRight size={14} color={colors.borderStrong} />
-    </Pressable>
+      <ChevronRight size={14} color={colors.borderStrong} strokeWidth={icone.trait} />
+    </Appuyable>
   );
 }
 
@@ -43,9 +44,9 @@ function MenuRow({ icon, label, onPress, href, badge }:
 // qu'une synthèse vocale prononcerait.
 function BackLink({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable style={styles.backZone} accessibilityRole="button" accessibilityLabel="Retour" onPress={onPress}>
+    <Appuyable style={styles.backZone} accessibilityRole="button" accessibilityLabel="Retour" onPress={onPress}>
       <Text style={styles.backLink}>← Retour</Text>
-    </Pressable>
+    </Appuyable>
   );
 }
 
@@ -159,22 +160,22 @@ export default function MoreScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.statsGrid}>
             <BigStat
-              icon={<TrendingUp size={18} color={colors.lave} />}
+              icon={<TrendingUp size={18} color={colors.lave} strokeWidth={icone.trait} />}
               value={croissance === null ? '—' : (croissance > 0 ? '+' : '') + croissance + '%'}
               label={croissance === null ? 'Pas encore de mois à comparer' : 'Croissance ce mois'}
             />
             <BigStat
-              icon={<Users size={18} color={colors.success} />}
+              icon={<Users size={18} color={colors.success} strokeWidth={icone.trait} />}
               value={chiffres ? String(chiffres.ceMois) : '—'}
               label="Réservations ce mois"
             />
             <BigStat
-              icon={<Award size={18} color={colors.warning} />}
+              icon={<Award size={18} color={colors.warning} strokeWidth={icone.trait} />}
               value={chiffres?.noteMoyenne != null ? chiffres.noteMoyenne.toFixed(1) : '—'}
               label={chiffres?.nbAvis ? `Note moyenne · ${chiffres.nbAvis} avis` : 'Aucun avis pour le moment'}
             />
             <BigStat
-              icon={<ChartBar size={18} color={colors.ink} />}
+              icon={<ChartBar size={18} color={colors.ink} strokeWidth={icone.trait} />}
               value={chiffres?.tauxConfirmation != null ? chiffres.tauxConfirmation + '%' : '—'}
               label="Taux de confirmation"
             />
@@ -199,31 +200,31 @@ export default function MoreScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.card}>
             <MenuRow
-              icon={<Bell size={16} color={colors.lave} />}
+              icon={<Bell size={16} color={colors.lave} strokeWidth={icone.trait} />}
               label="Notifications"
               href="/notifications"
             />
             <MenuRow
-              icon={<Globe size={16} color={colors.lave} />}
+              icon={<Globe size={16} color={colors.lave} strokeWidth={icone.trait} />}
               label="Langue"
               badge="Français"
               onPress={() => showComingSoon('Langue', "YakaRDC est disponible en français. D'autres langues arrivent prochainement.")}
             />
             <MenuRow
-              icon={<Shield size={16} color={colors.lave} />}
+              icon={<Shield size={16} color={colors.lave} strokeWidth={icone.trait} />}
               label="Politique de confidentialité"
               href="/confidentialite"
             />
             <MenuRow
-              icon={<HelpCircle size={16} color={colors.lave} />}
+              icon={<HelpCircle size={16} color={colors.lave} strokeWidth={icone.trait} />}
               label="Centre d'aide"
               onPress={() => showComingSoon("Centre d'aide")}
             />
           </View>
-          <Pressable style={styles.signOutBtn} accessibilityRole="button" onPress={handleSignOut}>
-            <LogOut size={16} color={colors.danger} />
+          <Appuyable style={styles.signOutBtn} accessibilityRole="button" onPress={handleSignOut}>
+            <LogOut size={16} color={colors.danger} strokeWidth={icone.trait} />
             <Text style={styles.signOutText}>Se déconnecter</Text>
-          </Pressable>
+          </Appuyable>
           <Text style={styles.version}>YakaRDC Pro v1.0.0</Text>
         </ScrollView>
       </View>
@@ -251,19 +252,19 @@ export default function MoreScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.card}>
           <MenuRow
-            icon={<Star size={16} color={colors.warning} />}
+            icon={<Star size={16} color={colors.warning} strokeWidth={icone.trait} />}
             label="Avis clients"
             badge={chiffres ? String(chiffres.nbAvis) : undefined}
             href="/pro/pro-reviews"
           />
-          <MenuRow icon={<ChartBar size={16} color={colors.success} />} label="Statistiques" onPress={() => setSection('stats')} />
-          <MenuRow icon={<Settings size={16} color={colors.lave} />} label="Paramètres" onPress={() => setSection('settings')} />
+          <MenuRow icon={<ChartBar size={16} color={colors.success} strokeWidth={icone.trait} />} label="Statistiques" onPress={() => setSection('stats')} />
+          <MenuRow icon={<Settings size={16} color={colors.lave} strokeWidth={icone.trait} />} label="Paramètres" onPress={() => setSection('settings')} />
         </View>
 
-        <Pressable style={styles.signOutBtn} accessibilityRole="button" onPress={handleSignOut}>
-          <LogOut size={16} color={colors.danger} />
+        <Appuyable style={styles.signOutBtn} accessibilityRole="button" onPress={handleSignOut}>
+          <LogOut size={16} color={colors.danger} strokeWidth={icone.trait} />
           <Text style={styles.signOutText}>Se déconnecter</Text>
-        </Pressable>
+        </Appuyable>
 
         <Text style={styles.version}>YakaRDC Pro v1.0.0</Text>
       </ScrollView>

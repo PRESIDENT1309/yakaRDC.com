@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  View, Text, Pressable, StyleSheet,
-  Image, ActivityIndicator, ScrollView,
-} from 'react-native';
+import { View, Text, StyleSheet, Image, ActivityIndicator, ScrollView } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import * as ImagePicker from 'expo-image-picker';
 import { ImageIcon, Upload, Trash2, X, Lightbulb } from 'lucide-react-native';
@@ -11,7 +9,7 @@ import { ecrire } from '../../lib/db';
 import { photoAssezGrande } from '../../lib/images';
 import { uploadToStorage, COTE_MAX } from '../../lib/photo-upload';
 import { useConfirm } from '../../lib/confirm-context';
-import { colors, typography, radii, spacing, breakpoints, cible } from '../../lib/theme';
+import { colors, typography, radii, spacing, breakpoints, cible, icone } from '../../lib/theme';
 import BoutonIcone from '../../components/BoutonIcone';
 
 // ─────────────────────────────────────────────
@@ -101,7 +99,7 @@ function SingleImageSlot({ settingKey, title, description, niveau = 2 }:
             <Image source={{ uri: currentUrl }} style={styles.previewImage} resizeMode="cover" accessibilityLabel={`Image actuelle : ${title}`} />
           ) : (
             <View style={styles.previewEmpty}>
-              <ImageIcon size={26} color={colors.faint} />
+              <ImageIcon size={26} color={colors.faint} strokeWidth={icone.trait} />
               <Text style={styles.previewEmptyText}>Illustration par défaut</Text>
             </View>
           )}
@@ -109,7 +107,7 @@ function SingleImageSlot({ settingKey, title, description, niveau = 2 }:
       )}
 
       <View style={styles.actionsRow}>
-        <Pressable
+        <Appuyable
           style={[styles.uploadBtn, uploading && { opacity: 0.7 }]}
           // Libellé explicite : le texte laisse place à l'indicateur pendant
           // l'envoi, et « Changer » seul ne dit pas quelle image.
@@ -120,11 +118,11 @@ function SingleImageSlot({ settingKey, title, description, niveau = 2 }:
           disabled={uploading || deleting}
         >
           {uploading ? <ActivityIndicator color={colors.cream} size="small" /> : (
-            <><Upload size={14} color={colors.cream} /><Text style={styles.uploadBtnText}>{currentUrl ? 'Changer' : 'Choisir une image'}</Text></>
+            <><Upload size={14} color={colors.cream} strokeWidth={icone.trait} /><Text style={styles.uploadBtnText}>{currentUrl ? 'Changer' : 'Choisir une image'}</Text></>
           )}
-        </Pressable>
+        </Appuyable>
         {currentUrl && (
-          <Pressable
+          <Appuyable
             accessibilityRole="button"
             accessibilityLabel={`Supprimer l'image : ${title}`}
             aria-disabled={uploading || deleting} aria-busy={deleting}
@@ -132,8 +130,8 @@ function SingleImageSlot({ settingKey, title, description, niveau = 2 }:
             onPress={confirmDelete}
             disabled={uploading || deleting}
           >
-            {deleting ? <ActivityIndicator color={colors.danger} size="small" /> : <Trash2 size={14} color={colors.danger} />}
-          </Pressable>
+            {deleting ? <ActivityIndicator color={colors.danger} size="small" /> : <Trash2 size={14} color={colors.danger} strokeWidth={icone.trait} />}
+          </Appuyable>
         )}
       </View>
     </View>
@@ -229,7 +227,7 @@ function MultiImageSlot({ settingKey, title, description }:
           {photos.length === 0 ? (
             <View style={[styles.previewBox, { aspectRatio: undefined, height: 80 }]}>
               <View style={styles.previewEmpty}>
-                <ImageIcon size={22} color={colors.faint} />
+                <ImageIcon size={22} color={colors.faint} strokeWidth={icone.trait} />
                 <Text style={styles.previewEmptyText}>Illustration par défaut (aucune photo)</Text>
               </View>
             </View>
@@ -248,12 +246,12 @@ function MultiImageSlot({ settingKey, title, description }:
                     bordure={colors.cream}
                     style={styles.photoDeleteBtn}
                     onPress={() => handleDeletePhoto(url)}
-                    icon={<X size={10} color={colors.white} />}
+                    icon={<X size={10} color={colors.white} strokeWidth={icone.trait} />}
                   />
                 </View>
               ))}
               {photos.length < MAX_PHOTOS && (
-                <Pressable
+                <Appuyable
                   accessibilityRole="button"
                   accessibilityLabel="Ajouter une photo"
                   aria-disabled={uploading} aria-busy={uploading}
@@ -261,14 +259,14 @@ function MultiImageSlot({ settingKey, title, description }:
                   onPress={handleAddPhoto}
                   disabled={uploading}
                 >
-                  {uploading ? <ActivityIndicator color={colors.faint} size="small" /> : <Upload size={16} color={colors.faint} />}
-                </Pressable>
+                  {uploading ? <ActivityIndicator color={colors.faint} size="small" /> : <Upload size={16} color={colors.faint} strokeWidth={icone.trait} />}
+                </Appuyable>
               )}
             </View>
           )}
 
           {photos.length === 0 && (
-            <Pressable
+            <Appuyable
               style={[styles.uploadBtn, uploading && { opacity: 0.7 }]}
               accessibilityRole="button"
               accessibilityLabel="Ajouter une photo"
@@ -277,9 +275,9 @@ function MultiImageSlot({ settingKey, title, description }:
               disabled={uploading}
             >
               {uploading ? <ActivityIndicator color={colors.cream} size="small" /> : (
-                <><Upload size={14} color={colors.cream} /><Text style={styles.uploadBtnText}>Ajouter une photo</Text></>
+                <><Upload size={14} color={colors.cream} strokeWidth={icone.trait} /><Text style={styles.uploadBtnText}>Ajouter une photo</Text></>
               )}
-            </Pressable>
+            </Appuyable>
           )}
 
           <Text style={styles.hint}>
@@ -346,7 +344,7 @@ export default function AppearanceScreen() {
         />
 
         <View style={styles.infoCard}>
-          <Lightbulb size={14} color={colors.muted} />
+          <Lightbulb size={14} color={colors.muted} strokeWidth={icone.trait} />
           <Text style={styles.infoText}>
             Sans photo, l'illustration dessinée s'affiche automatiquement. Avec 2 photos ou plus, elles défilent toutes seules, dans l'ordre où vous les avez ajoutées.
           </Text>

@@ -6,7 +6,7 @@ import {
 import { MailCheck } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { goBack } from '../lib/navigation';
-import { colors, fonts, typography, radii, spacing, breakpoints, cible } from '../lib/theme';
+import { colors, fonts, typography, radii, spacing, breakpoints, cible, icone } from '../lib/theme';
 import Button from '../components/Button';
 import ScreenHeader from '../components/ScreenHeader';
 
@@ -59,7 +59,7 @@ export default function ForgotPasswordScreen() {
       <View style={styles.screen}>
         <View style={styles.doneWrap}>
           <View style={styles.doneIcon}>
-            <MailCheck size={40} color={colors.success} strokeWidth={1.75} />
+            <MailCheck size={40} color={colors.success} strokeWidth={icone.trait} />
           </View>
           <Text style={styles.doneTitle} accessibilityRole="header" aria-level={1}>Vérifiez votre boîte mail</Text>
           {/* Le formulaire vient de disparaître : sans annonce, la lecture

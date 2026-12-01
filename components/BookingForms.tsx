@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, Platform } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Platform } from 'react-native';
+import Appuyable from './Appuyable';
 import { Minus, Plus, Send, Info } from 'lucide-react-native';
-import { colors, spacing, typography, radii, fonts, cible, breakpoints } from '../lib/theme';
+import { colors, spacing, typography, radii, fonts, cible, breakpoints, icone } from '../lib/theme';
 import { unitLabel } from '../lib/listing-format';
 import { slotStateFor } from '../lib/booking-slots';
 import type { TimeSlot } from '../lib/booking-slots';
@@ -58,7 +59,7 @@ function BoutonCompteur({ sens, label, onPress, accent, disabled = false }:
   { sens: 'moins' | 'plus'; label: string; onPress: () => void; accent: string; disabled?: boolean }) {
   const plus = sens === 'plus';
   return (
-    <Pressable
+    <Appuyable
       accessibilityRole="button"
       accessibilityLabel={label}
       aria-disabled={disabled}
@@ -74,10 +75,10 @@ function BoutonCompteur({ sens, label, onPress, accent, disabled = false }:
         ]}
       >
         {plus
-          ? <Plus size={14} color={disabled ? colors.faint : colors.cream} />
-          : <Minus size={14} color={colors.muted} />}
+          ? <Plus size={14} color={disabled ? colors.faint : colors.cream} strokeWidth={icone.trait} />
+          : <Minus size={14} color={colors.muted} strokeWidth={icone.trait} />}
       </View>
-    </Pressable>
+    </Appuyable>
   );
 }
 
@@ -136,7 +137,7 @@ function Choix({ label, actif, onPress, accent, etire = false }:
     /** Prend toute la largeur offerte, libellé centré : choix à deux options. */
     etire?: boolean }) {
   return (
-    <Pressable
+    <Appuyable
       accessibilityRole="radio"
       aria-checked={actif}
       onPress={onPress}
@@ -145,7 +146,7 @@ function Choix({ label, actif, onPress, accent, etire = false }:
       <View style={[styles.chip, actif && { backgroundColor: accent, borderColor: accent }]}>
         <Text style={[styles.chipText, etire && styles.chipTextCentre, actif && styles.chipTextActif]}>{label}</Text>
       </View>
-    </Pressable>
+    </Appuyable>
   );
 }
 
@@ -333,7 +334,7 @@ export function HotelBookingForm({ accent, form, setForm, onSubmit, loading, off
             currency={selected?.currency ?? 'USD'}
           />
 
-          <Button label="Envoyer la demande" onPress={onSubmit} loading={loading} color={accent} icon={<Send size={15} color={colors.cream} strokeWidth={1.75} />} />
+          <Button label="Envoyer la demande" onPress={onSubmit} loading={loading} color={accent} icon={<Send size={15} color={colors.cream} strokeWidth={icone.trait} />} />
         </>
       )}
     </ScrollView>
@@ -482,7 +483,7 @@ export function RestaurantBookingForm({ accent, form, setForm, onSubmit, loading
             currency={selected?.currency ?? 'USD'}
           />
 
-          <Button label="Réserver la table" onPress={onSubmit} loading={loading} color={accent} icon={<Send size={15} color={colors.cream} strokeWidth={1.75} />} />
+          <Button label="Réserver la table" onPress={onSubmit} loading={loading} color={accent} icon={<Send size={15} color={colors.cream} strokeWidth={icone.trait} />} />
         </>
       )}
     </ScrollView>
@@ -669,7 +670,7 @@ export function SiteBookingForm({ accent, form, setForm, onSubmit, loading, avai
 
           <BookingRecap lines={cartLines} currency={offerCtx.offers[0]?.currency ?? 'USD'} />
 
-          <Button label="Réserver la visite" onPress={onSubmit} loading={loading} color={accent} icon={<Send size={15} color={colors.cream} strokeWidth={1.75} />} />
+          <Button label="Réserver la visite" onPress={onSubmit} loading={loading} color={accent} icon={<Send size={15} color={colors.cream} strokeWidth={icone.trait} />} />
         </>
       )}
     </ScrollView>

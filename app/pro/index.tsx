@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, Pressable, StyleSheet,
-  ActivityIndicator, TextInput, } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, TextInput } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import {
   CalendarCheck, Users, Wallet, Star, Bell,
@@ -11,7 +10,7 @@ import { supabase } from '../../lib/supabase';
 import { bookingTotal } from '../../lib/offers';
 import { timeToSlot } from '../../lib/slots';
 import { useAuth } from '../../lib/auth-context';
-import { colors, fonts, typography, breakpoints, radii, spacing, cible } from '../../lib/theme';
+import { colors, fonts, typography, breakpoints, radii, spacing, cible, icone } from '../../lib/theme';
 import { useZonesSures } from '../../lib/zones';
 import { lienVers } from '../../lib/liens';
 import BoutonIcone from '../../components/BoutonIcone';
@@ -175,7 +174,7 @@ export default function PartnerDashboard() {
             <Text style={styles.headerSub}>Bonjour, voici votre activité</Text>
           </View>
           <BoutonIcone
-            icon={<Bell size={16} color={colors.lave} />}
+            icon={<Bell size={16} color={colors.lave} strokeWidth={icone.trait} />}
             label="Notifications"
             fond={colors.white}
             onPress={() => Alert.alert('Notifications', 'Bientôt disponible.')}
@@ -187,13 +186,13 @@ export default function PartnerDashboard() {
             laquelle le partenaire peut agir, et une demande sans réponse fait
             perdre un client. Rien ne s'affiche quand il n'y a rien à traiter. */}
         {pendingCount > 0 && (
-          <Pressable
+          <Appuyable
             accessibilityRole="link"
             accessibilityLabel={`${pendingCount} demande${pendingCount > 1 ? 's' : ''} à traiter`}
             style={styles.actionBand}
             {...lienVers('/pro/bookings')}
           >
-            <CalendarCheck size={20} color={colors.warning} />
+            <CalendarCheck size={20} color={colors.warning} strokeWidth={icone.trait} />
             <View style={{ flex: 1 }}>
               <Text style={styles.actionTitle}>
                 {pendingCount} demande{pendingCount > 1 ? 's' : ''} en attente
@@ -202,8 +201,8 @@ export default function PartnerDashboard() {
                 Sans réponse de votre part, le voyageur ne sait pas s'il est attendu.
               </Text>
             </View>
-            <ChevronRight size={16} color={colors.warning} />
-          </Pressable>
+            <ChevronRight size={16} color={colors.warning} strokeWidth={icone.trait} />
+          </Appuyable>
         )}
 
         {/* ── Aujourd'hui ──
@@ -240,7 +239,7 @@ export default function PartnerDashboard() {
           <StatCard
             variante="plein"
             couleur={colors.lave}
-            icon={<View style={styles.statIcon}><CalendarCheck size={16} color={colors.cream} /></View>}
+            icon={<View style={styles.statIcon}><CalendarCheck size={16} color={colors.cream} strokeWidth={icone.trait} /></View>}
             value={String(monthCount)}
             label="Demandes reçues"
             sub="ce mois-ci"
@@ -249,7 +248,7 @@ export default function PartnerDashboard() {
           <StatCard
             variante="plein"
             couleur={colors.success}
-            icon={<View style={styles.statIcon}><Users size={16} color={colors.cream} /></View>}
+            icon={<View style={styles.statIcon}><Users size={16} color={colors.cream} strokeWidth={icone.trait} /></View>}
             value={String(establishment.view_count)}
             label="Visiteurs"
             sub="de la fiche"
@@ -258,7 +257,7 @@ export default function PartnerDashboard() {
           <StatCard
             variante="plein"
             couleur={colors.warning}
-            icon={<View style={styles.statIcon}><Wallet size={16} color={colors.cream} /></View>}
+            icon={<View style={styles.statIcon}><Wallet size={16} color={colors.cream} strokeWidth={icone.trait} /></View>}
             value={`${revenue.toFixed(0)} $`}
             label="Généré"
             sub="réservations confirmées"
@@ -267,7 +266,7 @@ export default function PartnerDashboard() {
           <StatCard
             variante="plein"
             couleur={colors.fleuveDark}
-            icon={<View style={styles.statIcon}><Star size={16} color={colors.cream} /></View>}
+            icon={<View style={styles.statIcon}><Star size={16} color={colors.cream} strokeWidth={icone.trait} /></View>}
             value={avgRating != null ? avgRating.toFixed(1) : '—'}
             label="Note moyenne"
             sub={`${reviewCount} avis`}
@@ -324,7 +323,7 @@ export default function PartnerDashboard() {
           <View style={styles.sectionHeaderRow}>
             <Text style={styles.sectionTitle} accessibilityRole="header" aria-level={2}>Avis récents</Text>
             {reviewCount > 2 && (
-              <Pressable
+              <Appuyable
                 style={styles.seeAllZone}
                 accessibilityRole="link"
                 // « Voir tout » seul ne dit pas tout de quoi : le titre le précise.
@@ -332,7 +331,7 @@ export default function PartnerDashboard() {
                 {...lienVers('/pro/pro-reviews')}
               >
                 <Text style={styles.seeAll}>Voir tout</Text>
-              </Pressable>
+              </Appuyable>
             )}
           </View>
 
@@ -363,7 +362,7 @@ export default function PartnerDashboard() {
 
                     {r.partner_reply ? (
                       <View style={styles.replyBox}>
-                        <MessageCircle size={11} color={colors.lave} />
+                        <MessageCircle size={11} color={colors.lave} strokeWidth={icone.trait} />
                         <Text style={styles.replyText}>{r.partner_reply}</Text>
                       </View>
                     ) : (
@@ -376,7 +375,7 @@ export default function PartnerDashboard() {
                           placeholderTextColor={colors.faint}
                           accessibilityLabel="Répondre à cet avis"
                         />
-                        <Pressable
+                        <Appuyable
                           style={styles.replyBtn}
                           accessibilityRole="button"
                           accessibilityLabel="Envoyer la réponse"
@@ -387,7 +386,7 @@ export default function PartnerDashboard() {
                           <Text style={[styles.replyBtnText, brouillonVide && { opacity: 0.4 }]}>
                             {envoiEnCours ? '...' : 'Envoyer'}
                           </Text>
-                        </Pressable>
+                        </Appuyable>
                       </View>
                     )}
                   </View>
@@ -403,7 +402,7 @@ export default function PartnerDashboard() {
           <View style={styles.promoTicket}>
             <View style={styles.promoNotchLeft} />
             <View style={styles.promoNotchRight} />
-            <Tag size={14} color={colors.amber} />
+            <Tag size={14} color={colors.amber} strokeWidth={icone.trait} />
             <View>
               <Text style={styles.promoLabel}>PROMOTION ACTIVE</Text>
               <Text style={styles.promoText}>

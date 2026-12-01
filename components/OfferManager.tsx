@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { View, Text, Image, Pressable, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
+import Appuyable from './Appuyable';
 import { Plus, Pencil, Trash2, Camera, Eye, EyeOff } from 'lucide-react-native';
 import { supabase } from '../lib/supabase';
 import { Alert } from '../lib/alert';
 import { useConfirm } from '../lib/confirm-context';
-import { colors, typography, radii, spacing, breakpoints } from '../lib/theme';
+import { colors, typography, radii, spacing, breakpoints, icone } from '../lib/theme';
 import { pickImage, uploadToStorage, removeFromStorage } from '../lib/photo-upload';
 import { messageErreur } from '../lib/erreurs';
 import BoutonIcone from './BoutonIcone';
@@ -347,7 +348,7 @@ export default function OfferManager({
             const titre = offerLabel(o, categoryOf(o));
             return (
               <View key={o.id} style={[styles.row, !o.is_active && styles.rowHidden]}>
-                <Pressable
+                <Appuyable
                   accessibilityRole="button"
                   accessibilityLabel={photo ? `Changer la photo de l'offre ${titre}` : `Ajouter une photo à l'offre ${titre}`}
                   onPress={() => attachPhoto(o.id)}
@@ -356,9 +357,9 @@ export default function OfferManager({
                   {photo ? (
                     <Image source={{ uri: photo.url }} style={styles.thumbImg} />
                   ) : (
-                    <Camera size={16} color={colors.faint} strokeWidth={1.75} />
+                    <Camera size={16} color={colors.faint} strokeWidth={icone.trait} />
                   )}
-                </Pressable>
+                </Appuyable>
 
                 <View style={{ flex: 1 }}>
                   <Text style={styles.rowTitle}>{titre}</Text>
@@ -377,20 +378,20 @@ export default function OfferManager({
                   taille={TAILLE_ACTION}
                   onPress={() => toggleActive(o)}
                   icon={o.is_active
-                    ? <Eye size={16} color={colors.muted} strokeWidth={1.75} />
-                    : <EyeOff size={16} color={colors.faint} strokeWidth={1.75} />}
+                    ? <Eye size={16} color={colors.muted} strokeWidth={icone.trait} />
+                    : <EyeOff size={16} color={colors.faint} strokeWidth={icone.trait} />}
                 />
                 <BoutonIcone
                   label={`Modifier l'offre ${titre}`}
                   taille={TAILLE_ACTION}
                   onPress={() => openEdit(o)}
-                  icon={<Pencil size={15} color={colors.lave} strokeWidth={1.75} />}
+                  icon={<Pencil size={15} color={colors.lave} strokeWidth={icone.trait} />}
                 />
                 <BoutonIcone
                   label={`Supprimer l'offre ${titre}`}
                   taille={TAILLE_ACTION}
                   onPress={() => remove(o)}
-                  icon={<Trash2 size={15} color={colors.faint} strokeWidth={1.75} />}
+                  icon={<Trash2 size={15} color={colors.faint} strokeWidth={icone.trait} />}
                 />
               </View>
             );
@@ -405,7 +406,7 @@ export default function OfferManager({
           label={ADD_LABEL[establishmentType]}
           variant="secondary"
           onPress={openNew}
-          icon={<Plus size={15} color={colors.lave} strokeWidth={1.75} />}
+          icon={<Plus size={15} color={colors.lave} strokeWidth={icone.trait} />}
         />
       </View>
 

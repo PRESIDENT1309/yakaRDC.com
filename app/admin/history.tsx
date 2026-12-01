@@ -2,17 +2,17 @@ import { useEffect, useState, useCallback } from 'react';
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import { Check, X, UserCog, Store, History as HistoryIcon } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
-import { colors, typography, radii, spacing, breakpoints } from '../../lib/theme';
+import { colors, typography, radii, spacing, breakpoints, icone } from '../../lib/theme';
 import type { AdminActivityLog } from '../../lib/types';
 import EmptyState from '../../components/EmptyState';
 
 // L'icône est posée nue, dans la couleur de l'action : la pastille de fond qui
 // l'entourait n'ajoutait rien à ce que la couleur dit déjà.
 const ACTION_CONFIG: Record<string, { icon: (c: string) => React.ReactNode; color: string }> = {
-  establishment_approved:       { icon: c => <Check size={16} color={c} />, color: colors.success },
-  partner_request_approved:     { icon: c => <Check size={16} color={c} />, color: colors.success },
-  partner_request_rejected:     { icon: c => <X size={16} color={c} />, color: colors.danger },
-  role_changed:                 { icon: c => <UserCog size={16} color={c} />, color: colors.lave },
+  establishment_approved:       { icon: c => <Check size={16} color={c} strokeWidth={icone.trait} />, color: colors.success },
+  partner_request_approved:     { icon: c => <Check size={16} color={c} strokeWidth={icone.trait} />, color: colors.success },
+  partner_request_rejected:     { icon: c => <X size={16} color={c} strokeWidth={icone.trait} />, color: colors.danger },
+  role_changed:                 { icon: c => <UserCog size={16} color={c} strokeWidth={icone.trait} />, color: colors.lave },
 };
 
 function describeAction(log: AdminActivityLog): string {
@@ -60,14 +60,14 @@ export default function HistoryScreen() {
           /* Sans action : ce journal se remplit tout seul à mesure que les
              administrateurs agissent. Rien à proposer, seulement à expliquer. */
           <EmptyState
-            icon={<HistoryIcon size={44} color={colors.borderStrong} strokeWidth={1.75} />}
+            icon={<HistoryIcon size={44} color={colors.borderStrong} strokeWidth={icone.trait} />}
             title="Aucune action enregistrée"
             description="Les approbations, suspensions et changements de rôle apparaîtront ici, du plus récent au plus ancien."
           />
         ) : (
           <View style={styles.card}>
             {logs.map((log, i) => {
-              const cfg = ACTION_CONFIG[log.action] ?? { icon: (c: string) => <Check size={16} color={c} />, color: colors.muted };
+              const cfg = ACTION_CONFIG[log.action] ?? { icon: (c: string) => <Check size={16} color={c} strokeWidth={icone.trait} />, color: colors.muted };
               return (
                 <View key={log.id} style={[styles.row, i !== logs.length - 1 && styles.rowBorder]}>
                   {cfg.icon(cfg.color)}

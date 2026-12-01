@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
-import {
-  View, Text, Pressable, StyleSheet,
-  Image, ActivityIndicator, ScrollView,
-} from 'react-native';
+import { View, Text, StyleSheet, Image, ActivityIndicator, ScrollView } from 'react-native';
+import Appuyable from '../../components/Appuyable';
 import { Alert } from '../../lib/alert';
 import * as ImagePicker from 'expo-image-picker';
 import { ImageIcon, Upload, RotateCcw, Lightbulb } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 import { ecrire } from '../../lib/db';
 import { photoAssezGrande } from '../../lib/images';
-import { colors, typography, radii, spacing, breakpoints, cible } from '../../lib/theme';
+import { colors, typography, radii, spacing, breakpoints, cible, icone } from '../../lib/theme';
 
 const SETTING_KEY = 'auth_background_url';
 
@@ -101,14 +99,14 @@ export default function AppearanceScreen() {
                 <Image source={{ uri: currentUrl }} style={styles.previewImage} resizeMode="cover" />
               ) : (
                 <View style={styles.previewEmpty}>
-                  <ImageIcon size={28} color={colors.faint} />
+                  <ImageIcon size={28} color={colors.faint} strokeWidth={icone.trait} />
                   <Text style={styles.previewEmptyText}>Illustration par défaut (paysage dessiné)</Text>
                 </View>
               )}
             </View>
           )}
 
-          <Pressable
+          <Appuyable
             style={[styles.uploadBtn, uploading && { opacity: 0.7 }]}
             // Libellé répété : le texte laisse place à l'indicateur pendant l'envoi.
             accessibilityRole="button"
@@ -121,22 +119,22 @@ export default function AppearanceScreen() {
               <ActivityIndicator color={colors.cream} size="small" />
             ) : (
               <>
-                <Upload size={15} color={colors.cream} />
+                <Upload size={15} color={colors.cream} strokeWidth={icone.trait} />
                 <Text style={styles.uploadBtnText}>Changer l'image</Text>
               </>
             )}
-          </Pressable>
+          </Appuyable>
 
           {currentUrl && (
-            <Pressable style={styles.resetBtn} accessibilityRole="button" onPress={confirmReset}>
-              <RotateCcw size={13} color={colors.muted} />
+            <Appuyable style={styles.resetBtn} accessibilityRole="button" onPress={confirmReset}>
+              <RotateCcw size={13} color={colors.muted} strokeWidth={icone.trait} />
               <Text style={styles.resetBtnText}>Revenir à l'illustration par défaut</Text>
-            </Pressable>
+            </Appuyable>
           )}
         </View>
 
         <View style={styles.infoCard}>
-          <Lightbulb size={14} color={colors.muted} />
+          <Lightbulb size={14} color={colors.muted} strokeWidth={icone.trait} />
           <Text style={styles.infoText}>
             Cette image s'affiche en fond sur l'écran d'accueil ("Yaka !") et l'écran de connexion. Sans image personnalisée, l'illustration dessinée (soleil, montagnes, fleuve) s'affiche automatiquement.
           </Text>
