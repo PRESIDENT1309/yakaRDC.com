@@ -54,7 +54,8 @@
     "web:local": "node --disable-warning=ExperimentalWarning local/demarrer.mjs web",
     "start:local": "node --disable-warning=ExperimentalWarning local/demarrer.mjs start",
     "build:web:local": "node --disable-warning=ExperimentalWarning local/demarrer.mjs build",
-    "local:essai": "node --disable-warning=ExperimentalWarning local/essai.mjs"
+    "local:essai": "node --disable-warning=ExperimentalWarning local/essai.mjs",
+    "ngrok": "node --disable-warning=ExperimentalWarning local/ngrok.mjs"
   },
   "private": true
 }

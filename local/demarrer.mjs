@@ -19,6 +19,7 @@
  *   npm run local:serveur     la base locale seule, sans l'application
  *   npm run local:reset       efface la base locale et la recrée avec ses données de départ
  *   npm run local:essai       auto-test de la base locale (ne touche pas à vos données)
+ *   npm run ngrok             publie le site et la base locale sur Internet (mode d'emploi en tête de local/ngrok.mjs)
  *
  * Pour revenir à la base en ligne : arrêtez tout (Ctrl+C) et relancez comme
  * d'habitude (`npm run web`, `npm start`, `npm run build:web`). Il n'y a rien

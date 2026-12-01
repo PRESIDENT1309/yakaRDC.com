@@ -100,7 +100,7 @@ export function creerFonctions({ racine, urlInterne, urlApp, sansEmail, annoncer
     emailsReels = SERVICES_EMAIL.some((nom) => Boolean(environnement.get(nom)));
     annoncer(`fonctions : ${retenues} variable(s) reprise(s) de supabase/functions/.env (contenu non affiché)`);
     if (emailsReels) {
-      annoncer('ATTENTION : YAKA_LOCAL_AVEC_EMAIL=1 et un service d\'envoi est configuré, les fonctions enverront de VRAIS emails aux adresses saisies');
+      annoncer('ATTENTION : un service d\'envoi est configuré, les fonctions enverront de VRAIS emails aux adresses saisies');
     }
   } else {
     annoncer('fonctions : pas de supabase/functions/.env, aucun service d\'email configuré');

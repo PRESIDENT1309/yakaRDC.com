@@ -38,7 +38,9 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
-const DIST = 'dist';
+// `YAKA_DIST` : la publication par ngrok construit dans un dossier à part
+// (local/ngrok.mjs), pour qu'un `dist/` déployable ne soit jamais écrasé.
+const DIST = process.env.YAKA_DIST || 'dist';
 const APP = 'app';
 const ETIQUETTE = '[postbuild-web]';
 
