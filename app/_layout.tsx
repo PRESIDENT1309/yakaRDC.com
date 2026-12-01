@@ -97,7 +97,7 @@ export default function RootLayout() {
     installerStyleFocus();
   }, []);
 
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     PlayfairDisplay_400Regular_Italic,
     PlayfairDisplay_500Medium,
     PlayfairDisplay_600SemiBold,
@@ -114,7 +114,11 @@ export default function RootLayout() {
     <AuthProvider>
       <CityProvider>
         <ConfirmProvider>
-          <AppShell fontsLoaded={fontsLoaded} />
+          {/* Sur le web, expo-font abandonne une police qui n'est pas arrivée
+              en 12 s ; sur une connexion lente, cela arrive. Sans repli,
+              l'écran de démarrage restait affiché indéfiniment : l'app démarre
+              alors avec les polices de secours plutôt que de ne jamais démarrer. */}
+          <AppShell fontsLoaded={fontsLoaded || fontError != null} />
         </ConfirmProvider>
       </CityProvider>
     </AuthProvider>

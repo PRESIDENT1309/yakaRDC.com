@@ -47,5 +47,5 @@ example
 
 # base de test locale : données et fichiers créés par local/serveur.mjs
 local/donnees/
-# site construit pour la publication par ngrok (npm run ngrok)
-dist-ngrok/
+# site construit pour la publication par tunnel (npm run publier, npm run ngrok)
+dist-publie/

@@ -6,7 +6,7 @@ const URL_CONFIGUREE = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 
 /**
  * `meme-origine` : la base est servie à la même adresse que le site, derrière
- * la passerelle de `local/ngrok.mjs`. Cette adresse publique n'est connue
+ * la passerelle de `local/publier.mjs`. Cette adresse publique n'est connue
  * qu'au lancement du tunnel, après la construction du site : on la lit donc
  * dans la barre d'adresse plutôt que de l'inscrire dans le code compilé.
  */
@@ -15,7 +15,7 @@ const SUPABASE_URL = MEME_ORIGINE ? window.location.origin : URL_CONFIGUREE;
 
 /**
  * Vrai quand l'application parle à la base de test de la machine (dossier
- * `local/`, lancée par `npm run web:local` ou `npm run ngrok`) et non au
+ * `local/`, lancée par `npm run web:local` ou `npm run publier`) et non au
  * projet Supabase.
  *
  * Sert à l'afficher à l'écran : les deux se ressemblent trait pour trait, et
@@ -58,7 +58,8 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     // dans l'URL de callback et d'échanger le PKCE code_verifier
     detectSessionInUrl: Platform.OS === 'web',
   },
-  // L'offre gratuite de ngrok intercale une page d'avertissement devant les
-  // requêtes venues d'un navigateur ; cet en-tête l'évite aux appels de l'app.
+  // Publié par ngrok (npm run ngrok), l'offre gratuite intercale une page
+  // d'avertissement devant les requêtes d'un navigateur ; cet en-tête l'évite
+  // aux appels de l'app. Sans effet derrière Cloudflare.
   ...(MEME_ORIGINE ? { global: { headers: { 'ngrok-skip-browser-warning': '1' } } } : {}),
 });
